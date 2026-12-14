@@ -49,3 +49,24 @@ export function lastLesson(): string | null {
     return null;
   }
 }
+
+/** Small per-browser preferences: whether the drawing stays open, whether the first-visit tip was seen. */
+function flag(key: string): boolean {
+  try {
+    return localStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+}
+function setFlag(key: string, on: boolean) {
+  try {
+    if (on) localStorage.setItem(key, '1');
+    else localStorage.removeItem(key);
+  } catch {
+    /* ignore */
+  }
+}
+export const drawingOpen = () => flag('protona-training.drawing');
+export const setDrawingOpen = (on: boolean) => setFlag('protona-training.drawing', on);
+export const tipSeen = () => flag('protona-training.tip');
+export const setTipSeen = () => setFlag('protona-training.tip', true);

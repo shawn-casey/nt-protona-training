@@ -5,7 +5,7 @@ export default function Lessons() {
     <div className="wrap" style={{ paddingBottom: 48 }}>
       <div className="page-head">
         <h1>Lessons</h1>
-        <p className="lead">Ten lessons build one part from start to finish, plus a short one on fixing mistakes. Every lesson also works on its own.</p>
+        <p className="lead">Go in order to program one whole part, or pick the skill you need. Every lesson works on its own.</p>
       </div>
       <LessonList />
     </div>

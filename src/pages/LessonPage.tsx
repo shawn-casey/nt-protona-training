@@ -3,9 +3,9 @@ import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LESSONS } from '../data/lessons';
 import type { Box, Lesson, Step } from '../data/types';
-import { PART_NAMES } from '../data/parts';
 import SampleDrawing from '../components/SampleDrawing';
-import { getProgress, markDone, saveStep } from '../lib/progress';
+import DrawingPanel from '../components/DrawingPanel';
+import { drawingOpen, getProgress, markDone, saveStep, setDrawingOpen, setTipSeen, tipSeen } from '../lib/progress';
 import { sameValue, wrongReason } from '../lib/check';
 
 const FW = 1280;
@@ -14,7 +14,7 @@ const MIN_SCALE = 0.9; // close-ups never go smaller than this, so Protona's lab
 const MARGIN = 48; // keep this much of the frame around the target
 const frameSrc = (n: number) => `${import.meta.env.BASE_URL}frames/f${String(n).padStart(3, '0')}.webp`;
 
-type Phase = 'start' | 'step' | 'end';
+type Phase = 'step' | 'end';
 
 function useSize<T extends HTMLElement>() {
   const ref = useRef<T>(null);
@@ -50,27 +50,42 @@ export default function LessonPage() {
   const idx = LESSONS.findIndex((l) => l.id === id);
   const lesson: Lesson | undefined = LESSONS[idx];
   const next = idx >= 0 ? LESSONS[idx + 1] : undefined;
-  const saved = useMemo(() => (lesson ? getProgress(lesson.id) : undefined), [lesson]);
 
-  const [phase, setPhase] = useState<Phase>('start');
+  const [phase, setPhase] = useState<Phase>('step');
   const [i, setI] = useState(0);
+  const [resumedAt, setResumedAt] = useState(0);
   const [misses, setMisses] = useState(0);
   const [hint, setHint] = useState<string | null>(null);
   const [pulse, setPulse] = useState(0);
   const [whole, setWhole] = useState(false);
-  const [drawing, setDrawing] = useState(false);
+  const [drawing, setDrawingState] = useState(drawingOpen);
+  const [tip, setTip] = useState(() => !tipSeen());
   const [typed, setTyped] = useState('');
   const [armed, setArmed] = useState(false);
   const [stageRef, stage] = useSize<HTMLDivElement>();
   const origin = useRef<{ x: number; y: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // reset when the lesson changes
+  const setDrawing = useCallback((on: boolean) => {
+    setDrawingState(on);
+    setDrawingOpen(on);
+  }, []);
+
+  // open straight on a step: where the learner left off, or step 1
   useEffect(() => {
-    setPhase('start');
-    setI(0);
+    if (!lesson) return;
+    const saved = getProgress(lesson.id);
+    const at = saved && !saved.done && saved.step > 0 && saved.step < lesson.steps.length ? saved.step : 0;
+    setPhase('step');
+    setI(at);
+    setResumedAt(at);
+    setMisses(0);
+    setHint(null);
+    setTyped('');
+    setArmed(false);
     origin.current = null;
-    document.title = lesson ? `${lesson.num === 'Card' ? '' : `Lesson ${lesson.num}: `}${lesson.title} | Protona Training` : 'Protona Training';
+    saveStep(lesson.id, at);
+    document.title = `${lesson.num === 'Card' ? '' : `Lesson ${lesson.num}: `}${lesson.title} | Protona Training`;
   }, [lesson]);
 
   const step: Step | undefined = lesson?.steps[i];
@@ -94,7 +109,14 @@ export default function LessonPage() {
     [lesson],
   );
 
-  const succeed = useCallback(() => goTo(i + 1), [goTo, i]);
+  const dismissTip = useCallback(() => {
+    setTip(false);
+    setTipSeen();
+  }, []);
+  const succeed = useCallback(() => {
+    if (tip) dismissTip();
+    goTo(i + 1);
+  }, [goTo, i, tip, dismissTip]);
   const miss = useCallback(() => {
     setMisses((m) => m + 1);
     setPulse((p) => p + 1);
@@ -139,8 +161,6 @@ export default function LessonPage() {
     if (phase === 'step' && step?.kind === 'type') inputRef.current?.focus({ preventScroll: true });
   }, [phase, step, i]);
 
-  const start = (from: number) => goTo(from);
-
   const toNative = (e: { clientX: number; clientY: number; currentTarget: HTMLElement }) => {
     const r = e.currentTarget.getBoundingClientRect();
     return { nx: view.ox + (e.clientX - r.left) / view.s, ny: view.oy + (e.clientY - r.top) / view.s };
@@ -173,13 +193,12 @@ export default function LessonPage() {
       inputRef.current?.focus();
       return;
     }
-    const { nx, ny } = toNative(e);
-    const inside = inBox(step.box, nx, ny);
     if (step.kind === 'look') {
       succeed();
       return;
     }
-    if (inside) succeed();
+    const { nx, ny } = toNative(e);
+    if (inBox(step.box, nx, ny)) succeed();
     else miss();
   };
 
@@ -193,12 +212,7 @@ export default function LessonPage() {
     setHint(wrongReason(typed, step.value) ?? step.hint ?? `Type ${step.value}.`);
   };
 
-  const showMe = () => {
-    if (step?.kind === 'type' && step.value) setTyped(step.value);
-    succeed();
-  };
-
-  // keyboard: Enter / → move on where nothing needs doing; ← goes back
+  // keyboard: Enter / → move on where nothing needs doing; ← goes back; D opens the drawing
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (drawing && e.key === 'Escape') {
@@ -207,9 +221,9 @@ export default function LessonPage() {
       }
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (phase === 'start' && e.key === 'Enter') {
+      if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey && lesson && !lesson.card) {
         e.preventDefault();
-        start(saved && !saved.done && saved.step > 0 ? saved.step : 0);
+        setDrawing(!drawing);
       } else if (phase === 'step' && step && (step.kind === 'look' || step.kind === 'read') && (e.key === 'Enter' || e.key === 'ArrowRight')) {
         e.preventDefault();
         succeed();
@@ -237,29 +251,60 @@ export default function LessonPage() {
   }
 
   const total = lesson.steps.length;
-  const resumeAt = saved && !saved.done && saved.step > 0 && saved.step < total ? saved.step : 0;
-  const coverFrame = phase === 'end' ? lesson.partFrame : lesson.steps[0].frame;
-  const frame = phase === 'step' && step ? step.frame : coverFrame;
+  const frame = phase === 'step' && step ? step.frame : lesson.partFrame;
   const isCard = !!lesson.card;
   const nextFrames = lesson.steps.slice(i + 1, i + 3).map((s) => s.frame).filter((n) => n > 0);
   const label = lesson.num === 'Card' ? 'Card' : `Lesson ${lesson.num}`;
+  const doneCount = phase === 'end' ? total : i;
+  const showDrawing = drawing && !isCard;
+  const body = step ? [step.where, step.kind === 'type' || step.kind === 'fill' ? step.source : undefined].filter(Boolean).join(' ') : '';
+
+  // put the drawing in the biggest free area around the green box, so it never covers it
+  const drawStyle = (() => {
+    const M = 14, HEAD = 37, GAP = 14, MAX = 760, BOTTOM = 54;
+    const fitW = (w: number, h: number) => Math.min(MAX, w, (h - HEAD) * (900 / 540));
+    const W = stage.w, H = stage.h;
+    if (!(phase === 'step' && step?.box)) return { right: M, bottom: BOTTOM, width: fitW(W * 0.64, H - M - BOTTOM) };
+    const offX = (W - view.vw) / 2, offY = (H - view.vh) / 2;
+    const b = step.kind === 'drag' && step.to
+      ? [Math.min(step.box[0], step.to[0]), Math.min(step.box[1], step.to[1]), Math.max(step.box[0] + step.box[2], step.to[0] + step.to[2]), Math.max(step.box[1] + step.box[3], step.to[1] + step.to[3])]
+      : [step.box[0], step.box[1], step.box[0] + step.box[2], step.box[1] + step.box[3]];
+    const x1 = offX + (b[0] - view.ox) * view.s - 34, y1 = offY + (b[1] - view.oy) * view.s - 34;
+    const x2 = offX + (b[2] - view.ox) * view.s + 8, y2 = offY + (b[3] - view.oy) * view.s + 8;
+    const opts = [
+      { w: fitW(x1 - GAP - M, H - M - BOTTOM), css: { left: M, top: M } },
+      { w: fitW(W - M - x2 - GAP, H - M - BOTTOM), css: { right: M, top: M } },
+      { w: fitW(W - 2 * M, y1 - GAP - M), css: { left: M, top: M } },
+      { w: fitW(W - 2 * M, H - BOTTOM - y2 - GAP), css: { right: M, bottom: BOTTOM } },
+    ];
+    const best = opts.reduce((a, o) => (o.w > a.w ? o : a));
+    return { ...best.css, width: Math.max(320, Math.round(best.w)) };
+  })();
 
   return (
     <div className="lesson-page">
-      <div className="lesson-bar">
+      <header className="lesson-bar">
         <div className="lesson-bar-inner">
-          <Link to="/lessons" aria-label="All lessons">
-            <span aria-hidden="true">←</span> All lessons
+          <Link to="/lessons" className="lesson-back">
+            <span aria-hidden="true">←</span> Lessons
           </Link>
           <div className="lesson-bar-title">
-            {label}: {lesson.title}
+            <span className="lesson-bar-num">{label}</span> {lesson.title}
           </div>
           <div className="lesson-bar-right">
-            <span>{PART_NAMES[lesson.part]}</span>
-            <Link to="/drawing" target="_blank">Sample drawing</Link>
+            {!isCard && (
+              <button type="button" className="bar-toggle" aria-pressed={drawing} onClick={() => setDrawing(!drawing)} title="Press D to open or close">
+                {drawing ? 'Hide drawing' : 'Show drawing'}
+              </button>
+            )}
           </div>
         </div>
-      </div>
+        <div className="steps-line" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={doneCount}>
+          {lesson.steps.map((_, n) => (
+            <span key={n} className={n < doneCount ? 'is-done' : n === i && phase === 'step' ? 'is-now' : ''} />
+          ))}
+        </div>
+      </header>
 
       <div className="player">
         <div className="stage" ref={stageRef}>
@@ -272,7 +317,7 @@ export default function LessonPage() {
           ) : (
             stage.w > 0 && (
               <div
-                className={`stage-view${phase === 'step' && step?.box && step.kind !== 'type' ? ' can-click' : ''}${step?.kind === 'drag' ? ' is-drag' : ''}`}
+                className={`stage-view${phase === 'step' && step?.box && step.kind !== 'type' ? ' can-click' : ''}${phase === 'step' && step?.kind === 'drag' ? ' is-drag' : ''}`}
                 style={{ width: view.vw, height: view.vh }}
                 onClick={onStageClick}
                 onPointerDown={onPointerDown}
@@ -288,7 +333,18 @@ export default function LessonPage() {
                   draggable={false}
                   style={{ width: FW * view.s, height: FH * view.s, transform: `translate(${-view.ox * view.s}px, ${-view.oy * view.s}px)` }}
                 />
-                {phase === 'step' && step?.box && <Spot key={`${i}-${pulse}`} box={step.box} target={step.kind === 'drag' ? step.to : undefined} armed={armed} view={view} pulse={pulse > 0} size={{ w: view.vw, h: view.vh }} />}
+                {phase === 'step' && step?.box && (
+                  <Spot
+                    key={`${i}-${pulse}`}
+                    box={step.box}
+                    kind={step.kind}
+                    target={step.kind === 'drag' ? step.to : undefined}
+                    armed={armed}
+                    view={view}
+                    pulse={pulse > 0}
+                    size={{ w: view.vw, h: view.vh }}
+                  />
+                )}
                 {phase === 'step' && step?.kind === 'type' && step.box && (
                   <TypeField
                     ref={inputRef}
@@ -303,7 +359,6 @@ export default function LessonPage() {
                     label={step.say}
                   />
                 )}
-                {phase !== 'step' && <div className="dim-all" />}
                 {nextFrames.map((n) => (
                   <img key={`pre-${n}`} className="stage-preload" src={frameSrc(n)} alt="" aria-hidden="true" />
                 ))}
@@ -314,92 +369,62 @@ export default function LessonPage() {
           {!isCard && phase === 'step' && (
             <div className="stage-tools">
               <button type="button" className="stage-tool" aria-pressed={whole} onClick={() => setWhole((w) => !w)}>
-                {whole ? 'Close-up' : 'Whole screen'}
-              </button>
-              <button type="button" className="stage-tool" aria-pressed={drawing} onClick={() => setDrawing((d) => !d)}>
-                Drawing
+                {whole ? 'Back to close-up' : 'See whole screen'}
               </button>
             </div>
           )}
-          {drawing && (
-            <div className="drawing-over" onClick={() => setDrawing(false)}>
-              <div className="drawing-over-card" onClick={(e) => e.stopPropagation()}>
-                <header>
-                  <h3>Sample drawing</h3>
-                  <button type="button" className="btn btn-quiet btn-sm" onClick={() => setDrawing(false)}>
-                    Close
-                  </button>
-                </header>
-                <SampleDrawing highlight={step?.dims} />
-              </div>
-            </div>
-          )}
+
+          {showDrawing && stage.w > 0 && <DrawingPanel dims={phase === 'step' ? step?.dims : undefined} style={drawStyle} onHide={() => setDrawing(false)} />}
         </div>
 
         <aside className="panel" aria-live="polite">
-          {phase === 'start' && (
-            <>
-              <div className="panel-body">
-                <p className="panel-meta">
-                  {PART_NAMES[lesson.part]} · {label}
-                </p>
-                <h1 className="end-title">{lesson.title}</h1>
-                <p className="where">{lesson.goal}</p>
-                <p className="source">
-                  {total} steps.{' '}
-                  {isCard
-                    ? 'Read each card, then click Next.'
-                    : 'Click the green box on the screen, or type the number it asks for. Show me is always there.'}
-                </p>
-              </div>
-              <div className="panel-foot">
-                {resumeAt > 0 ? (
-                  <>
-                    <button type="button" className="btn btn-quiet" onClick={() => start(0)}>
-                      Start over
-                    </button>
-                    <span className="spacer" />
-                    <button type="button" className="btn btn-primary" onClick={() => start(resumeAt)}>
-                      Pick up at step {resumeAt + 1}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span className="spacer" />
-                    <button type="button" className="btn btn-primary" onClick={() => start(0)} autoFocus>
-                      Start
-                    </button>
-                  </>
-                )}
-              </div>
-            </>
-          )}
-
           {phase === 'step' && step && (
             <>
               <div className="panel-body">
-                <div>
-                  <div className="panel-count">
-                    <span>
-                      Step {i + 1} of {total}
-                    </span>
-                  </div>
-                  <div className="bar" aria-hidden="true">
-                    <span style={{ width: `${((i + 1) / total) * 100}%` }} />
-                  </div>
+                {i === 0 && resumedAt === 0 && <p className="goal">{lesson.goal}</p>}
+                {resumedAt > 0 && i === resumedAt && (
+                  <p className="goal">
+                    Picked up where you left off.{' '}
+                    <button type="button" className="inline-btn" onClick={() => { setResumedAt(0); goTo(0); }}>
+                      Start the lesson over
+                    </button>
+                  </p>
+                )}
+                <div className="step-block">
+                  <p className="step-count">
+                    Step {i + 1} of {total}
+                  </p>
+                  <Say step={step} />
+                  {body && <p className="body">{body}</p>}
+                  {step.kind === 'read' && step.source && <p className="body">{step.source}</p>}
                 </div>
-                <Say step={step} />
-                {step.where && step.kind !== 'read' && <p className="where">{step.where}</p>}
-                {step.kind === 'read' && step.where && <p className="where" style={{ fontSize: 17 }}>{step.where}</p>}
-                {step.source && (step.kind === 'type' || step.kind === 'fill') && <p className="source">{step.source}</p>}
-                {hint && <p className="hint" role="status">{hint}</p>}
-                {step.good && (
-                  <div className="good">
-                    <strong>Good to know</strong>
-                    {step.good}
+                {tip && i === resumedAt && !isCard && (
+                  <div className="tip">
+                    <p>
+                      <strong>First time here?</strong> Do what the panel says, on the green box. The numbers come from the sample drawing: keep it open with Show drawing, top right.
+                    </p>
+                    <button type="button" className="tip-close" onClick={dismissTip}>
+                      Got it
+                    </button>
                   </div>
                 )}
-                {step.unconfirmed && <p className="unconfirmed">Unconfirmed: this explanation is still being checked with Nakamura-Tome.</p>}
+                {hint && (
+                  <p className="hint" role="status">
+                    {hint}
+                  </p>
+                )}
+                {step.dims && step.dims.length > 0 && !isCard && !drawing && (
+                  <button type="button" className="inline-btn drawing-link" onClick={() => setDrawing(true)}>
+                    Show this on the drawing
+                  </button>
+                )}
+                {step.good && (
+                  <div className="good">
+                    <p className="good-title">Good to know</p>
+                    <p>{step.good}</p>
+                  </div>
+                )}
+                {step.unconfirmed && <p className="unconfirmed">Not yet confirmed with Nakamura-Tome.</p>}
               </div>
               <div className="panel-foot">
                 <button type="button" className="btn btn-quiet" onClick={() => goTo(i - 1)} disabled={i === 0}>
@@ -411,8 +436,8 @@ export default function LessonPage() {
                     Next
                   </button>
                 ) : (
-                  <button type="button" className={`btn ${misses >= 2 ? 'btn-primary' : 'btn-secondary'}`} onClick={showMe}>
-                    Show me
+                  <button type="button" className={`btn ${misses >= 2 ? 'btn-primary' : 'btn-secondary'}`} onClick={succeed}>
+                    Skip step
                   </button>
                 )}
               </div>
@@ -422,24 +447,28 @@ export default function LessonPage() {
           {phase === 'end' && (
             <>
               <div className="panel-body">
-                <p className="panel-meta">
-                  {label} done
-                </p>
-                <h1 className="end-title">{lesson.title}</h1>
-                <ul className="recap">
-                  {lesson.recap.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-                {next && (
-                  <p className="where">
-                    Next: <strong>{next.num === 'Card' ? '' : `${next.num}. `}{next.title}</strong>
+                <div className="step-block">
+                  <p className="step-count done-mark">{label} complete</p>
+                  <h1 className="end-title">{lesson.title}</h1>
+                </div>
+                <div>
+                  <p className="good-title">What you did</p>
+                  <ul className="recap">
+                    {lesson.recap.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+                {next ? (
+                  <p className="body">
+                    Next: <strong>{next.num === 'Card' ? '' : `Lesson ${next.num}, `}{next.title}</strong>
                   </p>
+                ) : (
+                  <p className="body">That was the last lesson. The whole part is programmed and both turrets are balanced.</p>
                 )}
-                {!next && <p className="where">That was the last lesson. The whole part is programmed and balanced.</p>}
               </div>
               <div className="panel-foot">
-                <button type="button" className="btn btn-quiet" onClick={() => start(0)}>
+                <button type="button" className="btn btn-quiet" onClick={() => { setResumedAt(0); goTo(0); }}>
                   Do it again
                 </button>
                 <span className="spacer" />
@@ -467,7 +496,9 @@ interface View {
   oy: number;
 }
 
-function Spot({ box, target, armed, view, pulse, size }: { box: Box; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
+const TAGS: Partial<Record<Step['kind'], string>> = { click: 'Click', fill: 'Click', type: 'Type', look: 'Look', drag: 'Drag' };
+
+function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind: Step['kind']; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
   const pad = 3;
   const rect = (b: Box) => ({
     x: (b[0] - view.ox) * view.s - pad,
@@ -478,13 +509,28 @@ function Spot({ box, target, armed, view, pulse, size }: { box: Box; target?: Bo
   const a = rect(box);
   const t = target ? rect(target) : null;
   const hole = (r: { x: number; y: number; w: number; h: number }) => ` M${r.x} ${r.y}h${r.w}v${r.h}h${-r.w}Z`;
+  // the label sits just above the box, or below it when there is no room
+  const tagPos = (r: { x: number; y: number; h: number }) => ({ left: Math.max(0, r.x - 3), top: r.y >= 28 ? r.y - 27 : r.y + r.h + 4 });
+  const tag = TAGS[kind];
   return (
     <>
       <svg className="dim-svg" width={size.w} height={size.h} aria-hidden="true">
         <path fillRule="evenodd" d={`M0 0H${size.w}V${size.h}H0Z${hole(a)}${t ? hole(t) : ''}`} />
       </svg>
       <div className={`spot${pulse ? ' pulse' : ''}`} style={{ left: a.x, top: a.y, width: a.w, height: a.h }} />
-      {t && <div className={`spot spot-target${armed ? ' armed' : ''}`} style={{ left: t.x, top: t.y, width: t.w, height: t.h }} />}
+      {tag && (
+        <span className="spot-tag" style={tagPos(a)} aria-hidden="true">
+          {tag}
+        </span>
+      )}
+      {t && (
+        <>
+          <div className={`spot spot-target${armed ? ' armed' : ''}`} style={{ left: t.x, top: t.y, width: t.w, height: t.h }} />
+          <span className="spot-tag is-target" style={tagPos(t)} aria-hidden="true">
+            Drop here
+          </span>
+        </>
+      )}
     </>
   );
 }
@@ -511,7 +557,7 @@ function TypeField({ box, view, value, label, onChange, onSubmit, ref }: TypeFie
       autoComplete="off"
       spellCheck={false}
       value={value}
-      placeholder="Type here"
+      placeholder=""
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e: ReactKeyboardEvent<HTMLInputElement>) => {
         if (e.key === 'Enter') {
