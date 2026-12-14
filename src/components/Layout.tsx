@@ -1,15 +1,18 @@
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import logo from '../assets/nt-logo.png';
+import LangSwitch from './LangSwitch';
+import { t } from '../i18n';
 
-export const LEARNING_CENTER = 'https://nakamura-tome-learning-center.vercel.app/?lang=en';
+const learningCenter = () => t('https://nakamura-tome-learning-center.vercel.app/?lang=en', 'https://nakamura-tome-learning-center.vercel.app/?lang=ja');
 const SITE = 'https://www.nakamura-tome.com/software/protona/';
+const SITE_JA = 'https://www.nakamura-tome.co.jp/';
 
-const NAV = [
-  { to: '/', label: 'Start here', end: true },
-  { to: '/lessons', label: 'Lessons' },
-  { to: '/drawing', label: 'Sample drawing' },
-  { to: '/about', label: 'About Protona' },
+const nav = () => [
+  { to: '/', label: t('Start here', 'はじめに'), end: true },
+  { to: '/lessons', label: t('Lessons', 'レッスン') },
+  { to: '/drawing', label: t('Sample drawing', 'サンプル図面') },
+  { to: '/about', label: t('About Protona', 'Protonaについて') },
 ];
 
 export default function Layout() {
@@ -22,25 +25,26 @@ export default function Layout() {
     <>
       <header className="site-header">
         <div className="wrap head-row">
-          <Link to="/" className="brand" aria-label="Protona Training home">
+          <Link to="/" className="brand" aria-label={t('Protona Training home', 'Protonaトレーニング ホーム')}>
             <img src={logo} alt="Nakamura-Tome" className="brand-logo" width={196} height={31} />
             <span className="brand-sep" />
-            <span className="brand-sub">Protona Training</span>
+            <span className="brand-sub">{t('Protona Training', 'Protonaトレーニング')}</span>
           </Link>
           <div className="head-links">
-            <a href={LEARNING_CENTER} className="head-link-plain" target="_blank" rel="noreferrer">
-              Learning Center
+            <LangSwitch light={false} />
+            <a href={learningCenter()} className="head-link-plain" target="_blank" rel="noreferrer">
+              {t('Learning Center', 'ラーニングセンター')}
             </a>
-            <a href={SITE} className="head-link" target="_blank" rel="noreferrer">
-              nakamura-tome.com
+            <a href={t(SITE, SITE_JA)} className="head-link" target="_blank" rel="noreferrer">
+              {t('nakamura-tome.com', 'nakamura-tome.co.jp')}
             </a>
           </div>
         </div>
       </header>
       <div className="nav-stack">
-        <nav className="nav" aria-label="Protona Training">
+        <nav className="nav" aria-label={t('Protona Training', 'Protonaトレーニング')}>
           <div className="wrap nav-inner">
-            {NAV.map((n) => (
+            {nav().map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'active' : '')}>
                 {n.label}
               </NavLink>
@@ -55,12 +59,12 @@ export default function Layout() {
         <div className="wrap foot-grid">
           <div className="foot-brand">
             <img src={logo} alt="Nakamura-Tome" className="brand-logo" width={196} height={31} />
-            <p>Protona Training: learn Nakamura-Tome's conversational NC programming software on real screens.</p>
+            <p>{t("Protona Training: learn Nakamura-Tome's conversational NC programming software on real screens.", 'Protonaトレーニング：中村留の対話型NCプログラミングソフトウェアを、実際の画面で学べます。')}</p>
           </div>
           <div>
-            <h4>Learn</h4>
+            <h4>{t('Learn', '学ぶ')}</h4>
             <ul>
-              {NAV.map((n) => (
+              {nav().map((n) => (
                 <li key={n.to}>
                   <Link to={n.to}>{n.label}</Link>
                 </li>
@@ -68,13 +72,13 @@ export default function Layout() {
             </ul>
           </div>
           <div>
-            <h4>Nakamura-Tome</h4>
+            <h4>{t('Nakamura-Tome', '中村留')}</h4>
             <ul>
               <li>
-                <a href={SITE} target="_blank" rel="noreferrer">Protona on nakamura-tome.com</a>
+                <a href={SITE} target="_blank" rel="noreferrer">{t('Protona on nakamura-tome.com', 'Protona製品ページ（英語）')}</a>
               </li>
               <li>
-                <a href={LEARNING_CENTER} target="_blank" rel="noreferrer">Learning Center</a>
+                <a href={learningCenter()} target="_blank" rel="noreferrer">{t('Learning Center', 'ラーニングセンター')}</a>
               </li>
             </ul>
           </div>

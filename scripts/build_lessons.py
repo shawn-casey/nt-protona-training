@@ -6,6 +6,7 @@ from ui import img, rect_at, words
 from fields import outline, interior_colour, unit_left
 from addrows import addrow
 import lessons_spec as S
+from lessons_ja import JA
 
 QA = '/home/claude/protona/qa/lessons'; os.makedirs(QA, exist_ok=True)
 
@@ -100,7 +101,21 @@ for L in S.LESSONS:
             elif v.startswith('-') and ('position' in say or ' Z' in say or 'length' in say): st['field'] = 'z'
         st.pop('exact', None)
         steps.append(st)
-    L = dict(L); L['steps'] = steps; out.append(L)
+    L = dict(L); L['steps'] = steps
+    # Japanese: every English text needs its Japanese, step for step
+    ja = JA.get(L['id'])
+    if not ja: raise SystemExit(f"{L['id']}: no Japanese in lessons_ja.py")
+    if len(ja['steps']) != len(steps): raise SystemExit(f"{L['id']}: {len(steps)} steps but {len(ja['steps'])} in Japanese")
+    if len(ja['recap']) != len(L['recap']): raise SystemExit(f"{L['id']}: recap has {len(L['recap'])} lines, Japanese {len(ja['recap'])}")
+    L['ja'] = {k: ja[k] for k in ('title', 'blurb', 'goal', 'recap')}
+    for i, (st, sj) in enumerate(zip(steps, ja['steps'])):
+        for k in ('say', 'where', 'source', 'good', 'hint'):
+            if bool(st.get(k)) != bool(sj.get(k)):
+                raise SystemExit(f"{L['id']} step {i+1}: '{k}' is {'missing' if st.get(k) else 'extra'} in Japanese")
+        if st['kind'] in ('type', 'fill') and st.get('value') and st['value'] not in sj['say']:
+            raise SystemExit(f"{L['id']} step {i+1}: the Japanese instruction must contain the value {st['value']}")
+        st['ja'] = {k: sj[k] for k in ('say', 'where', 'source', 'good', 'hint') if sj.get(k)}
+    out.append(L)
 
 with open('/home/claude/protona/qa/snap-report.txt', 'w') as f:
     for c in CHANGES: f.write(repr(c) + '\n')

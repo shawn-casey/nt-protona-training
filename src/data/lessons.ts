@@ -27,7 +27,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Protona.",
     "where": "NT SmartX menu, second row, last icon.",
-    "good": "On the machine you can also open Protona with the GRAPH key."
+    "good": "On the machine you can also open Protona with the GRAPH key.",
+    "ja": {
+     "say": "「Protona」をクリックします。",
+     "where": "NT SmartXメニューの2段目、いちばん右のアイコンです。",
+     "good": "機械では「GRAPH」キーでもProtonaを起動できます。"
+    }
    },
    {
     "frame": 2,
@@ -39,7 +44,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click ADD to start a new program.",
-    "where": "Bottom left, under the program list."
+    "where": "Bottom left, under the program list.",
+    "ja": {
+     "say": "「ADD」をクリックして新しいプログラムを作ります。",
+     "where": "左下、プログラム一覧の下にあります。"
+    }
    },
    {
     "frame": 3,
@@ -61,7 +70,13 @@ export const LESSONS: Lesson[] = [
      404,
      34
     ],
-    "bg": "#34343c"
+    "bg": "#34343c",
+    "ja": {
+     "say": "プログラム名を入力します：O0001",
+     "where": "「Add」画面の「Program Name」欄です。",
+     "source": "名前は自由です。このレッスンでは英字のOに0001を続けた「O0001」を使います。",
+     "hint": "英字のOを入力してから0001と入力します。"
+    }
    },
    {
     "frame": 3,
@@ -74,7 +89,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click OK.",
     "where": "Bottom right of the Add window.",
-    "good": "Upper and Lower are both ticked, so one program holds the code for both turrets."
+    "good": "Upper and Lower are both ticked, so one program holds the code for both turrets.",
+    "ja": {
+     "say": "「OK」をクリックします。",
+     "where": "「Add」画面の右下です。",
+     "good": "UpperとLowerの両方にチェックが入っているので、1つのプログラムに上下タレットのコードがまとまります。"
+    }
    },
    {
     "frame": 4,
@@ -86,7 +106,11 @@ export const LESSONS: Lesson[] = [
      40
     ],
     "say": "Click the pencil icon to edit the program.",
-    "where": "Left edge of the screen, second icon from the top."
+    "where": "Left edge of the screen, second icon from the top.",
+    "ja": {
+     "say": "鉛筆アイコンをクリックしてプログラムを編集します。",
+     "where": "画面左端、上から2つ目のアイコンです。"
+    }
    },
    {
     "frame": 6,
@@ -99,7 +123,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "This column is the process list.",
     "where": "Left side.",
-    "good": "Upper is the upper turret, Lower is the lower turret. Each has its own + for adding processes."
+    "good": "Upper is the upper turret, Lower is the lower turret. Each has its own + for adding processes.",
+    "ja": {
+     "say": "この列が工程リストです。",
+     "where": "画面の左側です。",
+     "good": "Upperは上タレット、Lowerは下タレットです。それぞれに工程を追加するための「+」があります。"
+    }
    },
    {
     "frame": 6,
@@ -111,7 +140,11 @@ export const LESSONS: Lesson[] = [
      330
     ],
     "say": "This is the Guide. It explains whatever field you click.",
-    "where": "Top left."
+    "where": "Top left.",
+    "ja": {
+     "say": "ここがGuide（ガイド）です。クリックした入力欄の説明が表示されます。",
+     "where": "画面の左上です。"
+    }
    },
    {
     "frame": 6,
@@ -123,9 +156,23 @@ export const LESSONS: Lesson[] = [
      336
     ],
     "say": "This is the 3D view. It shows the stock now and the finished part later.",
-    "where": "Top right."
+    "where": "Top right.",
+    "ja": {
+     "say": "ここが3Dビューです。今は素材が表示され、あとで完成形状が表示されます。",
+     "where": "画面の右上です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "Protonaを起動してプログラムを追加する",
+   "blurb": "Protonaを起動し、新しいプログラムを作って、画面の見方を覚えます。",
+   "goal": "Protonaを起動してプログラム「O0001」を追加し、よく使う3つの領域を確認します。",
+   "recap": [
+    "NT SmartXのメニューからProtonaを起動しました",
+    "上タレット・下タレット用のプログラムO0001を追加しました",
+    "工程リスト、Guide、3Dビューを確認しました"
+   ]
+  }
  },
  {
   "id": "material",
@@ -164,7 +211,13 @@ export const LESSONS: Lesson[] = [
      32
     ],
     "bg": "#1c5464",
-    "field": "xd"
+    "field": "xd",
+    "ja": {
+     "say": "素材の外径を入力します：100",
+     "where": "「WORKPIECE FIGURE」の「Outer diameter」欄です。",
+     "source": "図面に素材が示されています：Ø100の棒材です。",
+     "hint": "図面の素材径、100を入力します。"
+    }
    },
    {
     "frame": 7,
@@ -190,7 +243,13 @@ export const LESSONS: Lesson[] = [
      117,
      33
     ],
-    "bg": "#24242c"
+    "bg": "#24242c",
+    "ja": {
+     "say": "素材の長さを入力します：102",
+     "where": "「Outer diameter」の右、「Length」欄です。",
+     "source": "製品の長さは100です。素材は102で、両端に1mmずつ端面加工の取り代があります。レッスン9では背面にも同じ1mmを残します。",
+     "hint": "102を入力します（製品100mm＋両端1mmずつ）。"
+    }
    },
    {
     "frame": 8,
@@ -203,9 +262,23 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Leave the yellow values as they are.",
     "where": "COMMON: material, max spindle speed and clearance.",
-    "good": "Yellow means Protona filled in a default. You can change it when a job needs something else."
+    "good": "Yellow means Protona filled in a default. You can change it when a job needs something else.",
+    "ja": {
+     "say": "黄色の値はそのままにします。",
+     "where": "「COMMON」の材質、主軸最高回転数、クリアランスです。",
+     "good": "黄色はProtonaが入れた初期値です。加工に応じて変更できます。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "素材を設定する",
+   "blurb": "素材の寸法を入力します。残りはProtonaが入力します。",
+   "goal": "棒材の寸法を入力します。この画面のほかの項目には、すでに適切な値が入っています。",
+   "recap": [
+    "素材を入力しました：Ø100×102mm",
+    "黄色の初期値（材質、主軸最高回転数、クリアランス）はそのままにしました"
+   ]
+  }
  },
  {
   "id": "drawing-card",
@@ -231,7 +304,11 @@ export const LESSONS: Lesson[] = [
      "d45",
      "d60",
      "d90"
-    ]
+    ],
+    "ja": {
+     "say": "Xは直径値です。",
+     "where": "図面でØ60とあれば、Xに60と入力します。穴位置など一部の欄は半径値で入力します。どちらで入力するかは、画面左のGuideに必ず表示されます。"
+    }
    },
    {
     "frame": 0,
@@ -240,7 +317,11 @@ export const LESSONS: Lesson[] = [
     "where": "Every length on the front of this drawing is measured from that face. Only the back-side 25, turned in lesson 9, is measured from the back face.",
     "dims": [
      "z0"
-    ]
+    ],
+    "ja": {
+     "say": "Z0は製品の右端面です。",
+     "where": "この図面の正面側の長さは、すべてこの端面から測っています。レッスン9で加工する背面側の25だけは、背面の端面から測っています。"
+    }
    },
    {
     "frame": 0,
@@ -250,9 +331,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "z30",
      "z50"
-    ]
+    ],
+    "ja": {
+     "say": "チャック側はZがマイナスです。",
+     "where": "図面の「端面から30」は、ProtonaではZ-30になります。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "図面をProtonaの数値に読み替える",
+   "blurb": "図面の寸法をProtonaの数値にする方法を、1分で確認します。",
+   "goal": "形状を作る前に、図面の寸法をProtonaの数値に読み替える3つのルールを確認します。",
+   "recap": [
+    "Xは直径値",
+    "Z0は右端面",
+    "チャック側はZがマイナス"
+   ]
+  }
  },
  {
   "id": "turning",
@@ -277,7 +372,11 @@ export const LESSONS: Lesson[] = [
      35
     ],
     "say": "Click + under Upper.",
-    "where": "Left column: the + just above the word Lower."
+    "where": "Left column: the + just above the word Lower.",
+    "ja": {
+     "say": "「Upper」の下の「+」をクリックします。",
+     "where": "左の列、「Lower」の文字のすぐ上にある「+」です。"
+    }
    },
    {
     "frame": 14,
@@ -290,7 +389,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click L Spindle.",
     "where": "Middle of the window.",
-    "good": "L Spindle is the left (main) spindle. R Spindle is the right one, used for the back side later."
+    "good": "L Spindle is the left (main) spindle. R Spindle is the right one, used for the back side later.",
+    "ja": {
+     "say": "「L Spindle」をクリックします。",
+     "where": "画面の中央です。",
+     "good": "L SpindleはL側主軸（左・メイン主軸）、R SpindleはR側主軸です。R側主軸はあとで背面加工に使います。"
+    }
    },
    {
     "frame": 15,
@@ -302,7 +406,11 @@ export const LESSONS: Lesson[] = [
      130
     ],
     "say": "Click Turning.",
-    "where": "First tile, on the Outer tab."
+    "where": "First tile, on the Outer tab.",
+    "ja": {
+     "say": "「Turning」をクリックします。",
+     "where": "「Outer」タブの最初のタイルです。"
+    }
    },
    {
     "frame": 16,
@@ -315,7 +423,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Insert process.",
     "where": "The blue button at the bottom of the window.",
-    "good": "Rough, Finish and Face turning are already ticked, so one click makes both the roughing and the finishing process."
+    "good": "Rough, Finish and Face turning are already ticked, so one click makes both the roughing and the finishing process.",
+    "ja": {
+     "say": "「Insert process」をクリックします。",
+     "where": "画面下の青いボタンです。",
+     "good": "「Rough」「Finish」「Face turning」に最初からチェックが入っているので、1回のクリックで荒加工と仕上げ加工の工程ができます。"
+    }
    },
    {
     "frame": 18,
@@ -328,9 +441,23 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Look: the approach and cutting values are already filled in.",
     "where": "FACING APPROACH, the first X field.",
-    "good": "They come from the stock size and Nakamura's cutting data for the material. Yellow means you can change them."
+    "good": "They come from the stock size and Nakamura's cutting data for the material. Yellow means you can change them.",
+    "ja": {
+     "say": "アプローチと切削条件が、すでに入力されています。",
+     "where": "「FACING APPROACH」の最初のX欄です。",
+     "good": "素材の寸法と、材質に合わせた中村留の切削データから入力されます。黄色の値は変更できます。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "旋削工程を追加する",
+   "blurb": "1回のクリックで荒加工と仕上げ加工の工程ができます。",
+   "goal": "上タレットで、L側主軸の外径旋削工程を追加します。",
+   "recap": [
+    "1回の「Insert process」で「O.D. Rough」と「O.D. Finish」を追加しました",
+    "Protonaが入力したアプローチと切削条件を確認しました"
+   ]
+  }
  },
  {
   "id": "profile-1",
@@ -356,7 +483,11 @@ export const LESSONS: Lesson[] = [
      37
     ],
     "say": "Click PROCESS SHAPE SETTING.",
-    "where": "In the TURNING section."
+    "where": "In the TURNING section.",
+    "ja": {
+     "say": "「PROCESS SHAPE SETTING」をクリックします。",
+     "where": "「TURNING」の欄にあります。"
+    }
    },
    {
     "frame": 23,
@@ -383,7 +514,14 @@ export const LESSONS: Lesson[] = [
      32
     ],
     "bg": "#2c2434",
-    "field": "xd"
+    "field": "xd",
+    "ja": {
+     "say": "始点の直径を入力します：45",
+     "where": "「START」行のX欄です。",
+     "source": "右端面のいちばん小さい直径：Ø45です。",
+     "good": "Guideに「(diameter value)」と表示されています。この欄のXは直径値です。",
+     "hint": "図面でいちばん小さい直径、45を入力します。"
+    }
    },
    {
     "frame": 24,
@@ -407,7 +545,12 @@ export const LESSONS: Lesson[] = [
      110,
      31
     ],
-    "bg": "#1c546c"
+    "bg": "#1c546c",
+    "ja": {
+     "say": "Z欄をクリックします（すでに0が入っています）。",
+     "where": "「START」行、Xの右です。",
+     "source": "Z0は右端面です。"
+    }
    },
    {
     "frame": 25,
@@ -422,7 +565,11 @@ export const LESSONS: Lesson[] = [
     "where": "The Corner list, open below the START row.",
     "dims": [
      "c2"
-    ]
+    ],
+    "ja": {
+     "say": "「Chamfer」をクリックします。",
+     "where": "「START」行の下に開いた「Corner」の一覧です。"
+    }
    },
    {
     "frame": 27,
@@ -447,7 +594,13 @@ export const LESSONS: Lesson[] = [
      110,
      32
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "面取りの大きさを入力します：2",
+     "where": "「START」行の「Amount」欄です。",
+     "source": "図面のC2：2mmの面取りです。",
+     "hint": "図面のC2から、2を入力します。"
+    }
    },
    {
     "frame": 28,
@@ -459,7 +612,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click LINE to add the next element.",
-    "where": "The row of LINE, ARC and CORNER below the profile."
+    "where": "The row of LINE, ARC and CORNER below the profile.",
+    "ja": {
+     "say": "「LINE」をクリックして次の要素を追加します。",
+     "where": "形状の下にある「LINE」「ARC」「CORNER」の行です。"
+    }
    },
    {
     "frame": 29,
@@ -472,7 +629,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click the ← arrow.",
     "where": "The direction pad.",
-    "good": "The line runs left, toward the chuck."
+    "good": "The line runs left, toward the chuck.",
+    "ja": {
+     "say": "「←」の矢印をクリックします。",
+     "where": "方向ボタンです。",
+     "good": "直線は左、つまりチャック側へ進みます。"
+    }
    },
    {
     "frame": 30,
@@ -485,9 +647,24 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Leave Z empty and click CORNER.",
     "where": "Right end of the LINE, ARC, CORNER row.",
-    "good": "Where the drawing gives no length, leave the field empty. Protona works it out from the next element."
+    "good": "Where the drawing gives no length, leave the field empty. Protona works it out from the next element.",
+    "ja": {
+     "say": "Zは空欄のまま「CORNER」をクリックします。",
+     "where": "「LINE」「ARC」「CORNER」の行の右端です。",
+     "good": "図面に長さがない場合は空欄のままにします。Protonaが次の要素から計算します。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "形状：始点と面取り",
+   "blurb": "いちばん小さい直径から形状を始め、C2の面取りを付けます。",
+   "goal": "右端面のØ45から形状を始め、2mmの面取りを付けます。",
+   "recap": [
+    "形状をX45 Z0から始めました",
+    "始点にC2の面取りを付けました",
+    "わからない長さは空欄にして、Protonaに計算させました"
+   ]
+  }
  },
  {
   "id": "profile-2",
@@ -526,7 +703,13 @@ export const LESSONS: Lesson[] = [
      109,
      32
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "コーナーの半径を入力します：3",
+     "where": "「CORNER」行の「Radius」欄です。",
+     "source": "図面のR3です。",
+     "hint": "図面のR3から、3を入力します。"
+    }
    },
    {
     "frame": 32,
@@ -539,7 +722,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click LINE, then the ↖ arrow.",
     "where": "The LINE cell of the add row.",
-    "good": "↖ means the line rises as it moves toward the chuck: a taper."
+    "good": "↖ means the line rises as it moves toward the chuck: a taper.",
+    "ja": {
+     "say": "「LINE」をクリックし、続けて「↖」の矢印をクリックします。",
+     "where": "追加行の「LINE」です。",
+     "good": "「↖」は、チャック側へ進みながら上がる直線、つまりテーパです。"
+    }
    },
    {
     "frame": 33,
@@ -565,7 +753,13 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#2c2434",
-    "field": "xd"
+    "field": "xd",
+    "ja": {
+     "say": "終点の直径を入力します：60",
+     "where": "新しい「LINE」行のX欄です。",
+     "source": "図面のØ60です。",
+     "hint": "テーパが終わる位置の直径、60を入力します。"
+    }
    },
    {
     "frame": 34,
@@ -591,7 +785,13 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#2c2434",
-    "field": "z"
+    "field": "z",
+    "ja": {
+     "say": "終点の位置を入力します：-30",
+     "where": "同じ行のZ欄です。",
+     "source": "右端面から30です。チャック側はZがマイナスです。",
+     "hint": "チャック側はZがマイナスです。-30を入力します。"
+    }
    },
    {
     "frame": 35,
@@ -617,7 +817,14 @@ export const LESSONS: Lesson[] = [
      109,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "テーパの角度を入力します：60",
+     "where": "同じ行の「Angle」欄です。",
+     "source": "図面の60°です。",
+     "good": "ProtonaはZ軸から角度を測ります。0°がチャック側、90°が真上です。画面左のGuideに目盛りが表示されます。",
+     "hint": "図面の角度、60を入力します。"
+    }
    },
    {
     "frame": 37,
@@ -629,7 +836,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click LINE.",
-    "where": "The add row at the bottom."
+    "where": "The add row at the bottom.",
+    "ja": {
+     "say": "「LINE」をクリックします。",
+     "where": "下の追加行です。"
+    }
    },
    {
     "frame": 38,
@@ -641,7 +852,11 @@ export const LESSONS: Lesson[] = [
      57
     ],
     "say": "Click the ← arrow.",
-    "where": "The direction pad."
+    "where": "The direction pad.",
+    "ja": {
+     "say": "「←」の矢印をクリックします。",
+     "where": "方向ボタンです。"
+    }
    },
    {
     "frame": 39,
@@ -653,7 +868,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Leave Z empty again and click CORNER.",
-    "where": "Right end of the add row."
+    "where": "Right end of the add row.",
+    "ja": {
+     "say": "今回もZは空欄のまま「CORNER」をクリックします。",
+     "where": "追加行の右端です。"
+    }
    },
    {
     "frame": 40,
@@ -665,9 +884,23 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click CORNER-R.",
-    "where": "The small window: Select chamfer or corner."
+    "where": "The small window: Select chamfer or corner.",
+    "ja": {
+     "say": "「CORNER-R」をクリックします。",
+     "where": "小さな画面「Select chamfer or corner」です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "形状：コーナーと1つ目のテーパ",
+   "blurb": "R3のコーナーと、Ø60まで上がる60°のテーパを追加します。",
+   "goal": "R3のコーナーと、端面から30mmの位置でØ60になるテーパを追加します。",
+   "recap": [
+    "R3のコーナーを追加しました",
+    "X60 Z-30までの60°のテーパを作りました",
+    "チャック側はZがマイナスになることを確認しました"
+   ]
+  }
  },
  {
   "id": "profile-3",
@@ -705,7 +938,13 @@ export const LESSONS: Lesson[] = [
      108,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "コーナーの半径を入力します：3",
+     "where": "新しい「CORNER」行の「Radius」欄です。",
+     "source": "図面の2つ目のR3です。",
+     "hint": "3を入力します。"
+    }
    },
    {
     "frame": 42,
@@ -717,7 +956,11 @@ export const LESSONS: Lesson[] = [
      57
     ],
     "say": "Click the ↖ arrow for the next line.",
-    "where": "LINE is already added here, so the direction pad is open."
+    "where": "LINE is already added here, so the direction pad is open.",
+    "ja": {
+     "say": "次の直線のため「↖」の矢印をクリックします。",
+     "where": "「LINE」はすでに追加されているので、方向ボタンが開いています。"
+    }
    },
    {
     "frame": 43,
@@ -743,7 +986,13 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#1c546c",
-    "field": "xd"
+    "field": "xd",
+    "ja": {
+     "say": "終点の直径を入力します：90",
+     "where": "新しい「LINE」行のX欄です。",
+     "source": "図面のØ90です。",
+     "hint": "90を入力します。"
+    }
    },
    {
     "frame": 44,
@@ -769,7 +1018,13 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#2c2434",
-    "field": "z"
+    "field": "z",
+    "ja": {
+     "say": "終点の位置を入力します：-50",
+     "where": "同じ行のZ欄です。",
+     "source": "端面からチャック側へ50です。",
+     "hint": "チャック側はZがマイナスです。-50を入力します。"
+    }
    },
    {
     "frame": 45,
@@ -794,9 +1049,24 @@ export const LESSONS: Lesson[] = [
      108,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "テーパの角度を入力します：80",
+     "where": "同じ行の「Angle」欄です。",
+     "source": "図面の80°です。",
+     "hint": "80を入力します。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "形状：2つ目のテーパ",
+   "blurb": "2つ目のR3のコーナーと、Ø90まで上がる80°のテーパを追加します。",
+   "goal": "2つ目のR3のコーナーと、50mmの位置でØ90になる急なテーパを追加します。",
+   "recap": [
+    "2つ目のR3のコーナーを追加しました",
+    "X90 Z-50までの80°のテーパを作りました"
+   ]
+  }
  },
  {
   "id": "profile-4",
@@ -821,7 +1091,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click LINE, then the ← arrow.",
-    "where": "The add row at the bottom."
+    "where": "The add row at the bottom.",
+    "ja": {
+     "say": "「LINE」をクリックし、続けて「←」の矢印をクリックします。",
+     "where": "下の追加行です。"
+    }
    },
    {
     "frame": 47,
@@ -848,7 +1122,14 @@ export const LESSONS: Lesson[] = [
      32
     ],
     "bg": "#2c2434",
-    "field": "z"
+    "field": "z",
+    "ja": {
+     "say": "終点の位置を入力します：-80",
+     "where": "新しい「LINE」行のZ欄です。",
+     "source": "正面側の加工は、チャックに当たらないZ-80で止めます。残りのØ90はレッスン9で背面から加工します。",
+     "good": "今回はZを入力します。次の直線は真上に上がるので、Protonaは計算できません。",
+     "hint": "-80を入力します。"
+    }
    },
    {
     "frame": 48,
@@ -860,7 +1141,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click LINE.",
-    "where": "The add row at the bottom."
+    "where": "The add row at the bottom.",
+    "ja": {
+     "say": "「LINE」をクリックします。",
+     "where": "下の追加行です。"
+    }
    },
    {
     "frame": 49,
@@ -872,7 +1157,11 @@ export const LESSONS: Lesson[] = [
      57
     ],
     "say": "Click the ↑ arrow.",
-    "where": "The direction pad."
+    "where": "The direction pad.",
+    "ja": {
+     "say": "「↑」の矢印をクリックします。",
+     "where": "方向ボタンです。"
+    }
    },
    {
     "frame": 50,
@@ -897,7 +1186,13 @@ export const LESSONS: Lesson[] = [
      108,
      32
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "素材より上で終わるように入力します：104",
+     "where": "新しい「LINE」行のX欄です。",
+     "source": "Ø100の素材の少し外側です。工具が素材に当たりません。",
+     "hint": "Ø100の素材より少し大きい104を入力します。"
+    }
    },
    {
     "frame": 51,
@@ -909,7 +1204,11 @@ export const LESSONS: Lesson[] = [
      42
     ],
     "say": "Click the Update icon.",
-    "where": "Top right of the view: the two curved arrows."
+    "where": "Top right of the view: the two curved arrows.",
+    "ja": {
+     "say": "「Update」アイコンをクリックします。",
+     "where": "ビューの右上、2本の曲がった矢印です。"
+    }
    },
    {
     "frame": 53,
@@ -921,7 +1220,11 @@ export const LESSONS: Lesson[] = [
      426
     ],
     "say": "Here is your part in 3D.",
-    "where": "The 3D view."
+    "where": "The 3D view.",
+    "ja": {
+     "say": "製品の3Dです。",
+     "where": "3Dビューです。"
+    }
    },
    {
     "frame": 54,
@@ -933,9 +1236,22 @@ export const LESSONS: Lesson[] = [
      48
     ],
     "say": "Click CLOSE.",
-    "where": "Bottom right."
+    "where": "Bottom right.",
+    "ja": {
+     "say": "「CLOSE」をクリックします。",
+     "where": "右下です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "形状：仕上げて3Dで確認する",
+   "blurb": "形状を閉じると、製品が表示されます。",
+   "goal": "Ø90に沿って形状を延ばし、素材の外まで上げてから、製品を3Dで確認します。",
+   "recap": [
+    "形状をZ-80まで延ばし、X104まで上げました",
+    "仕上がった正面側を3Dで確認しました"
+   ]
+  }
  },
  {
   "id": "simulate",
@@ -961,7 +1277,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click ▶ next to N10M41(O.D. ROUGH).",
-    "where": "Right end of the process header."
+    "where": "Right end of the process header.",
+    "ja": {
+     "say": "「N10M41(O.D. ROUGH)」の横の「▶」をクリックします。",
+     "where": "工程の見出しの右端です。"
+    }
    },
    {
     "frame": 58,
@@ -974,7 +1294,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Watch the toolpath on the part.",
     "where": "The 3D view.",
-    "good": "Dotted lines are rapid moves. Solid lines are cutting."
+    "good": "Dotted lines are rapid moves. Solid lines are cutting.",
+    "ja": {
+     "say": "製品の上の加工パスを見ます。",
+     "where": "3Dビューです。",
+     "good": "点線は早送り、実線は切削送りです。"
+    }
    },
    {
     "frame": 59,
@@ -986,7 +1311,11 @@ export const LESSONS: Lesson[] = [
      34
     ],
     "say": "Roughing takes 7 minutes 00 seconds.",
-    "where": "The time next to ▶."
+    "where": "The time next to ▶.",
+    "ja": {
+     "say": "荒加工の加工時間は7分00秒です。",
+     "where": "「▶」の横の時間です。"
+    }
    },
    {
     "frame": 60,
@@ -998,7 +1327,11 @@ export const LESSONS: Lesson[] = [
      29
     ],
     "say": "Click the arrow to fold the process away.",
-    "where": "Left of N10M41(O.D. ROUGH)."
+    "where": "Left of N10M41(O.D. ROUGH).",
+    "ja": {
+     "say": "矢印をクリックして工程を折りたたみます。",
+     "where": "「N10M41(O.D. ROUGH)」の左です。"
+    }
    },
    {
     "frame": 61,
@@ -1010,7 +1343,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click ▶ next to N20M41(O.D. FINISH).",
-    "where": "Second process in the list."
+    "where": "Second process in the list.",
+    "ja": {
+     "say": "「N20M41(O.D. FINISH)」の横の「▶」をクリックします。",
+     "where": "一覧の2つ目の工程です。"
+    }
    },
    {
     "frame": 63,
@@ -1023,9 +1360,24 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Finishing takes 2 minutes 43 seconds.",
     "where": "The time next to ▶.",
-    "good": "These are machining times. They help with planning and quoting."
+    "good": "These are machining times. They help with planning and quoting.",
+    "ja": {
+     "say": "仕上げ加工の加工時間は2分43秒です。",
+     "where": "「▶」の横の時間です。",
+     "good": "これは加工時間です。工程の計画や見積りに役立ちます。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "シミュレーションと加工時間",
+   "blurb": "加工パスを動かし、工程ごとの加工時間を確認します。",
+   "goal": "荒加工と仕上げ加工の加工パスを動かし、それぞれの加工時間を確認します。",
+   "recap": [
+    "荒加工の加工パスを確認しました：07:00",
+    "仕上げ加工の加工パスを確認しました：02:43",
+    "正面側のプログラムができました"
+   ]
+  }
  },
  {
   "id": "side-holes",
@@ -1052,7 +1404,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click + under Upper.",
-    "where": "Left column: the + just above the word Lower."
+    "where": "Left column: the + just above the word Lower.",
+    "ja": {
+     "say": "「Upper」の下の「+」をクリックします。",
+     "where": "左の列、「Lower」の文字のすぐ上にある「+」です。"
+    }
    },
    {
     "frame": 73,
@@ -1064,7 +1420,11 @@ export const LESSONS: Lesson[] = [
      133
     ],
     "say": "Click L Spindle.",
-    "where": "Middle of the window."
+    "where": "Middle of the window.",
+    "ja": {
+     "say": "「L Spindle」をクリックします。",
+     "where": "画面の中央です。"
+    }
    },
    {
     "frame": 74,
@@ -1076,7 +1436,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click the Milling tab.",
-    "where": "Top of the window, middle tab."
+    "where": "Top of the window, middle tab.",
+    "ja": {
+     "say": "「Milling」タブをクリックします。",
+     "where": "画面上部、中央のタブです。"
+    }
    },
    {
     "frame": 75,
@@ -1089,7 +1453,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Side.",
     "where": "Right of Edge.",
-    "good": "Side drills into the outside diameter. Edge drills into the end face."
+    "good": "Side drills into the outside diameter. Edge drills into the end face.",
+    "ja": {
+     "say": "「Side」をクリックします。",
+     "where": "「Edge」の右です。",
+     "good": "「Side」は外周への穴あけ、「Edge」は端面への穴あけです。"
+    }
    },
    {
     "frame": 76,
@@ -1102,7 +1471,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Hole random with the C badge.",
     "where": "First tile, top left.",
-    "good": "Two tiles are called Hole random. The C badge indexes the part with the C-axis; the Y badge moves the tool with the Y-axis."
+    "good": "Two tiles are called Hole random. The C badge indexes the part with the C-axis; the Y badge moves the tool with the Y-axis.",
+    "ja": {
+     "say": "「C」マークの付いた「Hole random」をクリックします。",
+     "where": "左上、最初のタイルです。",
+     "good": "「Hole random」は2つあります。「C」マークはC軸でワークを割出し、「Y」マークはY軸で工具を動かします。"
+    }
    },
    {
     "frame": 77,
@@ -1115,7 +1489,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Insert process.",
     "where": "The blue button.",
-    "good": "Drill is already ticked. Center and Tap are not."
+    "good": "Drill is already ticked. Center and Tap are not.",
+    "ja": {
+     "say": "「Insert process」をクリックします。",
+     "where": "青いボタンです。",
+     "good": "「Drill」には最初からチェックが入っています。「Center」と「Tap」には入っていません。"
+    }
    },
    {
     "frame": 79,
@@ -1141,7 +1520,14 @@ export const LESSONS: Lesson[] = [
      116,
      33
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "開始位置を入力します：2",
+     "where": "「MACHINING CONDITION」の最初の欄です。",
+     "source": "ドリルは表面から2mm離れた位置から始まります。",
+     "good": "Guideの図では、表面からのすき間として示されています（「(radius value)」）。形状ではXは直径値でしたが、ここでは半径値です。",
+     "hint": "2を入力します。"
+    }
    },
    {
     "frame": 81,
@@ -1167,7 +1553,14 @@ export const LESSONS: Lesson[] = [
      116,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "穴の深さを入力します：15",
+     "where": "同じ行の「Cut depth」欄です。",
+     "source": "図面の「4×Ø10、深さ15」です。",
+     "good": "赤枠は、まだ入力が必要な値です。入力すると青に変わります。",
+     "hint": "図面の深さ、15を入力します。"
+    }
    },
    {
     "frame": 83,
@@ -1179,7 +1572,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click POSITION SETTING.",
-    "where": "In the POSITION section."
+    "where": "In the POSITION section.",
+    "ja": {
+     "say": "「POSITION SETTING」をクリックします。",
+     "where": "「POSITION」の欄にあります。"
+    }
    },
    {
     "frame": 84,
@@ -1207,7 +1604,14 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#2c2434",
-    "field": "xr"
+    "field": "xr",
+    "ja": {
+     "say": "基準Xを入力します：30",
+     "where": "「BASE」行のX欄です。",
+     "source": "穴はØ60の表面から始まります。半径値では30です。",
+     "good": "形状と違い、穴位置は半径値で入力します。この欄のGuideには「(radius value)」と表示されています。",
+     "hint": "この欄は半径値です。Ø60の半分は30です。"
+    }
    },
    {
     "frame": 86,
@@ -1233,7 +1637,13 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#2c2434",
-    "field": "z"
+    "field": "z",
+    "ja": {
+     "say": "穴の位置を入力します：-38",
+     "where": "「HOLE」行のZ欄です。",
+     "source": "端面からチャック側へ38です。",
+     "hint": "チャック側はZがマイナスです。-38を入力します。"
+    }
    },
    {
     "frame": 87,
@@ -1254,7 +1664,12 @@ export const LESSONS: Lesson[] = [
      111,
      33
     ],
-    "bg": "#1c546c"
+    "bg": "#1c546c",
+    "ja": {
+     "say": "C欄をクリックします（すでに0が入っています）。",
+     "where": "同じ行、Zの右です。",
+     "source": "1つ目の穴はC 0°の位置です。"
+    }
    },
    {
     "frame": 87,
@@ -1271,7 +1686,13 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "side"
     ],
-    "good": "Each hole is added the same way: HOLE ADD, then its Z and C."
+    "good": "Each hole is added the same way: HOLE ADD, then its Z and C.",
+    "ja": {
+     "say": "「HOLE ADD」をクリックします。残りの3つの穴が入ります。",
+     "where": "穴の行の下です。",
+     "source": "4つの穴はすべてZ-38で、90°おきのC 0・90・180・270です。",
+     "good": "どの穴も同じ手順で追加します：「HOLE ADD」を押してから、ZとCを入力します。"
+    }
    },
    {
     "frame": 96,
@@ -1283,7 +1704,11 @@ export const LESSONS: Lesson[] = [
      48
     ],
     "say": "Click CLOSE.",
-    "where": "Bottom right."
+    "where": "Bottom right.",
+    "ja": {
+     "say": "「CLOSE」をクリックします。",
+     "where": "右下です。"
+    }
    },
    {
     "frame": 99,
@@ -1296,9 +1721,25 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click ▶ next to N30M91(SIDE C RANDOM DRILL).",
     "where": "Third process in the list.",
-    "good": "The four holes take 03:08."
+    "good": "The four holes take 03:08.",
+    "ja": {
+     "say": "「N30M91(SIDE C RANDOM DRILL)」の横の「▶」をクリックします。",
+     "where": "一覧の3つ目の工程です。",
+     "good": "4つの穴の加工時間は03:08です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "C軸で外周に穴をあける",
+   "blurb": "C軸で割出しながら、Ø60の外周にØ10の穴を4つあけます。",
+   "goal": "外周からの穴あけ工程を追加し、90°おきに4つの穴を配置します。",
+   "recap": [
+    "「Side」タブから「SIDE C RANDOM DRILL」を追加しました",
+    "Guideの指示どおり、開始位置・深さ・基準Xを半径値で入力しました",
+    "Z-38、C 0・90・180・270の位置に穴を4つ配置しました",
+    "穴あけの加工時間は03:08です"
+   ]
+  }
  },
  {
   "id": "undo",
@@ -1324,7 +1765,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "This process is the wrong one: FACE C instead of SIDE C.",
     "where": "The process header.",
-    "good": "It came from the Hole random tile with the C badge on the Edge tab."
+    "good": "It came from the Hole random tile with the C badge on the Edge tab.",
+    "ja": {
+     "say": "この工程は間違いです。「SIDE C」ではなく「FACE C」になっています。",
+     "where": "工程の見出しです。",
+     "good": "「Edge」タブの、「C」マークの付いた「Hole random」から追加された工程です。"
+    }
    },
    {
     "frame": 69,
@@ -1336,7 +1782,11 @@ export const LESSONS: Lesson[] = [
      34
     ],
     "say": "Click ⋮ at the right end of the header.",
-    "where": "Three dots, right of the header."
+    "where": "Three dots, right of the header.",
+    "ja": {
+     "say": "見出しの右端の「⋮」をクリックします。",
+     "where": "見出しの右にある3つの点です。"
+    }
    },
    {
     "frame": 70,
@@ -1349,9 +1799,23 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Delete process.",
     "where": "The small menu.",
-    "good": "The same menu has Edit comment and Copy to the end."
+    "good": "The same menu has Edit comment and Copy to the end.",
+    "ja": {
+     "say": "「Delete process」をクリックします。",
+     "where": "小さなメニューです。",
+     "good": "同じメニューに「Edit comment」と「Copy to the end」もあります。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "間違いを直す：工程を削除する",
+   "blurb": "違うタイルを選んだときは、工程を削除してやり直します。",
+   "goal": "デモでは一度、違う「Hole random」のタイルを選んでいました。その工程を削除します。",
+   "recap": [
+    "工程の「⋮」メニューを開きました",
+    "間違えた工程を削除しました"
+   ]
+  }
  },
  {
   "id": "face-holes",
@@ -1378,7 +1842,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click + under Upper.",
-    "where": "Left column: the + just above the word Lower."
+    "where": "Left column: the + just above the word Lower.",
+    "ja": {
+     "say": "「Upper」の下の「+」をクリックします。",
+     "where": "左の列、「Lower」の文字のすぐ上にある「+」です。"
+    }
    },
    {
     "frame": 73,
@@ -1390,7 +1858,11 @@ export const LESSONS: Lesson[] = [
      133
     ],
     "say": "Click L Spindle.",
-    "where": "Middle of the window."
+    "where": "Middle of the window.",
+    "ja": {
+     "say": "「L Spindle」をクリックします。",
+     "where": "画面の中央です。"
+    }
    },
    {
     "frame": 106,
@@ -1402,7 +1874,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click the Milling tab.",
-    "where": "Top of the window."
+    "where": "Top of the window.",
+    "ja": {
+     "say": "「Milling」タブをクリックします。",
+     "where": "画面の上部です。"
+    }
    },
    {
     "frame": 107,
@@ -1415,7 +1891,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Hole random with the Y badge.",
     "where": "Edge tab, second row, last tile.",
-    "good": "The holes are off the centre line, so the tool moves in Y. Picking the C tile here is the mistake in lesson 6+."
+    "good": "The holes are off the centre line, so the tool moves in Y. Picking the C tile here is the mistake in lesson 6+.",
+    "ja": {
+     "say": "「Y」マークの付いた「Hole random」をクリックします。",
+     "where": "「Edge」タブの2段目、いちばん右のタイルです。",
+     "good": "穴が中心線から外れているので、工具をY方向に動かします。ここで「C」のタイルを選ぶのが、レッスン6+の間違いです。"
+    }
    },
    {
     "frame": 108,
@@ -1428,7 +1909,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Tick Center as well as Drill.",
     "where": "InsertProcess.",
-    "good": "Center is not ticked on this tile by default. With it ticked, one Insert makes a centre-drilling process before the drill."
+    "good": "Center is not ticked on this tile by default. With it ticked, one Insert makes a centre-drilling process before the drill.",
+    "ja": {
+     "say": "「Drill」に加えて「Center」にもチェックを入れます。",
+     "where": "「InsertProcess」です。",
+     "good": "このタイルでは「Center」に最初はチェックが入っていません。チェックを入れると、1回の追加でドリルの前にセンタ穴あけの工程ができます。"
+    }
    },
    {
     "frame": 108,
@@ -1440,7 +1926,11 @@ export const LESSONS: Lesson[] = [
      36
     ],
     "say": "Click Insert process.",
-    "where": "The blue button."
+    "where": "The blue button.",
+    "ja": {
+     "say": "「Insert process」をクリックします。",
+     "where": "青いボタンです。"
+    }
    },
    {
     "frame": 110,
@@ -1461,7 +1951,12 @@ export const LESSONS: Lesson[] = [
      116,
      31
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "開始位置の欄をクリックして入力します：2",
+     "where": "センタ穴あけの「MACHINING CONDITION」です。",
+     "source": "デモの設定：端面から2mm離れた位置から始めます。"
+    }
    },
    {
     "frame": 113,
@@ -1482,7 +1977,12 @@ export const LESSONS: Lesson[] = [
      116,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "「Cut depth」欄をクリックして入力します：1",
+     "where": "同じ行です。",
+     "source": "デモの設定：深さ1mmのセンタ穴です。"
+    }
    },
    {
     "frame": 115,
@@ -1494,7 +1994,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click POSITION SETTING.",
-    "where": "Centre drill, POSITION section."
+    "where": "Centre drill, POSITION section.",
+    "ja": {
+     "say": "「POSITION SETTING」をクリックします。",
+     "where": "センタ穴あけの「POSITION」の欄です。"
+    }
    },
    {
     "frame": 118,
@@ -1521,7 +2025,14 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "bg": "#1c5474",
-    "field": "xr"
+    "field": "xr",
+    "ja": {
+     "say": "1つ目の穴のXを入力します：10",
+     "where": "「HOLE」行のX欄です。",
+     "source": "穴は中心のまわりの10mmの格子に並んでいます（端面図）。",
+     "good": "Guideに「(radius value)」と表示されています。Xは中心から測ります。",
+     "hint": "10を入力します。"
+    }
    },
    {
     "frame": 120,
@@ -1546,7 +2057,13 @@ export const LESSONS: Lesson[] = [
      111,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "1つ目の穴のYを入力します：-10",
+     "where": "同じ行のY欄です。",
+     "source": "中心から1マス下です。",
+     "hint": "-10を入力します。"
+    }
    },
    {
     "frame": 120,
@@ -1560,7 +2077,12 @@ export const LESSONS: Lesson[] = [
     "say": "Click HOLE ADD. The other seven holes fill in.",
     "where": "Below the hole rows.",
     "after": 136,
-    "good": "The other holes are (0,-10), (-10,-10), (-10,0), (-10,10), (0,10), (10,10) and (10,0), entered the same way."
+    "good": "The other holes are (0,-10), (-10,-10), (-10,0), (-10,10), (0,10), (10,10) and (10,0), entered the same way.",
+    "ja": {
+     "say": "「HOLE ADD」をクリックします。残りの7つの穴が入ります。",
+     "where": "穴の行の下です。",
+     "good": "残りの穴の位置（X, Y）は、(0, -10)、(-10, -10)、(-10, 0)、(-10, 10)、(0, 10)、(10, 10)、(10, 0)です。どれも同じ手順で入力します。"
+    }
    },
    {
     "frame": 136,
@@ -1572,7 +2094,11 @@ export const LESSONS: Lesson[] = [
      48
     ],
     "say": "Click CLOSE.",
-    "where": "Bottom right."
+    "where": "Bottom right.",
+    "ja": {
+     "say": "「CLOSE」をクリックします。",
+     "where": "右下です。"
+    }
    },
    {
     "frame": 139,
@@ -1584,7 +2110,11 @@ export const LESSONS: Lesson[] = [
      24
     ],
     "say": "The drill reuses the same eight positions.",
-    "where": "Drill, POSITION section: \"Settings are linked.\""
+    "where": "Drill, POSITION section: \"Settings are linked.\"",
+    "ja": {
+     "say": "ドリルにも同じ8つの位置が使われます。",
+     "where": "ドリルの「POSITION」の欄：「Settings are linked.」"
+    }
    },
    {
     "frame": 140,
@@ -1605,7 +2135,12 @@ export const LESSONS: Lesson[] = [
      116,
      33
     ],
-    "bg": "#24242c"
+    "bg": "#24242c",
+    "ja": {
+     "say": "ドリルの開始位置の欄をクリックして入力します：2",
+     "where": "ドリルの「MACHINING CONDITION」です。",
+     "source": "デモの設定。センタ穴あけと同じです。"
+    }
    },
    {
     "frame": 145,
@@ -1617,7 +2152,11 @@ export const LESSONS: Lesson[] = [
      50
     ],
     "say": "Click the Tool field to pick the drill.",
-    "where": "Drill, PREPARE section."
+    "where": "Drill, PREPARE section.",
+    "ja": {
+     "say": "「Tool」欄をクリックしてドリルを選びます。",
+     "where": "ドリルの「PREPARE」の欄です。"
+    }
    },
    {
     "frame": 146,
@@ -1636,7 +2175,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click tool 11: Drill, radius 2.",
     "where": "The tool table, row 11.",
-    "good": "Radius 2 is a Ø4 drill, as on the drawing."
+    "good": "Radius 2 is a Ø4 drill, as on the drawing.",
+    "ja": {
+     "say": "工具11をクリックします：ドリル、半径2",
+     "where": "工具一覧の11行目です。",
+     "good": "半径2は、図面どおりØ4のドリルです。"
+    }
    },
    {
     "frame": 147,
@@ -1648,7 +2192,11 @@ export const LESSONS: Lesson[] = [
      30
     ],
     "say": "Click OK.",
-    "where": "Bottom right of the table."
+    "where": "Bottom right of the table.",
+    "ja": {
+     "say": "「OK」をクリックします。",
+     "where": "一覧の右下です。"
+    }
    },
    {
     "frame": 152,
@@ -1673,7 +2221,13 @@ export const LESSONS: Lesson[] = [
      116,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "ドリルの深さを入力します：20",
+     "where": "ドリルの「Cut depth」欄です。",
+     "source": "図面の「8×Ø4、深さ20」です。",
+     "hint": "20を入力します。"
+    }
    },
    {
     "frame": 156,
@@ -1685,7 +2239,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click ▶ next to the centre-drilling process.",
-    "where": "N40M91(FACE Y RANDOM CENTER)."
+    "where": "N40M91(FACE Y RANDOM CENTER).",
+    "ja": {
+     "say": "センタ穴あけ工程の横の「▶」をクリックします。",
+     "where": "「N40M91(FACE Y RANDOM CENTER)」です。"
+    }
    },
    {
     "frame": 160,
@@ -1697,7 +2255,11 @@ export const LESSONS: Lesson[] = [
      34
     ],
     "say": "Click ▶ next to the drilling process.",
-    "where": "N50M91(FACE Y RANDOM DRILL)."
+    "where": "N50M91(FACE Y RANDOM DRILL).",
+    "ja": {
+     "say": "穴あけ工程の横の「▶」をクリックします。",
+     "where": "「N50M91(FACE Y RANDOM DRILL)」です。"
+    }
    },
    {
     "frame": 162,
@@ -1709,9 +2271,24 @@ export const LESSONS: Lesson[] = [
      32
     ],
     "say": "Centre drilling takes 00:23 and drilling 03:15.",
-    "where": "The times next to ▶."
+    "where": "The times next to ▶.",
+    "ja": {
+     "say": "センタ穴あけは00:23、穴あけは03:15です。",
+     "where": "「▶」の横の時間です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "Y軸で端面に穴をあける",
+   "blurb": "端面にØ4の穴を8つ、センタ穴あけとドリルであけます。",
+   "goal": "端面のセンタ穴あけと穴あけを追加し、10mmの格子に穴を8つ配置して、ドリルを選びます。",
+   "recap": [
+    "1回の「Insert process」で「FACE Y RANDOM CENTER」と「FACE Y RANDOM DRILL」を追加しました",
+    "±10mmの格子に穴を8つ配置しました",
+    "Ø4のドリルを選び、深さを20mmにしました",
+    "加工時間：00:23と03:15"
+   ]
+  }
  },
  {
   "id": "transfer",
@@ -1739,7 +2316,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click + under Lower.",
     "where": "Left column, bottom.",
-    "good": "You add the transfer from the lower turret. Protona then puts it in both turret programs, so they meet at the hand-over."
+    "good": "You add the transfer from the lower turret. Protona then puts it in both turret programs, so they meet at the hand-over.",
+    "ja": {
+     "say": "「Lower」の下の「+」をクリックします。",
+     "where": "左の列の下側です。",
+     "good": "受け渡しは下タレットから追加します。Protonaは上下両方のタレットのプログラムに入れるので、受け渡しの位置で両者がそろいます。"
+    }
    },
    {
     "frame": 166,
@@ -1751,7 +2333,11 @@ export const LESSONS: Lesson[] = [
      133
     ],
     "say": "Click R Spindle.",
-    "where": "Middle of the window."
+    "where": "Middle of the window.",
+    "ja": {
+     "say": "「R Spindle」をクリックします。",
+     "where": "画面の中央です。"
+    }
    },
    {
     "frame": 167,
@@ -1763,7 +2349,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click the Other tab.",
-    "where": "Top of the window, right tab."
+    "where": "Top of the window, right tab.",
+    "ja": {
+     "say": "「Other」タブをクリックします。",
+     "where": "画面上部、右のタブです。"
+    }
    },
    {
     "frame": 168,
@@ -1776,7 +2366,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Simple.",
     "where": "Transfer tab, middle tile.",
-    "good": "Simple hands the part from the left spindle to the right one. Cut off and LR Grip are other ways to transfer."
+    "good": "Simple hands the part from the left spindle to the right one. Cut off and LR Grip are other ways to transfer.",
+    "ja": {
+     "say": "「Simple」をクリックします。",
+     "where": "「Transfer」タブの中央のタイルです。",
+     "good": "「Simple」はL側主軸からR側主軸へワークを受け渡します。ほかに「Cut off」と「LR Grip」の方法があります。"
+    }
    },
    {
     "frame": 169,
@@ -1789,7 +2384,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click Insert process.",
     "where": "The blue button.",
-    "good": "CAxis OFF and Work pusher ON are the defaults."
+    "good": "CAxis OFF and Work pusher ON are the defaults.",
+    "ja": {
+     "say": "「Insert process」をクリックします。",
+     "where": "青いボタンです。",
+     "good": "「CAxis」はOFF、「Work pusher」はONが初期値です。"
+    }
    },
    {
     "frame": 170,
@@ -1811,7 +2411,13 @@ export const LESSONS: Lesson[] = [
      405,
      34
     ],
-    "bg": "#24242c"
+    "bg": "#24242c",
+    "ja": {
+     "say": "「Sticking Length」欄をクリックして入力します：86",
+     "where": "「easy setup」画面のLSP側です。",
+     "source": "この棒材とチャックに合わせたデモの設定です。",
+     "good": "突出し長さは、チャックの爪の端から素材の端面までの距離です。"
+    }
    },
    {
     "frame": 174,
@@ -1832,7 +2438,12 @@ export const LESSONS: Lesson[] = [
      171,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "「Chuck Length」欄をクリックして入力します：100",
+     "where": "LSP、「Chuck」の右です。",
+     "source": "デモの設定：主軸端からチャック面までです。"
+    }
    },
    {
     "frame": 175,
@@ -1854,7 +2465,13 @@ export const LESSONS: Lesson[] = [
      405,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "「Jaw Length」欄をクリックして入力します：16",
+     "where": "LSPのいちばん下の行です。",
+     "source": "デモの設定です。",
+     "good": "コレットチャックの場合は0を入力するよう、Guideに表示されます。"
+    }
    },
    {
     "frame": 177,
@@ -1875,7 +2492,12 @@ export const LESSONS: Lesson[] = [
      406,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "「Chucking Width」欄をクリックして入力します：40",
+     "where": "「easy setup」画面のRSP側です。",
+     "source": "デモの設定：右のチャックがワークをつかむ長さです。"
+    }
    },
    {
     "frame": 179,
@@ -1887,7 +2509,11 @@ export const LESSONS: Lesson[] = [
      54
     ],
     "say": "Click the RSP Chuck list.",
-    "where": "RSP, second row."
+    "where": "RSP, second row.",
+    "ja": {
+     "say": "RSPの「Chuck」の一覧をクリックします。",
+     "where": "RSPの2行目です。"
+    }
    },
    {
     "frame": 180,
@@ -1899,7 +2525,11 @@ export const LESSONS: Lesson[] = [
      35
     ],
     "say": "Click KITAGAWA.",
-    "where": "The chuck makers list."
+    "where": "The chuck makers list.",
+    "ja": {
+     "say": "「KITAGAWA」をクリックします。",
+     "where": "チャックメーカーの一覧です。"
+    }
    },
    {
     "frame": 181,
@@ -1912,7 +2542,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click KITAGAWA-B206-D51.",
     "where": "Top of the model list.",
-    "good": "Picking a chuck from the list fills in its chuck length."
+    "good": "Picking a chuck from the list fills in its chuck length.",
+    "ja": {
+     "say": "「KITAGAWA-B206-D51」をクリックします。",
+     "where": "型式一覧のいちばん上です。",
+     "good": "一覧からチャックを選ぶと、チャック長さが入力されます。"
+    }
    },
    {
     "frame": 183,
@@ -1933,7 +2568,12 @@ export const LESSONS: Lesson[] = [
      406,
      34
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "ja": {
+     "say": "「Jaw Length」欄をクリックして入力します：40",
+     "where": "RSPのいちばん下の行です。",
+     "source": "デモの設定です。"
+    }
    },
    {
     "frame": 185,
@@ -1946,7 +2586,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click APPLY.",
     "where": "Bottom right.",
-    "good": "Protona adds TRANSFER #09 to both turrets, so the two programs meet at the hand-over."
+    "good": "Protona adds TRANSFER #09 to both turrets, so the two programs meet at the hand-over.",
+    "ja": {
+     "say": "「APPLY」をクリックします。",
+     "where": "右下です。",
+     "good": "Protonaは両方のタレットに「TRANSFER #09」を追加するので、受け渡しの位置で2つのプログラムがそろいます。"
+    }
    },
    {
     "frame": 188,
@@ -1958,7 +2603,11 @@ export const LESSONS: Lesson[] = [
      50
     ],
     "say": "Click the red Tool field: the transfer needs a tool too.",
-    "where": "PREPARE, in the lower transfer process."
+    "where": "PREPARE, in the lower transfer process.",
+    "ja": {
+     "say": "赤い「Tool」欄をクリックします。受け渡しにも工具の指定が必要です。",
+     "where": "下タレットの受け渡し工程の「PREPARE」です。"
+    }
    },
    {
     "frame": 190,
@@ -1970,7 +2619,11 @@ export const LESSONS: Lesson[] = [
      26
     ],
     "say": "Click tool 1, as the demo does.",
-    "where": "First row of the table."
+    "where": "First row of the table.",
+    "ja": {
+     "say": "デモと同じく、工具1をクリックします。",
+     "where": "一覧の1行目です。"
+    }
    },
    {
     "frame": 190,
@@ -1982,9 +2635,24 @@ export const LESSONS: Lesson[] = [
      30
     ],
     "say": "Click OK.",
-    "where": "Bottom right of the table."
+    "where": "Bottom right of the table.",
+    "ja": {
+     "say": "「OK」をクリックします。",
+     "where": "一覧の右下です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "R側主軸へワークを受け渡す",
+   "blurb": "背面加工のため、R側主軸がワークを受け取る工程を追加します。",
+   "goal": "下タレットに「Simple」の受け渡しを追加し、「easy setup」画面で両方のチャックを設定します。",
+   "recap": [
+    "「Lower」の「+」から「Simple」の受け渡しを追加しました",
+    "「easy setup」画面で左（LSP）と右（RSP）のチャックを設定しました",
+    "受け渡しの工具を選びました",
+    "「TRANSFER #09」が両方のタレットに入りました"
+   ]
+  }
  },
  {
   "id": "back-side",
@@ -2011,7 +2679,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click + under Lower.",
-    "where": "Left column, bottom."
+    "where": "Left column, bottom.",
+    "ja": {
+     "say": "「Lower」の下の「+」をクリックします。",
+     "where": "左の列の下側です。"
+    }
    },
    {
     "frame": 194,
@@ -2023,7 +2695,11 @@ export const LESSONS: Lesson[] = [
      133
     ],
     "say": "Click R Spindle.",
-    "where": "Middle of the window."
+    "where": "Middle of the window.",
+    "ja": {
+     "say": "「R Spindle」をクリックします。",
+     "where": "画面の中央です。"
+    }
    },
    {
     "frame": 195,
@@ -2035,7 +2711,11 @@ export const LESSONS: Lesson[] = [
      130
     ],
     "say": "Click Turning.",
-    "where": "First tile."
+    "where": "First tile.",
+    "ja": {
+     "say": "「Turning」をクリックします。",
+     "where": "最初のタイルです。"
+    }
    },
    {
     "frame": 196,
@@ -2048,7 +2728,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Untick Finish.",
     "where": "InsertProcess, second box.",
-    "good": "Only roughing is added here: the process list then shows a single O.D. ROUGH on the lower turret."
+    "good": "Only roughing is added here: the process list then shows a single O.D. ROUGH on the lower turret.",
+    "ja": {
+     "say": "「Finish」のチェックを外します。",
+     "where": "「InsertProcess」の2つ目のチェックボックスです。",
+     "good": "ここでは荒加工だけを追加します。工程リストには、下タレットの「O.D. ROUGH」が1つだけ表示されます。"
+    }
    },
    {
     "frame": 196,
@@ -2060,7 +2745,11 @@ export const LESSONS: Lesson[] = [
      36
     ],
     "say": "Click Insert process.",
-    "where": "The blue button."
+    "where": "The blue button.",
+    "ja": {
+     "say": "「Insert process」をクリックします。",
+     "where": "青いボタンです。"
+    }
    },
    {
     "frame": 199,
@@ -2082,7 +2771,13 @@ export const LESSONS: Lesson[] = [
      117,
      33
     ],
-    "bg": "#24242c"
+    "bg": "#24242c",
+    "ja": {
+     "say": "赤い「Allowance」欄をクリックして入力します：1",
+     "where": "「FACING」の右端です。",
+     "source": "端面加工の取り代1mmです。製品100mmに対して素材は102です。",
+     "good": "赤は、Protonaがまだこの値を必要としていることを示します。"
+    }
    },
    {
     "frame": 203,
@@ -2094,7 +2789,11 @@ export const LESSONS: Lesson[] = [
      35
     ],
     "say": "Click PROCESS SHAPE SETTING.",
-    "where": "In the TURNING section."
+    "where": "In the TURNING section.",
+    "ja": {
+     "say": "「PROCESS SHAPE SETTING」をクリックします。",
+     "where": "「TURNING」の欄にあります。"
+    }
    },
    {
     "frame": 206,
@@ -2106,7 +2805,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click Chamfer.",
-    "where": "The Corner list on the START row."
+    "where": "The Corner list on the START row.",
+    "ja": {
+     "say": "「Chamfer」をクリックします。",
+     "where": "「START」行の「Corner」の一覧です。"
+    }
    },
    {
     "frame": 207,
@@ -2130,7 +2833,12 @@ export const LESSONS: Lesson[] = [
      110,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "「Amount」欄をクリックして入力します：2",
+     "where": "「START」行の「Amount」欄です。",
+     "source": "図面どおり、背面の角にC2です。"
+    }
    },
    {
     "frame": 208,
@@ -2142,7 +2850,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click LINE.",
-    "where": "The add row."
+    "where": "The add row.",
+    "ja": {
+     "say": "「LINE」をクリックします。",
+     "where": "追加行です。"
+    }
    },
    {
     "frame": 209,
@@ -2155,7 +2867,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click the → arrow.",
     "where": "The direction pad.",
-    "good": "On the right spindle the part faces the other way, so this line runs to the right."
+    "good": "On the right spindle the part faces the other way, so this line runs to the right.",
+    "ja": {
+     "say": "「→」の矢印をクリックします。",
+     "where": "方向ボタンです。",
+     "good": "R側主軸ではワークの向きが逆になるので、この直線は右へ進みます。"
+    }
    },
    {
     "frame": 210,
@@ -2179,7 +2896,12 @@ export const LESSONS: Lesson[] = [
      110,
      32
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "Z欄をクリックして入力します：25",
+     "where": "新しい「LINE」行です。",
+     "source": "図面どおり、背面の端面から25です。"
+    }
    },
    {
     "frame": 213,
@@ -2203,7 +2925,12 @@ export const LESSONS: Lesson[] = [
      109,
      34
     ],
-    "bg": "#1c546c"
+    "bg": "#1c546c",
+    "ja": {
+     "say": "「START」行のX欄をクリックして値を変えます：90",
+     "where": "「START」行のX欄です。",
+     "source": "図面どおりØ90です。デモでは最初に80と入力してから直しています。値はあとからいつでも変更できます。"
+    }
    },
    {
     "frame": 214,
@@ -2215,7 +2942,11 @@ export const LESSONS: Lesson[] = [
      68
     ],
     "say": "Click LINE.",
-    "where": "The add row."
+    "where": "The add row.",
+    "ja": {
+     "say": "「LINE」をクリックします。",
+     "where": "追加行です。"
+    }
    },
    {
     "frame": 215,
@@ -2227,7 +2958,11 @@ export const LESSONS: Lesson[] = [
      57
     ],
     "say": "Click the ↑ arrow.",
-    "where": "The direction pad."
+    "where": "The direction pad.",
+    "ja": {
+     "say": "「↑」の矢印をクリックします。",
+     "where": "方向ボタンです。"
+    }
    },
    {
     "frame": 216,
@@ -2251,7 +2986,12 @@ export const LESSONS: Lesson[] = [
      109,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "ja": {
+     "say": "X欄をクリックして入力します：104",
+     "where": "新しい「LINE」行です。",
+     "source": "正面側と同じく、Ø100の素材の外まで上げます。"
+    }
    },
    {
     "frame": 221,
@@ -2263,7 +3003,11 @@ export const LESSONS: Lesson[] = [
      48
     ],
     "say": "Click CLOSE.",
-    "where": "Bottom right."
+    "where": "Bottom right.",
+    "ja": {
+     "say": "「CLOSE」をクリックします。",
+     "where": "右下です。"
+    }
    },
    {
     "frame": 225,
@@ -2275,7 +3019,11 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click ▶ next to N10M441(O.D. ROUGH).",
-    "where": "Last process in the list."
+    "where": "Last process in the list.",
+    "ja": {
+     "say": "「N10M441(O.D. ROUGH)」の横の「▶」をクリックします。",
+     "where": "一覧の最後の工程です。"
+    }
    },
    {
     "frame": 229,
@@ -2287,9 +3035,24 @@ export const LESSONS: Lesson[] = [
      32
     ],
     "say": "Back-side roughing takes 01:35.",
-    "where": "The time next to ▶."
+    "where": "The time next to ▶.",
+    "ja": {
+     "say": "背面の荒加工の加工時間は01:35です。",
+     "where": "「▶」の横の時間です。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "背面を旋削する",
+   "blurb": "R側主軸で、製品の背面を荒加工します。",
+   "goal": "R側主軸に荒加工を追加し、背面の形状（Ø90で長さ25mm、C2の面取り）を作ります。",
+   "recap": [
+    "下タレット・R側主軸に「O.D. Rough」を追加しました",
+    "背面の形状を作りました：C2付きのX90、Z25、X104まで",
+    "荒加工の加工時間は01:35です",
+    "製品全体のプログラムができました"
+   ]
+  }
  },
  {
   "id": "balance",
@@ -2315,7 +3078,11 @@ export const LESSONS: Lesson[] = [
      40
     ],
     "say": "Click the PROCESS icon.",
-    "where": "Left edge, third icon from the top."
+    "where": "Left edge, third icon from the top.",
+    "ja": {
+     "say": "「PROCESS」アイコンをクリックします。",
+     "where": "画面左端、上から3つ目のアイコンです。"
+    }
    },
    {
     "frame": 230,
@@ -2327,7 +3094,11 @@ export const LESSONS: Lesson[] = [
      37
     ],
     "say": "Click CHANGE VIEW.",
-    "where": "Bottom row of buttons, right end."
+    "where": "Bottom row of buttons, right end.",
+    "ja": {
+     "say": "「CHANGE VIEW」をクリックします。",
+     "where": "下のボタンの列の右端です。"
+    }
    },
    {
     "frame": 231,
@@ -2340,7 +3111,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "The upper turret on the L spindle has 16:29 of machining.",
     "where": "Top of the L spindle column.",
-    "good": "This is that turret's total machining time, not the cycle time."
+    "good": "This is that turret's total machining time, not the cycle time.",
+    "ja": {
+     "say": "L側主軸の上タレットの加工時間は16:29です。",
+     "where": "「L spindle」の列の上部です。",
+     "good": "これはそのタレットの合計加工時間で、サイクルタイムではありません。"
+    }
    },
    {
     "frame": 232,
@@ -2359,7 +3135,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Drag N20 (O.D. FINISH) across to the Lower lane.",
     "where": "Press on N20, move into the Lower lane beside it and let go. Or click N20, then the Lower lane.",
-    "good": "Protona rewrites the G- and M-codes for the other turret when you move a process."
+    "good": "Protona rewrites the G- and M-codes for the other turret when you move a process.",
+    "ja": {
+     "say": "「N20 (O.D. FINISH)」を「Lower」の列へドラッグします。",
+     "where": "N20を押したまま、すぐ横の「Lower」の列まで動かして離します。N20をクリックしてから「Lower」の列をクリックしても移せます。",
+     "good": "工程を移すと、Protonaがもう一方のタレット用にGコードとMコードを書き換えます。"
+    }
    },
    {
     "frame": 233,
@@ -2371,7 +3152,11 @@ export const LESSONS: Lesson[] = [
      40
     ],
     "say": "Upper's own time is down to 13:46. Lower now has the 02:43 finish.",
-    "where": "Top of the L spindle column."
+    "where": "Top of the L spindle column.",
+    "ja": {
+     "say": "上タレット自体の加工時間は13:46に減りました。下タレットには02:43の仕上げ加工が入りました。",
+     "where": "「L spindle」の列の上部です。"
+    }
    },
    {
     "frame": 233,
@@ -2383,7 +3168,11 @@ export const LESSONS: Lesson[] = [
      37
     ],
     "say": "Click WAITING INSERT.",
-    "where": "Bottom row of buttons."
+    "where": "Bottom row of buttons.",
+    "ja": {
+     "say": "「WAITING INSERT」をクリックします。",
+     "where": "下のボタンの列です。"
+    }
    },
    {
     "frame": 234,
@@ -2395,7 +3184,11 @@ export const LESSONS: Lesson[] = [
      46
     ],
     "say": "The wait code is already filled in: 100.",
-    "where": "Bottom of the screen."
+    "where": "Bottom of the screen.",
+    "ja": {
+     "say": "待ち合わせコードは、すでに入力されています：100",
+     "where": "画面の下部です。"
+    }
    },
    {
     "frame": 234,
@@ -2408,7 +3201,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click the ⊕ above N20 in the Lower lane.",
     "where": "Lower lane, L spindle.",
-    "good": "A wait needs one ⊕ in each turret. The one in the Upper lane, under N10, is already picked (yellow)."
+    "good": "A wait needs one ⊕ in each turret. The one in the Upper lane, under N10, is already picked (yellow).",
+    "ja": {
+     "say": "「Lower」の列で、N20の上の「⊕」をクリックします。",
+     "where": "「Lower」の列、L側主軸です。",
+     "good": "待ち合わせには、両方のタレットに「⊕」が1つずつ必要です。「Upper」の列のN10の下の「⊕」は、すでに選ばれています（黄色）。"
+    }
    },
    {
     "frame": 235,
@@ -2420,7 +3218,11 @@ export const LESSONS: Lesson[] = [
      37
     ],
     "say": "Click INSERT.",
-    "where": "Bottom right."
+    "where": "Bottom right.",
+    "ja": {
+     "say": "「INSERT」をクリックします。",
+     "where": "右下です。"
+    }
    },
    {
     "frame": 236,
@@ -2432,7 +3234,11 @@ export const LESSONS: Lesson[] = [
      37
     ],
     "say": "Click WAITING INSERT again.",
-    "where": "Bottom row of buttons."
+    "where": "Bottom row of buttons.",
+    "ja": {
+     "say": "もう一度「WAITING INSERT」をクリックします。",
+     "where": "下のボタンの列です。"
+    }
    },
    {
     "frame": 237,
@@ -2445,7 +3251,12 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click the ⊕ under M100(WAIT) in the Upper lane.",
     "where": "Upper lane, L spindle.",
-    "good": "This one is 101: Protona counts up for you."
+    "good": "This one is 101: Protona counts up for you.",
+    "ja": {
+     "say": "「Upper」の列で、M100(WAIT)の下の「⊕」をクリックします。",
+     "where": "「Upper」の列、L側主軸です。",
+     "good": "今回は101です。番号はProtonaが自動で進めます。"
+    }
    },
    {
     "frame": 237,
@@ -2457,7 +3268,11 @@ export const LESSONS: Lesson[] = [
      34
     ],
     "say": "Now click the ⊕ under N20 in the Lower lane.",
-    "where": "Lower lane, L spindle."
+    "where": "Lower lane, L spindle.",
+    "ja": {
+     "say": "続けて「Lower」の列で、N20の下の「⊕」をクリックします。",
+     "where": "「Lower」の列、L側主軸です。"
+    }
    },
    {
     "frame": 238,
@@ -2469,7 +3284,11 @@ export const LESSONS: Lesson[] = [
      37
     ],
     "say": "Click INSERT.",
-    "where": "Bottom right."
+    "where": "Bottom right.",
+    "ja": {
+     "say": "「INSERT」をクリックします。",
+     "where": "右下です。"
+    }
    },
    {
     "frame": 239,
@@ -2482,8 +3301,23 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Both wait codes are in: M100 and M101.",
     "where": "The two bars across the lanes.",
-    "good": "A wait code makes each turret stop until the other reaches the same code. Here M100 makes the finish wait for the roughing, and M101 holds side drilling until the finish is done, because drilling with the C-axis needs the spindle stopped. Where you put the waits decides what runs at the same time."
+    "good": "A wait code makes each turret stop until the other reaches the same code. Here M100 makes the finish wait for the roughing, and M101 holds side drilling until the finish is done, because drilling with the C-axis needs the spindle stopped. Where you put the waits decides what runs at the same time.",
+    "ja": {
+     "say": "2つの待ち合わせ（M100とM101）が入りました。",
+     "where": "両方の列にまたがる2本のバーです。",
+     "good": "待ち合わせコードを入れると、もう一方のタレットが同じコードに来るまで、それぞれのタレットが待ちます。ここではM100で仕上げ加工が荒加工の終わりを待ち、M101で穴あけが仕上げ加工の終わりを待ちます。C軸の穴あけには主軸の停止が必要だからです。待ち合わせの位置によって、同時に動かせる工程が決まります。"
+    }
    }
-  ]
+  ],
+  "ja": {
+   "title": "工程を移して待ち合わせを入れる",
+   "blurb": "タレットごとの加工時間を確認し、仕上げ加工を下タレットへ移して、待ち合わせを入れます。",
+   "goal": "「PROCESS」画面を開き、仕上げ加工をドラッグ＆ドロップで下タレットへ移して、待ち合わせを2つ入れます。",
+   "recap": [
+    "「PROCESS」画面でタレットごとの合計加工時間を確認しました",
+    "「O.D. Finish」を下タレットへドラッグしました：上タレット自体の加工時間が16:29から13:46になりました",
+    "待ち合わせM100とM101を入れました"
+   ]
+  }
  }
 ];

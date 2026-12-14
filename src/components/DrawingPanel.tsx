@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { t } from '../i18n';
 import type { CSSProperties } from 'react';
 import SampleDrawing from './SampleDrawing';
 
@@ -40,22 +41,22 @@ export default function DrawingPanel({ dims, style, compact, onHide }: { dims?: 
   });
 
   return (
-    <section className={`drawing-float${small ? ' is-small' : ''}`} style={style} aria-label="Sample drawing">
+    <section className={`drawing-float${small ? ' is-small' : ''}`} style={style} aria-label={t('Sample drawing', 'サンプル図面')}>
       <header>
-        <span>{small ? 'Sample drawing: no dimension on this step' : 'Sample drawing'}</span>
+        <span>{small ? t('Sample drawing: no dimension on this step', 'サンプル図面：このステップで使う寸法はありません') : t('Sample drawing', 'サンプル図面')}</span>
         <span className="df-actions">
           {compact && (
             <button type="button" onClick={() => setOpen((o) => !o)}>
-              {open ? 'Make small' : 'Open'}
+              {open ? t('Make small', '小さくする') : t('Open', '開く')}
             </button>
           )}
           {canZoom && (
             <button type="button" onClick={() => setWhole((w) => !w)}>
-              {whole ? 'Zoom to this step' : 'Whole drawing'}
+              {whole ? t('Zoom to this step', 'このステップを拡大') : t('Whole drawing', '図面全体')}
             </button>
           )}
           <button type="button" onClick={onHide}>
-            Hide
+            {t('Hide', '閉じる')}
           </button>
         </span>
       </header>

@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+
 /**
  * The deck's sample part, redrawn: front view (left) and end view (right).
  * Every dimension has an id so a lesson step can highlight the one it is about.
@@ -67,7 +69,7 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
 
   const ex = 730; // end view centre
   return (
-    <svg viewBox="0 0 900 540" className={`sample-drawing ${className ?? ''}`} role="img" aria-label="Sample part drawing">
+    <svg viewBox="0 0 900 540" className={`sample-drawing ${className ?? ''}`} role="img" aria-label={t('Sample part drawing', 'サンプル製品の図面')}>
       <defs>
         <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 1 L10 5 L0 9 z" fill="context-stroke" />
@@ -113,7 +115,7 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
       {dia('d45', 45, X0 + 34, 0)}
       {dia('d60', 60, X0 + 58, 30)}
       {dia('d90', 90, X0 + 82, 50)}
-      {dia('d100', 100, X0 + 106, -1, 'Ø100 stock')}
+      {dia('d100', 100, X0 + 106, -1, t('Ø100 stock', 'Ø100 素材'))}
 
       {/* lengths from the face */}
       {len('z30', 30, 0)}
@@ -158,7 +160,7 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
       {/* hole notes */}
       <g className={cls('side')}>
         <line x1={zx(38) + 12} y1={CY + 10} x2={zx(38) + 70} y2={bottom - 8} />
-        <text x={zx(38) + 74} y={bottom - 4}>4 × Ø10, 15 deep</text>
+        <text x={zx(38) + 74} y={bottom - 4}>{t('4 × Ø10, 15 deep', '4×Ø10 深さ15')}</text>
       </g>
 
       {/* end view */}
@@ -174,7 +176,7 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
           <circle key={`${x},${y}`} cx={ex + x * S} cy={CY - y * S} r={ry(4)} className="part" />
         ))}
         <line x1={ex + 10 * S + 6} y1={CY - 10 * S - 4} x2={ex + 74} y2={CY - ry(100) - 6} />
-        <text x={ex + 40} y={CY - ry(100) - 12}>8 × Ø4, 20 deep</text>
+        <text x={ex + 40} y={CY - ry(100) - 12}>{t('8 × Ø4, 20 deep', '8×Ø4 深さ20')}</text>
         <line x1={ex - 10 * S} y1={CY + ry(100) + 22} x2={ex} y2={CY + ry(100) + 22} markerStart="url(#arr)" markerEnd="url(#arr)" />
         <line x1={ex} y1={CY + ry(100) + 22} x2={ex + 10 * S} y2={CY + ry(100) + 22} markerStart="url(#arr)" markerEnd="url(#arr)" />
         <text x={ex - 5 * S} y={CY + ry(100) + 17} textAnchor="middle">10</text>
@@ -185,13 +187,13 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
       {axes && (
         <g className="axes">
           <line x1={X0} y1={CY + ry(100) + 150} x2={X0 - 120} y2={CY + ry(100) + 150} markerEnd="url(#arr)" />
-          <text x={X0 - 124} y={CY + ry(100) + 154} textAnchor="end">−Z, toward the chuck</text>
+          <text x={X0 - 124} y={CY + ry(100) + 154} textAnchor="end">{t('−Z, toward the chuck', '−Z（チャック側）')}</text>
           <circle cx={X0} cy={CY + ry(100) + 150} r={4} />
           <text x={X0 + 10} y={CY + ry(100) + 154}>Z0</text>
         </g>
       )}
-      <text x={zx(100)} y={28} className="view-label">FRONT</text>
-      <text x={ex - ry(100)} y={28} className="view-label">END (from the right)</text>
+      <text x={zx(100)} y={28} className="view-label">{t('FRONT', '正面図')}</text>
+      <text x={ex - ry(100)} y={28} className="view-label">{t('END (from the right)', '側面図（右から見る）')}</text>
     </svg>
   );
 }

@@ -7,10 +7,12 @@ import SampleDrawing from '../components/SampleDrawing';
 import DrawingPanel from '../components/DrawingPanel';
 import { drawingOpen, getProgress, markDone, saveStep, setDrawingOpen, setTipSeen, tipSeen } from '../lib/progress';
 import { sameValue, wrongReason } from '../lib/check';
+import { t } from '../i18n';
+import LangSwitch from '../components/LangSwitch';
+import { lessonLabel, lrecap, lt, stx } from '../lib/text';
 
 const FW = 1280;
 const FH = 1024;
-const MIN_SCALE = 0.9; // close-ups never go smaller than this, so Protona's labels stay readable
 const MARGIN = 48;
 const LABEL_GAP = 15; // number boxes include the field's floating label: the typing area starts below it // keep this much of the frame around the target
 const frameSrc = (n: number) => `${import.meta.env.BASE_URL}frames/f${String(n).padStart(3, '0')}.webp`;
@@ -31,16 +33,25 @@ function useSize<T extends HTMLElement>() {
 }
 
 /** Highlight the value inside the instruction, e.g. "Type the start diameter: 45." */
+/** Keep coordinates such as Z-30, -10 or (0, -10) on one line: browsers may break after a hyphen. */
+function nobr(text?: string) {
+  if (!text) return text;
+  const parts = text.split(/((?:[XYZC] ?)?-\d+(?:\.\d+)?|\(-?\d+, -?\d+\))/);
+  return parts.map((p, k) => (k % 2 ? <span key={k} className="nb">{p}</span> : p));
+}
+
 function Say({ step }: { step: Step }) {
   const v = step.value;
-  if (!v || step.kind === 'click' || step.kind === 'look') return <p className="say">{step.say}</p>;
-  const i = step.say.lastIndexOf(v);
-  if (i < 0) return <p className="say">{step.say}</p>;
+  const say = stx(step, 'say') ?? step.say;
+  if (!v || step.kind === 'click' || step.kind === 'look') return <p className="say">{nobr(say)}</p>;
+  const i = say.lastIndexOf(v);
+  if (i < 0) return <p className="say">{nobr(say)}</p>;
+  const rest = say.slice(i + v.length);
   return (
     <p className="say">
-      {step.say.slice(0, i)}
-      <span className="val">{v}</span>
-      {step.say.slice(i + v.length) === '.' ? '' : step.say.slice(i + v.length)}
+      {nobr(say.slice(0, i))}
+      <span className="val nb">{v}</span>
+      {rest === '.' || rest === '。' ? '' : rest}
     </p>
   );
 }
@@ -58,7 +69,7 @@ export default function LessonPage() {
   const [, setMisses] = useState(0);
   const [hint, setHint] = useState<string | null>(null);
   const [pulse, setPulse] = useState(0);
-  const [whole, setWhole] = useState(false);
+  const whole = true; // the whole Protona screen is always shown: no close-ups
   const [drawing, setDrawingState] = useState(drawingOpen);
   const [tip, setTip] = useState(() => !tipSeen());
   const [typed, setTyped] = useState('');
@@ -90,7 +101,7 @@ export default function LessonPage() {
     setFilled(false);
     origin.current = null;
     saveStep(lesson.id, at);
-    document.title = `${lesson.num === 'Card' ? '' : `Lesson ${lesson.num}: `}${lesson.title} | Protona Training`;
+    document.title = `${lessonLabel(lesson)}: ${lt(lesson, 'title')} | ${t('Protona Training', 'Protonaトレーニング')}`;
   }, [lesson]);
 
   const step: Step | undefined = lesson?.steps[i];
@@ -183,7 +194,11 @@ export default function LessonPage() {
     setMisses((m) => m + 1);
     setPulse((p) => p + 1);
     if (step && step.kind !== 'type') {
-      setHint(step.kind === 'drag' ? 'Press on the green box, move into the dashed box and let go. Or click one, then the other.' : 'Click inside the green box.');
+      setHint(
+        step.kind === 'drag'
+          ? t('Press on the green box, move into the dashed box and let go. Or click one, then the other.', '緑の枠を押したまま点線の枠まで動かして離します。緑の枠をクリックしてから点線の枠をクリックしても移せます。')
+          : t('Click inside the green box.', '緑の枠の中をクリックします。'),
+      );
     }
   }, [step]);
 
@@ -194,7 +209,7 @@ export default function LessonPage() {
     const H = Math.max(stage.h - 32, 160);
     const fit = Math.min(W / FW, H / FH, 1);
     const box = phase === 'step' ? step?.box : undefined;
-    const s = whole || !box ? fit : Math.min(1, Math.max(fit, MIN_SCALE));
+    const s = fit;
     const vw = Math.min(W, FW * s);
     const vh = Math.min(H, FH * s);
     const cw = vw / s;
@@ -319,7 +334,7 @@ export default function LessonPage() {
       return;
     }
     miss();
-    setHint(wrongReason(typed, step.value, step.field) ?? step.hint ?? `Type ${step.value}.`);
+    setHint(wrongReason(typed, step.value, step.field) ?? stx(step, 'hint') ?? t(`Type ${step.value}.`, `${step.value}を入力します。`));
   };
 
   // keyboard: Enter or Space walks through everything. On a number step the first press puts the
@@ -410,9 +425,9 @@ export default function LessonPage() {
   if (!lesson) {
     return (
       <div className="wrap page-head">
-        <h1>Lesson not found</h1>
+        <h1>{t('Lesson not found', 'レッスンが見つかりません')}</h1>
         <p className="lead">
-          <Link className="text-link" to="/lessons">See all lessons</Link>
+          <Link className="text-link" to="/lessons">{t('See all lessons', 'レッスン一覧を見る')}</Link>
         </p>
       </div>
     );
@@ -420,16 +435,16 @@ export default function LessonPage() {
 
   const total = lesson.steps.length;
   const isCard = !!lesson.card;
-  const label = lesson.num === 'Card' ? 'Card' : `Lesson ${lesson.num}`;
+  const label = lessonLabel(lesson);
   const doneCount = phase === 'end' ? total : i;
   const showDrawing = drawing && !isCard;
-  const body = step ? [step.where, step.kind === 'type' || step.kind === 'fill' ? step.source : undefined].filter(Boolean).join(' ') : '';
+  const body = step ? [stx(step, 'where'), step.kind === 'type' || step.kind === 'fill' ? stx(step, 'source') : undefined].filter(Boolean).join(t(' ', '')) : '';
 
   // The drawing goes in a steady corner: top right unless that would cover the green box, then the
   // next corner that doesn't. Its size stays the same from step to step.
   const drawCompact = !(phase === 'step' && step?.dims && step.dims.length > 0);
   const drawStyle = (() => {
-    const M = 14, HEAD = 37, BOTTOM = 54;
+    const M = 14, HEAD = 37, BOTTOM = 14;
     const W = stage.w, H = stage.h;
     const width = Math.round(Math.min(620, W * 0.56, (H * 0.62 - HEAD) * (900 / 540)));
     const height = drawCompact ? HEAD : Math.round(width * (540 / 900) + HEAD);
@@ -456,17 +471,18 @@ export default function LessonPage() {
       <header className="lesson-bar">
         <div className="lesson-bar-inner">
           <Link to="/lessons" className="lesson-back">
-            <span aria-hidden="true">←</span> Lessons
+            <span aria-hidden="true">←</span> {t('Lessons', 'レッスン一覧')}
           </Link>
           <div className="lesson-bar-title">
-            <span className="lesson-bar-num">{label}</span> {lesson.title}
+            <span className="lesson-bar-num">{label}</span> {lt(lesson, 'title')}
           </div>
           <div className="lesson-bar-right">
             {!isCard && (
-              <button type="button" className="bar-toggle" aria-pressed={drawing} onClick={() => setDrawing(!drawing)} title="Press D to open or close">
-                {drawing ? 'Hide drawing' : 'Show drawing'}
+              <button type="button" className="bar-toggle" aria-pressed={drawing} onClick={() => setDrawing(!drawing)} title={t('Press D to open or close', 'Dキーでも開閉できます')}>
+                {drawing ? t('Hide drawing', '図面を閉じる') : t('Show drawing', '図面を表示')}
               </button>
             )}
+            <LangSwitch />
           </div>
         </div>
         <nav className="steps-line" aria-label={`Lesson progress: step ${Math.min(i + 1, total)} of ${total}`}>
@@ -475,8 +491,8 @@ export default function LessonPage() {
               type="button"
               key={n}
               className={n < doneCount ? 'is-done' : n === i && phase === 'step' ? 'is-now' : ''}
-              title={`Step ${n + 1}: ${st.say}`}
-              aria-label={`Go to step ${n + 1}`}
+              title={t(`Step ${n + 1}: ${st.say}`, `ステップ${n + 1}：${stx(st, 'say')}`)}
+              aria-label={t(`Go to step ${n + 1}`, `ステップ${n + 1}へ移動`)}
               aria-current={n === i && phase === 'step' ? 'step' : undefined}
               onClick={() => goTo(n)}
             />
@@ -506,7 +522,7 @@ export default function LessonPage() {
                   ref={canvasRef}
                   className="stage-img"
                   role="img"
-                  aria-label={phase === 'step' && step ? `Protona screen: ${step.where ?? step.say}` : `Protona screen for ${lesson.title}`}
+                  aria-label={phase === 'step' && step ? t(`Protona screen: ${step.where ?? step.say}`, `Protonaの画面：${stx(step, 'where') ?? stx(step, 'say')}`) : t(`Protona screen for ${lesson.title}`, `${lt(lesson, 'title')}のProtona画面`)}
                   style={{ width: view.vw, height: view.vh }}
                 />
                 {vis?.box && (
@@ -550,13 +566,6 @@ export default function LessonPage() {
             )
           )}
 
-          {!isCard && phase === 'step' && (
-            <div className="stage-tools">
-              <button type="button" className="stage-tool" aria-pressed={whole} onClick={() => setWhole((w) => !w)}>
-                {whole ? 'Back to close-up' : 'See whole screen'}
-              </button>
-            </div>
-          )}
 
           {showDrawing && stage.w > 0 && <DrawingPanel key={drawCompact ? `c${i}` : 'full'} dims={phase === 'step' ? step?.dims : undefined} compact={drawCompact} style={drawStyle} onHide={() => setDrawing(false)} />}
         </div>
@@ -565,70 +574,73 @@ export default function LessonPage() {
           {phase === 'step' && step && (
             <>
               <div className="panel-body">
-                {i === 0 && resumedAt === 0 && <p className="goal">{lesson.goal}</p>}
+                {i === 0 && resumedAt === 0 && <p className="goal">{lt(lesson, 'goal')}</p>}
                 {resumedAt > 0 && i === resumedAt && (
                   <p className="goal">
-                    Picked up where you left off.{' '}
+                    {t('Picked up where you left off.', '前回の続きから再開しました。')}{' '}
                     <button type="button" className="inline-btn" onClick={() => { setResumedAt(0); goTo(0); }}>
-                      Start the lesson over
+                      {t('Start the lesson over', '最初からやり直す')}
                     </button>
                   </p>
                 )}
                 <div className="step-block">
                   <p className="step-count">
-                    Step {i + 1} of {total}
+                    {t(`Step ${i + 1} of ${total}`, `ステップ${i + 1}／${total}`)}
                   </p>
                   <Say step={step} />
-                  {body && <p className="body">{body}</p>}
-                  {step.kind === 'read' && step.source && <p className="body">{step.source}</p>}
+                  {body && <p className="body">{nobr(body)}</p>}
+                  {step.kind === 'read' && step.source && <p className="body">{nobr(stx(step, 'source'))}</p>}
                 </div>
                 {tip && i === resumedAt && !isCard && (
                   <div className="tip">
                     <p>
-                      <strong>First time here?</strong> Do what this panel says on the green box, or press Enter to go step by step. Numbers come from the sample drawing: Show drawing, top right.
+                      {t(
+                        <><strong>First time here?</strong> Do what this panel says on the green box, or press Enter to go step by step. Numbers come from the sample drawing: Show drawing, top right.</>,
+                        <><strong>はじめての方へ</strong>　この欄の指示どおりに緑の枠を操作します。Enterキーを押すと1ステップずつ進みます。数値はサンプル図面にあります（右上の「図面を表示」）。</>,
+                      )}
                     </p>
                     <button type="button" className="tip-close" onClick={dismissTip}>
-                      Got it
+                      {t('Got it', 'わかりました')}
                     </button>
                   </div>
                 )}
                 {hint && (
                   <p className="hint" role="status">
-                    {hint}
+                    {nobr(hint ?? undefined)}
                   </p>
                 )}
                 {step.dims && step.dims.length > 0 && !isCard && !drawing && (
                   <button type="button" className="inline-btn drawing-link" onClick={() => setDrawing(true)}>
-                    Show this on the drawing
+                    {t('Show this on the drawing', '図面で確認する')}
                   </button>
                 )}
                 {step.good && (
                   <div className="good">
-                    <p className="good-title">Good to know</p>
-                    <p>{step.good}</p>
+                    <p className="good-title">{t('Good to know', 'ポイント')}</p>
+                    <p>{nobr(stx(step, 'good'))}</p>
                   </div>
                 )}
-                {step.unconfirmed && <p className="unconfirmed">Not yet confirmed with Nakamura-Tome.</p>}
+                {step.unconfirmed && <p className="unconfirmed">{t('Not yet confirmed with Nakamura-Tome.', '中村留で確認中です。')}</p>}
               </div>
               <div className="panel-foot">
                 <button type="button" className="btn btn-quiet" onClick={() => goTo(i - 1)} disabled={i === 0}>
-                  Back
+                  {t('Back', '戻る')}
                 </button>
                 <span className="spacer" />
                 <span className="key-hint">
                   {step.kind === 'type' && typed.trim() !== '' && !sameValue(typed, step.value ?? '')
-                    ? 'Enter to check'
+                    ? t('Enter to check', 'Enterで確認')
                     : (step.kind === 'type' && !sameValue(typed, step.value ?? '')) || (step.kind === 'fill' && !filled)
-                      ? 'Enter fills it in'
-                      : 'Enter to continue'}
+                      ? t('Enter fills it in', 'Enterで入力')
+                      : t('Enter to continue', 'Enterで次へ')}
                 </span>
                 {step.kind === 'look' || step.kind === 'read' ? (
                   <button type="button" className="btn btn-primary" onClick={succeed} autoFocus>
-                    Next
+                    {t('Next', '次へ')}
                   </button>
                 ) : (
                   <button type="button" className="btn btn-secondary" onClick={succeed}>
-                    Skip step
+                    {t('Skip step', 'スキップ')}
                   </button>
                 )}
               </div>
@@ -639,37 +651,42 @@ export default function LessonPage() {
             <>
               <div className="panel-body">
                 <div className="step-block">
-                  <p className="step-count done-mark">{label} complete</p>
-                  <h1 className="end-title">{lesson.title}</h1>
+                  <p className="step-count done-mark">{t(`${label} complete`, `${label}完了`)}</p>
+                  <h1 className="end-title">{lt(lesson, 'title')}</h1>
                 </div>
                 <div>
-                  <p className="good-title">What you did</p>
+                  <p className="good-title">{t('What you did', 'このレッスンで行ったこと')}</p>
                   <ul className="recap">
-                    {lesson.recap.map((r) => (
-                      <li key={r}>{r}</li>
+                    {lrecap(lesson).map((r) => (
+                      <li key={r}>{nobr(r)}</li>
                     ))}
                   </ul>
                 </div>
                 {next ? (
                   <p className="body">
-                    Next: <strong>{next.num === 'Card' ? '' : `Lesson ${next.num}, `}{next.title}</strong>
+                    {t('Next: ', '次：')}
+                    <strong>
+                      {next.num === 'Card' ? '' : t(`Lesson ${next.num}, `, `レッスン${next.num}「`)}
+                      {lt(next, 'title')}
+                      {next.num === 'Card' ? '' : t('', '」')}
+                    </strong>
                   </p>
                 ) : (
-                  <p className="body">That was the last lesson. The whole part is programmed, and the finishing pass now runs on the lower turret.</p>
+                  <p className="body">{t('That was the last lesson. The whole part is programmed, and the finishing pass now runs on the lower turret.', 'これで最後のレッスンです。製品全体のプログラムができ、仕上げ加工は下タレットで行うようになりました。')}</p>
                 )}
               </div>
               <div className="panel-foot">
                 <button type="button" className="btn btn-quiet" onClick={() => { setResumedAt(0); goTo(0); }}>
-                  Do it again
+                  {t('Do it again', 'もう一度')}
                 </button>
                 <span className="spacer" />
                 {next ? (
                   <button type="button" className="btn btn-primary" onClick={() => navigate(`/lesson/${next.id}`)} autoFocus>
-                    Next lesson
+                    {t('Next lesson', '次のレッスン')}
                   </button>
                 ) : (
                   <Link to="/lessons" className="btn btn-primary">
-                    All lessons
+                    {t('All lessons', 'レッスン一覧')}
                   </Link>
                 )}
               </div>
@@ -687,7 +704,8 @@ interface View {
   oy: number;
 }
 
-const TAGS: Partial<Record<Step['kind'], string>> = { click: 'Click', fill: 'Click', type: 'Type', look: 'Look', drag: 'Drag' };
+const TAGS_EN: Partial<Record<Step['kind'], string>> = { click: 'Click', fill: 'Click', type: 'Type', look: 'Look', drag: 'Drag' };
+const TAGS_JA: Partial<Record<Step['kind'], string>> = { click: 'クリック', fill: 'クリック', type: '入力', look: '確認', drag: 'ドラッグ' };
 
 function Spot({ frame, boxKey, box, kind, target, armed, view, pulse, size }: { frame?: number; boxKey: string; box: Box; kind: Step['kind']; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
   const pad = kind === 'type' || kind === 'fill' ? 3 : 4;
@@ -698,15 +716,15 @@ function Spot({ frame, boxKey, box, kind, target, armed, view, pulse, size }: { 
     h: b[3] * view.s + pad * 2,
   });
   const a = rect(box);
-  const t = target ? rect(target) : null;
+  const tg = target ? rect(target) : null;
   const hole = (r: { x: number; y: number; w: number; h: number }) => ` M${r.x} ${r.y}h${r.w}v${r.h}h${-r.w}Z`;
   // the label sits just above the box, or below it when there is no room
   const tagPos = (r: { x: number; y: number; h: number }) => ({ left: Math.max(0, r.x), top: r.y >= 22 ? r.y - 21 : r.y + r.h });
-  const tag = TAGS[kind];
+  const tag = t(TAGS_EN, TAGS_JA)[kind];
   return (
     <>
       <svg className="dim-svg" width={size.w} height={size.h} aria-hidden="true">
-        <path fillRule="evenodd" d={`M0 0H${size.w}V${size.h}H0Z${hole(a)}${t ? hole(t) : ''}`} />
+        <path fillRule="evenodd" d={`M0 0H${size.w}V${size.h}H0Z${hole(a)}${tg ? hole(tg) : ''}`} />
       </svg>
       <div key={`b-${boxKey}`} className={`spot${pulse ? ' pulse' : ''}`} data-frame={frame} style={{ left: a.x, top: a.y, width: a.w, height: a.h }} />
       {tag && (
@@ -714,11 +732,11 @@ function Spot({ frame, boxKey, box, kind, target, armed, view, pulse, size }: { 
           {tag}
         </span>
       )}
-      {t && (
+      {tg && (
         <>
-          <div className={`spot spot-target${armed ? ' armed' : ''}`} style={{ left: t.x, top: t.y, width: t.w, height: t.h }} />
-          <span className="spot-tag is-target" style={tagPos(t)} aria-hidden="true">
-            Drop here
+          <div className={`spot spot-target${armed ? ' armed' : ''}`} style={{ left: tg.x, top: tg.y, width: tg.w, height: tg.h }} />
+          <span className="spot-tag is-target" style={tagPos(tg)} aria-hidden="true">
+            {t('Drop here', 'ここに離す')}
           </span>
         </>
       )}

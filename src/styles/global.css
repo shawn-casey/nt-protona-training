@@ -383,3 +383,29 @@ p { margin: 0; }
 .sample-drawing .axes circle { fill: var(--accent); }
 .sample-drawing .axes text { fill: var(--accent); stroke: #fff; font-size: 17px; font-weight: 600; }
 .sample-drawing .view-label { fill: #8a8f96; font-size: 13px; letter-spacing: 0.12em; font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   Language switch (日本語 | English) and Japanese typography, as on the Learning Center
+   -------------------------------------------------------------------------- */
+.lang-switch { display: inline-flex; align-items: center; gap: 2px; }
+.lang-switch button {
+  background: none; border: 0; cursor: pointer; padding: 8px 6px;
+  font: 500 13.5px/1 var(--font-body); color: var(--ink-3);
+  transition: color 0.15s var(--ease-out);
+}
+.lang-switch button:hover { color: var(--accent); }
+.lang-switch button[aria-pressed='true'] { color: var(--ink); font-weight: 700; cursor: default; }
+.lang-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.lang-sep { width: 1px; height: 12px; background: var(--line-2); }
+.lang-switch.on-green button { color: rgba(255, 255, 255, 0.72); }
+.lang-switch.on-green button:hover { color: #fff; }
+.lang-switch.on-green button[aria-pressed='true'] { color: #fff; }
+.lang-switch.on-green button:focus-visible { outline-color: #fff; }
+.lang-switch.on-green .lang-sep { background: rgba(255, 255, 255, 0.45); }
+.head-links .lang-switch { margin-right: 6px; }
+
+html[lang='ja'] body { line-height: 1.8; line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; }
+html[lang='ja'] h1, html[lang='ja'] h2, html[lang='ja'] h3, html[lang='ja'] h4 { line-height: 1.4; letter-spacing: 0.02em; }
+html[lang='ja'] .lead, html[lang='ja'] .say, html[lang='ja'] .body, html[lang='ja'] .goal { letter-spacing: 0.02em; }
+html[lang='ja'] .tag, html[lang='ja'] .btn, html[lang='ja'] .bar-toggle { letter-spacing: 0.04em; }
+.nb { white-space: nowrap; }

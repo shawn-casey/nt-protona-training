@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { LESSONS } from '../data/lessons';
 import { PART_BLURBS, PART_NAMES } from '../data/parts';
 import { allProgress } from '../lib/progress';
+import { t, tr } from '../i18n';
+import { lt } from '../lib/text';
 
 function Check() {
   return (
@@ -23,12 +25,12 @@ export default function LessonList() {
           <section key={p} className="part" aria-labelledby={`part-${p}`}>
             <div className="part-head">
               <div>
-                <h3 id={`part-${p}`}>{PART_NAMES[p]}</h3>
-                <p>{PART_BLURBS[p]}</p>
+                <h3 id={`part-${p}`}>{tr(PART_NAMES[p])}</h3>
+                <p>{tr(PART_BLURBS[p])}</p>
               </div>
               {done > 0 && (
                 <p className="part-progress">
-                  {done} of {lessons.length} done
+                  {t(`${done} of ${lessons.length} done`, `${lessons.length}レッスン中${done}完了`)}
                 </p>
               )}
             </div>
@@ -39,23 +41,23 @@ export default function LessonList() {
                 return (
                   <li key={l.id} className={`lesson-row${isNext ? ' is-next' : ''}${st?.done ? ' is-done' : ''}`}>
                     <Link to={`/lesson/${l.id}`}>
-                      <span className={`lr-num${l.card ? ' is-word' : ''}`}>{l.num}</span>
+                      <span className={`lr-num${l.card ? ' is-word' : ''}`}>{l.card ? t('Card', 'カード') : l.num}</span>
                       <span className="lr-text">
-                        <span className="lr-title">{l.title}</span>
-                        <span className="lr-blurb">{l.blurb}</span>
+                        <span className="lr-title">{lt(l, 'title')}</span>
+                        <span className="lr-blurb">{lt(l, 'blurb')}</span>
                       </span>
                       <span className="lr-meta">
                         {st?.done ? (
                           <>
                             <Check />
-                            <span className="visually-hidden">Done</span>
+                            <span className="visually-hidden">{t('Done', '完了')}</span>
                           </>
                         ) : isNext ? (
-                          <span className="lr-next">{st && st.step > 0 ? `Continue at step ${st.step + 1} of ${l.steps.length}` : `Up next, ${l.steps.length} steps`}</span>
+                          <span className="lr-next">{st && st.step > 0 ? t(`Continue at step ${st.step + 1} of ${l.steps.length}`, `ステップ${st.step + 1}／${l.steps.length}から再開`) : t(`Up next, ${l.steps.length} steps`, `次はこちら（${l.steps.length}ステップ）`)}</span>
                         ) : st && st.step > 0 ? (
-                          <span>Step {st.step + 1} of {l.steps.length}</span>
+                          <span>{t(`Step ${st.step + 1} of ${l.steps.length}`, `ステップ${st.step + 1}／${l.steps.length}`)}</span>
                         ) : (
-                          <span>{l.steps.length} steps</span>
+                          <span>{t(`${l.steps.length} steps`, `${l.steps.length}ステップ`)}</span>
                         )}
                       </span>
                     </Link>

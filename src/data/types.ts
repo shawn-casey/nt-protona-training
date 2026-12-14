@@ -16,6 +16,8 @@ export type StepKind =
   | 'read';
 
 export interface Step {
+  /** Japanese text for the step. */
+  ja?: Partial<Record<'say' | 'where' | 'source' | 'good' | 'hint', string>>;
   /** State number of the frame shown while the learner acts (1-242). */
   frame: number;
   kind: StepKind;
@@ -68,4 +70,6 @@ export interface Lesson {
   steps: Step[];
   /** Short card lessons (the drawing card) have no frames. */
   card?: boolean;
+  /** Japanese text for the lesson. */
+  ja?: { title: string; blurb: string; goal: string; recap: string[] };
 }

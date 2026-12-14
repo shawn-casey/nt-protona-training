@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { t } from '../i18n';
+import { stx } from '../lib/text';
 import type { Step } from '../data/types';
 
 const frameSrc = (n: number) => `${import.meta.env.BASE_URL}frames/f${String(n).padStart(3, '0')}.webp`;
@@ -9,7 +11,7 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
   const ox = Math.min(Math.max(bx + bw / 2 - cw / 2, 0), 1280 - cw);
   const oy = Math.min(Math.max(by + bh / 2 - ch / 2 + dy, 0), 1024 - ch);
   const p = step.kind === 'type' || step.kind === 'fill' ? 3 : 4;
-  const label = step.kind === 'type' ? 'Type' : step.kind === 'drag' ? 'Drag' : 'Click';
+  const label = step.kind === 'type' ? t('Type', '入力') : step.kind === 'drag' ? t('Drag', 'ドラッグ') : t('Click', 'クリック');
   // load the screen first, then show it and its box together
   const src = frameSrc(step.frame);
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -42,7 +44,7 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
   return (
     <div className={`still${ready ? ' still-in' : ''}`} style={{ aspectRatio: `${cw} / ${ch}` }}>
     <canvas ref={canvasRef} className="still-canvas" aria-hidden="true" />
-    <svg className="still-svg" viewBox={`${ox} ${oy} ${cw} ${ch}`} role="img" aria-label={`Example lesson step: ${step.say}`}>
+    <svg className="still-svg" viewBox={`${ox} ${oy} ${cw} ${ch}`} role="img" aria-label={t(`Example lesson step: ${step.say}`, `レッスンのステップ例：${stx(step, 'say')}`)}>
       {ready && (
         <g>
       <path fillRule="evenodd" fill="rgba(6,8,10,.5)" d={`M${ox} ${oy}h${cw}v${ch}h${-cw}Z M${bx - p} ${by - p}h${bw + p * 2}v${bh + p * 2}h${-bw - p * 2}Z`} />
