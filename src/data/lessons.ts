@@ -20,10 +20,10 @@ export const LESSONS: Lesson[] = [
     "frame": 1,
     "kind": "click",
     "box": [
-     905,
+     901,
      226,
-     82,
-     106
+     92,
+     91
     ],
     "say": "Click Protona.",
     "where": "NT SmartX menu, second row, last icon.",
@@ -33,10 +33,10 @@ export const LESSONS: Lesson[] = [
     "frame": 2,
     "kind": "click",
     "box": [
-     446,
-     936,
-     62,
-     30
+     445,
+     935,
+     61,
+     33
     ],
     "say": "Click ADD to start a new program.",
     "where": "Bottom left, under the program list."
@@ -138,9 +138,9 @@ export const LESSONS: Lesson[] = [
     "kind": "type",
     "box": [
      564,
-     681,
+     673,
      167,
-     44
+     52
     ],
     "value": "100",
     "say": "Type the stock diameter: 100.",
@@ -155,10 +155,10 @@ export const LESSONS: Lesson[] = [
     "frame": 7,
     "kind": "type",
     "box": [
-     762,
-     684,
-     168,
-     44
+     761,
+     673,
+     170,
+     56
     ],
     "value": "102",
     "say": "Type the stock length: 102.",
@@ -250,10 +250,10 @@ export const LESSONS: Lesson[] = [
     "frame": 13,
     "kind": "click",
     "box": [
-     138,
-     531,
-     58,
-     36
+     145,
+     532,
+     53,
+     33
     ],
     "say": "Click + under Upper.",
     "where": "Left column, below Start."
@@ -262,10 +262,10 @@ export const LESSONS: Lesson[] = [
     "frame": 14,
     "kind": "click",
     "box": [
-     494,
-     396,
-     88,
-     106
+     484,
+     385,
+     115,
+     133
     ],
     "say": "Click L Spindle.",
     "where": "Middle of the window.",
@@ -287,7 +287,7 @@ export const LESSONS: Lesson[] = [
     "frame": 16,
     "kind": "click",
     "box": [
-     370,
+     371,
      776,
      470,
      36
@@ -341,10 +341,10 @@ export const LESSONS: Lesson[] = [
     "frame": 23,
     "kind": "type",
     "box": [
-     416,
-     487,
-     116,
-     42
+     415,
+     480,
+     118,
+     54
     ],
     "value": "45",
     "say": "Type the start diameter: 45.",
@@ -361,9 +361,9 @@ export const LESSONS: Lesson[] = [
     "kind": "fill",
     "box": [
      547,
-     487,
-     116,
-     42
+     479,
+     117,
+     54
     ],
     "value": "0",
     "say": "Click the Z field. It is already 0.",
@@ -392,10 +392,10 @@ export const LESSONS: Lesson[] = [
     "frame": 27,
     "kind": "type",
     "box": [
-     810,
-     487,
-     116,
-     42
+     809,
+     478,
+     118,
+     56
     ],
     "value": "2",
     "say": "Type the chamfer size: 2.",
@@ -410,10 +410,10 @@ export const LESSONS: Lesson[] = [
     "frame": 28,
     "kind": "click",
     "box": [
-     276,
-     548,
+     277,
+     551,
      300,
-     66
+     67
     ],
     "say": "Click LINE to add the next element.",
     "where": "The row of LINE, ARC and CORNER below the profile."
@@ -422,10 +422,10 @@ export const LESSONS: Lesson[] = [
     "frame": 29,
     "kind": "click",
     "box": [
-     327,
-     402,
-     58,
-     58
+     328,
+     404,
+     57,
+     57
     ],
     "say": "Click the ← arrow.",
     "where": "The direction pad.",
@@ -464,10 +464,10 @@ export const LESSONS: Lesson[] = [
     "frame": 31,
     "kind": "type",
     "box": [
-     677,
-     657,
-     116,
-     42
+     678,
+     656,
+     118,
+     50
     ],
     "value": "3",
     "say": "Type the corner radius: 3.",
@@ -482,10 +482,10 @@ export const LESSONS: Lesson[] = [
     "frame": 32,
     "kind": "click",
     "box": [
-     276,
-     713,
+     277,
+     716,
      300,
-     66
+     69
     ],
     "say": "Click LINE, then the ↖ arrow.",
     "where": "The LINE cell of the add row.",
@@ -495,10 +495,10 @@ export const LESSONS: Lesson[] = [
     "frame": 33,
     "kind": "type",
     "box": [
-     416,
-     738,
-     116,
-     42
+     415,
+     736,
+     118,
+     49
     ],
     "value": "60",
     "say": "Type the end diameter: 60.",
@@ -513,10 +513,10 @@ export const LESSONS: Lesson[] = [
     "frame": 34,
     "kind": "type",
     "box": [
-     547,
-     738,
-     116,
-     42
+     546,
+     736,
+     119,
+     49
     ],
     "value": "-30",
     "say": "Type the end position: -30.",
@@ -531,10 +531,10 @@ export const LESSONS: Lesson[] = [
     "frame": 35,
     "kind": "type",
     "box": [
-     677,
-     738,
-     116,
-     42
+     678,
+     735,
+     118,
+     50
     ],
     "value": "60",
     "say": "Type the taper angle: 60.",
@@ -549,10 +549,10 @@ export const LESSONS: Lesson[] = [
     "frame": 37,
     "kind": "click",
     "box": [
-     276,
-     797,
-     300,
-     66
+     274,
+     798,
+     317,
+     73
     ],
     "say": "Click LINE.",
     "where": "The add row at the bottom."
@@ -561,10 +561,10 @@ export const LESSONS: Lesson[] = [
     "frame": 38,
     "kind": "click",
     "box": [
-     327,
-     650,
-     58,
-     58
+     328,
+     653,
+     57,
+     57
     ],
     "say": "Click the ← arrow.",
     "where": "The direction pad."
@@ -585,9 +585,9 @@ export const LESSONS: Lesson[] = [
     "frame": 40,
     "kind": "click",
     "box": [
-     805,
-     797,
-     181,
+     807,
+     798,
+     179,
      68
     ],
     "say": "Click CORNER-R.",
@@ -612,10 +612,10 @@ export const LESSONS: Lesson[] = [
     "frame": 41,
     "kind": "type",
     "box": [
-     677,
-     907,
+     676,
+     905,
      116,
-     42
+     49
     ],
     "value": "3",
     "say": "Type the corner radius: 3.",
@@ -630,10 +630,10 @@ export const LESSONS: Lesson[] = [
     "frame": 42,
     "kind": "click",
     "box": [
-     327,
-     729,
-     58,
-     58
+     324,
+     720,
+     64,
+     69
     ],
     "say": "Click the ↖ arrow.",
     "where": "The direction pad."
@@ -643,9 +643,9 @@ export const LESSONS: Lesson[] = [
     "kind": "type",
     "box": [
      416,
-     968,
-     116,
-     42
+     960,
+     115,
+     54
     ],
     "value": "90",
     "say": "Type the end diameter: 90.",
@@ -660,10 +660,10 @@ export const LESSONS: Lesson[] = [
     "frame": 44,
     "kind": "type",
     "box": [
-     547,
-     883,
-     116,
-     42
+     543,
+     874,
+     120,
+     56
     ],
     "value": "-50",
     "say": "Type the end position: -50.",
@@ -678,10 +678,10 @@ export const LESSONS: Lesson[] = [
     "frame": 45,
     "kind": "type",
     "box": [
-     677,
-     883,
-     116,
-     42
+     676,
+     874,
+     117,
+     56
     ],
     "value": "80",
     "say": "Type the taper angle: 80.",
@@ -711,10 +711,10 @@ export const LESSONS: Lesson[] = [
     "frame": 46,
     "kind": "click",
     "box": [
-     276,
-     943,
-     300,
-     66
+     277,
+     946,
+     299,
+     69
     ],
     "say": "Click LINE, then the ← arrow.",
     "where": "The add row at the bottom."
@@ -723,10 +723,10 @@ export const LESSONS: Lesson[] = [
     "frame": 47,
     "kind": "type",
     "box": [
-     547,
-     968,
-     116,
-     42
+     545,
+     959,
+     118,
+     56
     ],
     "value": "-80",
     "say": "Type the end position: -80.",
@@ -742,9 +742,9 @@ export const LESSONS: Lesson[] = [
     "frame": 48,
     "kind": "click",
     "box": [
-     276,
-     943,
-     300,
+     277,
+     947,
+     298,
      66
     ],
     "say": "Click LINE.",
@@ -754,10 +754,10 @@ export const LESSONS: Lesson[] = [
     "frame": 49,
     "kind": "click",
     "box": [
-     396,
+     398,
      729,
-     58,
-     58
+     57,
+     57
     ],
     "say": "Click the ↑ arrow.",
     "where": "The direction pad."
@@ -766,10 +766,10 @@ export const LESSONS: Lesson[] = [
     "frame": 50,
     "kind": "type",
     "box": [
-     416,
-     968,
-     116,
-     42
+     415,
+     959,
+     117,
+     56
     ],
     "value": "104",
     "say": "Type 104 to finish above the stock.",
@@ -784,10 +784,10 @@ export const LESSONS: Lesson[] = [
     "frame": 51,
     "kind": "click",
     "box": [
-     1136,
-     88,
-     50,
-     46
+     1131,
+     91,
+     61,
+     42
     ],
     "say": "Click the Update icon.",
     "where": "Top right of the view: the two curved arrows."
@@ -809,9 +809,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      1046,
-     912,
-     113,
-     44
+     911,
+     112,
+     48
     ],
     "say": "Click CLOSE.",
     "where": "Bottom right."
@@ -873,10 +873,10 @@ export const LESSONS: Lesson[] = [
     "frame": 60,
     "kind": "click",
     "box": [
-     294,
-     517,
-     32,
-     32
+     296,
+     521,
+     29,
+     29
     ],
     "say": "Click the arrow to fold the process away.",
     "where": "Left of N10M41(O.D. ROUGH)."
@@ -885,10 +885,10 @@ export const LESSONS: Lesson[] = [
     "frame": 61,
     "kind": "click",
     "box": [
-     962,
-     662,
-     120,
-     32
+     960,
+     664,
+     123,
+     33
     ],
     "say": "Click ▶ next to N20M41(O.D. FINISH).",
     "where": "Second process in the list."
@@ -927,10 +927,10 @@ export const LESSONS: Lesson[] = [
     "frame": 72,
     "kind": "click",
     "box": [
-     138,
-     531,
-     58,
-     36
+     137,
+     532,
+     61,
+     33
     ],
     "say": "Click + under Upper.",
     "where": "Left column."
@@ -939,10 +939,10 @@ export const LESSONS: Lesson[] = [
     "frame": 73,
     "kind": "click",
     "box": [
-     494,
-     396,
-     88,
-     106
+     483,
+     385,
+     114,
+     133
     ],
     "say": "Click L Spindle.",
     "where": "Middle of the window."
@@ -976,10 +976,10 @@ export const LESSONS: Lesson[] = [
     "frame": 76,
     "kind": "click",
     "box": [
-     356,
-     377,
-     108,
-     124
+     352,
+     375,
+     115,
+     133
     ],
     "say": "Click Hole random with the C badge.",
     "where": "First tile, top left.",
@@ -989,10 +989,10 @@ export const LESSONS: Lesson[] = [
     "frame": 77,
     "kind": "click",
     "box": [
-     370,
-     778,
+     371,
+     776,
      470,
-     34
+     36
     ],
     "say": "Click Insert process.",
     "where": "The blue button.",
@@ -1002,10 +1002,10 @@ export const LESSONS: Lesson[] = [
     "frame": 79,
     "kind": "type",
     "box": [
-     366,
-     857,
-     164,
-     44
+     368,
+     848,
+     162,
+     55
     ],
     "value": "2",
     "say": "Type the start position: 2.",
@@ -1022,10 +1022,10 @@ export const LESSONS: Lesson[] = [
     "frame": 81,
     "kind": "type",
     "box": [
-     764,
-     743,
-     166,
-     44
+     763,
+     734,
+     164,
+     55
     ],
     "value": "15",
     "say": "Type the hole depth: 15.",
@@ -1041,10 +1041,10 @@ export const LESSONS: Lesson[] = [
     "frame": 83,
     "kind": "click",
     "box": [
-     366,
-     751,
-     168,
-     32
+     367,
+     753,
+     167,
+     33
     ],
     "say": "Click POSITION SETTING.",
     "where": "In the POSITION section."
@@ -1053,10 +1053,10 @@ export const LESSONS: Lesson[] = [
     "frame": 84,
     "kind": "type",
     "box": [
-     413,
-     588,
-     118,
-     44
+     411,
+     585,
+     120,
+     50
     ],
     "value": "30",
     "say": "Type the base X: 30.",
@@ -1072,10 +1072,10 @@ export const LESSONS: Lesson[] = [
     "frame": 86,
     "kind": "type",
     "box": [
-     413,
-     672,
-     118,
-     44
+     411,
+     666,
+     119,
+     53
     ],
     "value": "-38",
     "say": "Type the hole position: -38.",
@@ -1091,9 +1091,9 @@ export const LESSONS: Lesson[] = [
     "kind": "fill",
     "box": [
      545,
-     672,
+     664,
      118,
-     44
+     54
     ],
     "value": "0",
     "say": "Click the C field. It is already 0.",
@@ -1116,10 +1116,10 @@ export const LESSONS: Lesson[] = [
     "frame": 88,
     "kind": "fill",
     "box": [
-     413,
-     757,
-     118,
-     44
+     411,
+     755,
+     119,
+     49
     ],
     "value": "-38",
     "say": "Click the Z field to fill in -38.",
@@ -1131,9 +1131,9 @@ export const LESSONS: Lesson[] = [
     "kind": "type",
     "box": [
      545,
-     757,
-     118,
-     44
+     755,
+     120,
+     49
     ],
     "value": "90",
     "say": "Type the angle of the second hole: 90.",
@@ -1157,10 +1157,10 @@ export const LESSONS: Lesson[] = [
     "frame": 91,
     "kind": "fill",
     "box": [
-     413,
-     841,
-     118,
-     44
+     411,
+     835,
+     120,
+     53
     ],
     "value": "-38",
     "say": "Click Z to fill in -38.",
@@ -1170,10 +1170,10 @@ export const LESSONS: Lesson[] = [
     "frame": 92,
     "kind": "fill",
     "box": [
-     545,
-     841,
-     118,
-     44
+     544,
+     832,
+     120,
+     56
     ],
     "value": "180",
     "say": "Click C to fill in 180.",
@@ -1195,10 +1195,10 @@ export const LESSONS: Lesson[] = [
     "frame": 94,
     "kind": "fill",
     "box": [
-     413,
-     882,
-     118,
-     44
+     411,
+     880,
+     119,
+     50
     ],
     "value": "-38",
     "say": "Click Z to fill in -38.",
@@ -1208,10 +1208,10 @@ export const LESSONS: Lesson[] = [
     "frame": 95,
     "kind": "fill",
     "box": [
-     545,
-     882,
-     118,
-     44
+     543,
+     877,
+     119,
+     53
     ],
     "value": "270",
     "say": "Click C to fill in 270.",
@@ -1222,9 +1222,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      1046,
-     912,
-     113,
-     44
+     911,
+     112,
+     48
     ],
     "say": "Click CLOSE.",
     "where": "Bottom right."
@@ -1316,10 +1316,10 @@ export const LESSONS: Lesson[] = [
     "frame": 105,
     "kind": "click",
     "box": [
-     138,
-     531,
-     58,
-     36
+     137,
+     532,
+     61,
+     33
     ],
     "say": "Click + under Upper.",
     "where": "Left column."
@@ -1328,10 +1328,10 @@ export const LESSONS: Lesson[] = [
     "frame": 73,
     "kind": "click",
     "box": [
-     494,
-     396,
-     88,
-     106
+     483,
+     385,
+     114,
+     133
     ],
     "say": "Click L Spindle.",
     "where": "Middle of the window."
@@ -1353,9 +1353,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      744,
-     526,
-     109,
-     124
+     525,
+     113,
+     133
     ],
     "say": "Click Hole random with the Y badge.",
     "where": "Edge tab, second row, last tile.",
@@ -1378,10 +1378,10 @@ export const LESSONS: Lesson[] = [
     "frame": 108,
     "kind": "click",
     "box": [
-     370,
-     778,
+     371,
+     776,
      470,
-     34
+     37
     ],
     "say": "Click Insert process.",
     "where": "The blue button."
@@ -1390,10 +1390,10 @@ export const LESSONS: Lesson[] = [
     "frame": 110,
     "kind": "fill",
     "box": [
-     366,
-     858,
-     166,
-     44
+     365,
+     848,
+     165,
+     56
     ],
     "value": "2",
     "say": "Click the start position to fill in 2.",
@@ -1404,10 +1404,10 @@ export const LESSONS: Lesson[] = [
     "frame": 113,
     "kind": "fill",
     "box": [
-     764,
-     743,
-     166,
-     44
+     765,
+     734,
+     164,
+     55
     ],
     "value": "1",
     "say": "Click Cut depth to fill in 1.",
@@ -1418,10 +1418,10 @@ export const LESSONS: Lesson[] = [
     "frame": 115,
     "kind": "click",
     "box": [
-     366,
-     704,
-     168,
-     32
+     367,
+     705,
+     167,
+     33
     ],
     "say": "Click POSITION SETTING.",
     "where": "Centre drill, POSITION section."
@@ -1430,10 +1430,10 @@ export const LESSONS: Lesson[] = [
     "frame": 118,
     "kind": "type",
     "box": [
-     413,
-     672,
-     118,
-     44
+     412,
+     664,
+     115,
+     51
     ],
     "value": "10",
     "say": "Type the first hole X: 10.",
@@ -1449,10 +1449,10 @@ export const LESSONS: Lesson[] = [
     "frame": 120,
     "kind": "type",
     "box": [
-     545,
-     672,
-     118,
-     44
+     544,
+     663,
+     120,
+     56
     ],
     "value": "-10",
     "say": "Type the first hole Y: -10.",
@@ -1482,9 +1482,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      1046,
-     912,
-     113,
-     44
+     911,
+     112,
+     48
     ],
     "say": "Click CLOSE.",
     "where": "Bottom right."
@@ -1505,10 +1505,10 @@ export const LESSONS: Lesson[] = [
     "frame": 140,
     "kind": "fill",
     "box": [
-     366,
-     857,
-     166,
-     44
+     364,
+     849,
+     170,
+     55
     ],
     "value": "2",
     "say": "Click the drill start position to fill in 2.",
@@ -1519,10 +1519,10 @@ export const LESSONS: Lesson[] = [
     "frame": 145,
     "kind": "click",
     "box": [
-     366,
-     615,
-     166,
-     44
+     364,
+     612,
+     170,
+     50
     ],
     "say": "Click the Tool field to pick the drill.",
     "where": "Drill, PREPARE section."
@@ -1559,10 +1559,10 @@ export const LESSONS: Lesson[] = [
     "frame": 152,
     "kind": "type",
     "box": [
-     764,
-     743,
-     166,
-     44
+     763,
+     734,
+     167,
+     54
     ],
     "value": "20",
     "say": "Type the drill depth: 20.",
@@ -1577,10 +1577,10 @@ export const LESSONS: Lesson[] = [
     "frame": 156,
     "kind": "click",
     "box": [
-     962,
-     761,
-     120,
-     32
+     960,
+     760,
+     123,
+     33
     ],
     "say": "Click ▶ next to the centre-drilling process.",
     "where": "N40M91(FACE Y RANDOM CENTER)."
@@ -1589,10 +1589,10 @@ export const LESSONS: Lesson[] = [
     "frame": 160,
     "kind": "click",
     "box": [
-     962,
-     809,
-     120,
-     32
+     959,
+     807,
+     127,
+     34
     ],
     "say": "Click ▶ next to the drilling process.",
     "where": "N50M91(FACE Y RANDOM DRILL)."
@@ -1629,10 +1629,10 @@ export const LESSONS: Lesson[] = [
     "frame": 165,
     "kind": "click",
     "box": [
-     138,
-     977,
-     58,
-     36
+     137,
+     978,
+     61,
+     33
     ],
     "say": "Click + under Lower.",
     "where": "Left column, bottom.",
@@ -1642,10 +1642,10 @@ export const LESSONS: Lesson[] = [
     "frame": 166,
     "kind": "click",
     "box": [
-     622,
-     396,
-     88,
-     106
+     614,
+     385,
+     113,
+     133
     ],
     "say": "Click R Spindle.",
     "where": "Middle of the window."
@@ -1666,10 +1666,10 @@ export const LESSONS: Lesson[] = [
     "frame": 168,
     "kind": "click",
     "box": [
-     485,
-     377,
-     110,
-     124
+     484,
+     375,
+     113,
+     133
     ],
     "say": "Click Simple.",
     "where": "Transfer tab, middle tile.",
@@ -1679,10 +1679,10 @@ export const LESSONS: Lesson[] = [
     "frame": 169,
     "kind": "click",
     "box": [
-     370,
-     778,
+     371,
+     776,
      470,
-     34
+     37
     ],
     "say": "Click Insert process.",
     "where": "The blue button.",
@@ -1692,10 +1692,10 @@ export const LESSONS: Lesson[] = [
     "frame": 170,
     "kind": "fill",
     "box": [
-     266,
-     635,
-     452,
-     44
+     264,
+     632,
+     458,
+     49
     ],
     "value": "86",
     "say": "Click Sticking Length to fill in 86.",
@@ -1707,10 +1707,10 @@ export const LESSONS: Lesson[] = [
     "frame": 174,
     "kind": "fill",
     "box": [
-     500,
-     696,
-     218,
-     44
+     501,
+     686,
+     219,
+     55
     ],
     "value": "100",
     "say": "Click Chuck Length to fill in 100.",
@@ -1721,10 +1721,10 @@ export const LESSONS: Lesson[] = [
     "frame": 175,
     "kind": "fill",
     "box": [
-     266,
-     757,
+     269,
+     748,
      452,
-     44
+     51
     ],
     "value": "16",
     "say": "Click Jaw Length to fill in 16.",
@@ -1736,10 +1736,10 @@ export const LESSONS: Lesson[] = [
     "frame": 177,
     "kind": "fill",
     "box": [
-     735,
-     635,
-     452,
-     44
+     739,
+     625,
+     451,
+     52
     ],
     "value": "40",
     "say": "Click Chucking Width to fill in 40.",
@@ -1751,9 +1751,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      735,
-     696,
-     218,
-     44
+     688,
+     222,
+     54
     ],
     "say": "Click the RSP Chuck list.",
     "where": "RSP, second row."
@@ -1787,10 +1787,10 @@ export const LESSONS: Lesson[] = [
     "frame": 183,
     "kind": "fill",
     "box": [
-     735,
-     757,
-     452,
-     44
+     736,
+     747,
+     454,
+     55
     ],
     "value": "40",
     "say": "Click Jaw Length to fill in 40.",
@@ -1801,10 +1801,10 @@ export const LESSONS: Lesson[] = [
     "frame": 185,
     "kind": "click",
     "box": [
-     1046,
-     914,
-     112,
-     42
+     1049,
+     911,
+     109,
+     49
     ],
     "say": "Click APPLY.",
     "where": "Bottom right.",
@@ -1814,10 +1814,10 @@ export const LESSONS: Lesson[] = [
     "frame": 188,
     "kind": "click",
     "box": [
-     762,
-     668,
-     168,
-     44
+     761,
+     667,
+     170,
+     50
     ],
     "say": "Click the red Tool field.",
     "where": "PREPARE, in the lower transfer process."
@@ -1867,10 +1867,10 @@ export const LESSONS: Lesson[] = [
     "frame": 193,
     "kind": "click",
     "box": [
-     138,
-     977,
-     58,
-     36
+     137,
+     978,
+     61,
+     33
     ],
     "say": "Click + under Lower.",
     "where": "Left column, bottom."
@@ -1879,10 +1879,10 @@ export const LESSONS: Lesson[] = [
     "frame": 194,
     "kind": "click",
     "box": [
-     622,
-     396,
-     88,
-     106
+     612,
+     385,
+     116,
+     133
     ],
     "say": "Click R Spindle.",
     "where": "Middle of the window."
@@ -1894,7 +1894,7 @@ export const LESSONS: Lesson[] = [
      355,
      376,
      111,
-     87
+     88
     ],
     "say": "Click Turning.",
     "where": "First tile."
@@ -1917,10 +1917,10 @@ export const LESSONS: Lesson[] = [
     "frame": 196,
     "kind": "click",
     "box": [
-     370,
-     778,
+     371,
+     776,
      470,
-     34
+     36
     ],
     "say": "Click Insert process.",
     "where": "The blue button."
@@ -1930,9 +1930,9 @@ export const LESSONS: Lesson[] = [
     "kind": "fill",
     "box": [
      964,
-     781,
+     773,
      166,
-     44
+     52
     ],
     "value": "1",
     "say": "Click the red Allowance field to fill in 1.",
@@ -1968,10 +1968,10 @@ export const LESSONS: Lesson[] = [
     "frame": 207,
     "kind": "fill",
     "box": [
-     810,
-     592,
-     116,
-     42
+     809,
+     583,
+     119,
+     56
     ],
     "value": "2",
     "say": "Click Amount to fill in 2.",
@@ -1982,10 +1982,10 @@ export const LESSONS: Lesson[] = [
     "frame": 208,
     "kind": "click",
     "box": [
-     276,
-     651,
-     300,
-     66
+     274,
+     653,
+     307,
+     73
     ],
     "say": "Click LINE.",
     "where": "The add row."
@@ -1994,10 +1994,10 @@ export const LESSONS: Lesson[] = [
     "frame": 209,
     "kind": "click",
     "box": [
-     467,
-     506,
-     58,
-     58
+     468,
+     508,
+     57,
+     57
     ],
     "say": "Click the → arrow.",
     "where": "The direction pad.",
@@ -2007,10 +2007,10 @@ export const LESSONS: Lesson[] = [
     "frame": 210,
     "kind": "fill",
     "box": [
-     547,
-     673,
-     116,
-     42
+     545,
+     668,
+     120,
+     56
     ],
     "value": "25",
     "say": "Click Z to fill in 25.",
@@ -2021,10 +2021,10 @@ export const LESSONS: Lesson[] = [
     "frame": 213,
     "kind": "fill",
     "box": [
-     416,
-     592,
-     116,
-     42
+     419,
+     580,
+     113,
+     51
     ],
     "value": "90",
     "say": "Click the START X field to set it to 90.",
@@ -2047,10 +2047,10 @@ export const LESSONS: Lesson[] = [
     "frame": 215,
     "kind": "click",
     "box": [
-     396,
-     521,
-     58,
-     58
+     398,
+     523,
+     57,
+     57
     ],
     "say": "Click the ↑ arrow.",
     "where": "The direction pad."
@@ -2059,10 +2059,10 @@ export const LESSONS: Lesson[] = [
     "frame": 216,
     "kind": "fill",
     "box": [
-     416,
-     762,
-     116,
-     42
+     415,
+     760,
+     118,
+     49
     ],
     "value": "104",
     "say": "Click X to fill in 104.",
@@ -2074,9 +2074,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      1046,
-     912,
-     113,
-     44
+     911,
+     112,
+     48
     ],
     "say": "Click CLOSE.",
     "where": "Bottom right."
@@ -2085,10 +2085,10 @@ export const LESSONS: Lesson[] = [
     "frame": 225,
     "kind": "click",
     "box": [
-     962,
-     979,
-     120,
-     32
+     952,
+     978,
+     126,
+     33
     ],
     "say": "Click ▶ next to N10M441(O.D. ROUGH).",
     "where": "Last process in the list."
@@ -2218,9 +2218,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      508,
-     257,
-     32,
-     32
+     258,
+     31,
+     31
     ],
     "say": "Click the ⊕ above N20 in the Lower lane.",
     "where": "Lower lane, L spindle.",
@@ -2242,10 +2242,10 @@ export const LESSONS: Lesson[] = [
     "frame": 236,
     "kind": "click",
     "box": [
-     379,
-     972,
-     156,
-     36
+     382,
+     970,
+     149,
+     37
     ],
     "say": "Click WAITING INSERT again.",
     "where": "Bottom row of buttons."
@@ -2254,10 +2254,10 @@ export const LESSONS: Lesson[] = [
     "frame": 237,
     "kind": "click",
     "box": [
-     276,
+     278,
      458,
-     32,
-     32
+     30,
+     31
     ],
     "say": "Click the ⊕ under M100(WAIT) in the Upper lane.",
     "where": "Upper lane, L spindle.",
@@ -2267,10 +2267,10 @@ export const LESSONS: Lesson[] = [
     "frame": 237,
     "kind": "click",
     "box": [
-     507,
-     557,
-     32,
-     32
+     508,
+     555,
+     31,
+     34
     ],
     "say": "Now click the ⊕ under N20 in the Lower lane.",
     "where": "Lower lane, L spindle."
@@ -2279,10 +2279,10 @@ export const LESSONS: Lesson[] = [
     "frame": 238,
     "kind": "click",
     "box": [
-     903,
-     968,
-     92,
-     38
+     911,
+     970,
+     83,
+     37
     ],
     "say": "Click INSERT.",
     "where": "Bottom right."

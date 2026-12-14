@@ -11,7 +11,8 @@ import { sameValue, wrongReason } from '../lib/check';
 const FW = 1280;
 const FH = 1024;
 const MIN_SCALE = 0.9; // close-ups never go smaller than this, so Protona's labels stay readable
-const MARGIN = 48; // keep this much of the frame around the target
+const MARGIN = 48;
+const LABEL_GAP = 15; // number boxes include the field's floating label: the typing area starts below it // keep this much of the frame around the target
 const frameSrc = (n: number) => `${import.meta.env.BASE_URL}frames/f${String(n).padStart(3, '0')}.webp`;
 
 type Phase = 'step' | 'end';
@@ -546,7 +547,7 @@ interface View {
 const TAGS: Partial<Record<Step['kind'], string>> = { click: 'Click', fill: 'Click', type: 'Type', look: 'Look', drag: 'Drag' };
 
 function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind: Step['kind']; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
-  const pad = 3;
+  const pad = 6;
   const rect = (b: Box) => ({
     x: (b[0] - view.ox) * view.s - pad,
     y: (b[1] - view.oy) * view.s - pad,
@@ -590,10 +591,10 @@ function FilledValue({ box, view, value }: { box: Box; view: View; value: string
       className="field-input is-filled"
       aria-hidden="true"
       style={{
-        left: (bx - view.ox) * view.s + inset,
-        top: (by - view.oy) * view.s + inset,
-        width: bw * view.s - inset * 2,
-        height: bh * view.s - inset * 2,
+        left: (bx - view.ox) * view.s + inset * view.s,
+        top: (by - view.oy + LABEL_GAP) * view.s,
+        width: (bw - inset * 2) * view.s,
+        height: (bh - LABEL_GAP - inset) * view.s,
         fontSize: Math.max(13, 16 * view.s),
       }}
     >
@@ -626,10 +627,10 @@ function TypeField({ box, view, value, label, onChange, ref }: TypeFieldProps) {
       placeholder=""
       onChange={(e) => onChange(e.target.value)}
       style={{
-        left: (bx - view.ox) * view.s + inset,
-        top: (by - view.oy) * view.s + inset,
-        width: bw * view.s - inset * 2,
-        height: bh * view.s - inset * 2,
+        left: (bx - view.ox) * view.s + inset * view.s,
+        top: (by - view.oy + LABEL_GAP) * view.s,
+        width: (bw - inset * 2) * view.s,
+        height: (bh - LABEL_GAP - inset) * view.s,
         fontSize: Math.max(13, 16 * view.s),
       }}
     />
