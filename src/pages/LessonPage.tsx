@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, Ref } from 'react';
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, Ref } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LESSONS } from '../data/lessons';
 import type { Box, Lesson, Step } from '../data/types';
@@ -62,6 +62,7 @@ export default function LessonPage() {
   const [tip, setTip] = useState(() => !tipSeen());
   const [typed, setTyped] = useState('');
   const [armed, setArmed] = useState(false);
+  const [filled, setFilled] = useState(false);
   const [stageRef, stage] = useSize<HTMLDivElement>();
   const origin = useRef<{ x: number; y: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -83,6 +84,7 @@ export default function LessonPage() {
     setHint(null);
     setTyped('');
     setArmed(false);
+    setFilled(false);
     origin.current = null;
     saveStep(lesson.id, at);
     document.title = `${lesson.num === 'Card' ? '' : `Lesson ${lesson.num}: `}${lesson.title} | Protona Training`;
@@ -97,6 +99,7 @@ export default function LessonPage() {
       setHint(null);
       setTyped('');
       setArmed(false);
+      setFilled(false);
       if (n >= lesson.steps.length) {
         markDone(lesson.id);
         setPhase('end');
@@ -212,32 +215,73 @@ export default function LessonPage() {
     setHint(wrongReason(typed, step.value) ?? step.hint ?? `Type ${step.value}.`);
   };
 
-  // keyboard: Enter / → move on where nothing needs doing; ← goes back; D opens the drawing
+  // keyboard: Enter or Space walks through everything. On a number step the first press puts the
+  // number in, the next press moves on. ← goes back, D opens the drawing.
+  const advanceByKey = () => {
+    if (phase === 'end') {
+      if (next) navigate(`/lesson/${next.id}`);
+      return;
+    }
+    if (!step) return;
+    if (step.kind === 'type' && step.value) {
+      if (sameValue(typed, step.value)) succeed();
+      else if (typed.trim() === '') {
+        setTyped(step.value);
+        setHint(null);
+      } else submitTyped();
+      return;
+    }
+    if (step.kind === 'fill' && !filled) {
+      setFilled(true);
+      return;
+    }
+    succeed();
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (drawing && e.key === 'Escape') {
         setDrawing(false);
         return;
       }
-      const tag = (e.target as HTMLElement)?.tagName;
+      const el = e.target as HTMLElement;
+      const tag = el?.tagName;
+      const isGo = e.key === 'Enter' || e.key === ' ';
+      if (isGo && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        // buttons and links reached with Tab keep their own Enter / Space
+        if (tag === 'A' || tag === 'BUTTON' || tag === 'TEXTAREA') return;
+        // in the number box, Space only acts while the box is empty or already right
+        if (tag === 'INPUT' && e.key === ' ' && step?.value && typed.trim() !== '' && !sameValue(typed, step.value)) return;
+        e.preventDefault();
+        advanceByKey();
+        return;
+      }
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey && lesson && !lesson.card) {
         e.preventDefault();
         setDrawing(!drawing);
-      } else if (phase === 'step' && step && (step.kind === 'look' || step.kind === 'read') && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+      } else if (phase === 'step' && e.key === 'ArrowRight' && step && (step.kind === 'look' || step.kind === 'read')) {
         e.preventDefault();
         succeed();
       } else if (phase === 'step' && e.key === 'ArrowLeft' && i > 0) {
         e.preventDefault();
         goTo(i - 1);
-      } else if (phase === 'end' && e.key === 'Enter' && next) {
-        e.preventDefault();
-        navigate(`/lesson/${next.id}`);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   });
+
+  // a mouse click shouldn't leave a button focused, or the next Enter would press it again
+  useEffect(() => {
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const a = document.activeElement as HTMLElement | null;
+      if (a && a.tagName === 'BUTTON') a.blur();
+    };
+    window.addEventListener('pointerup', onUp);
+    return () => window.removeEventListener('pointerup', onUp);
+  }, []);
 
   if (!lesson) {
     return (
@@ -355,10 +399,10 @@ export default function LessonPage() {
                       setTyped(v);
                       setHint(null);
                     }}
-                    onSubmit={submitTyped}
                     label={step.say}
                   />
                 )}
+                {phase === 'step' && step?.kind === 'fill' && filled && step.box && step.value && <FilledValue box={step.box} view={view} value={step.value} />}
                 {nextFrames.map((n) => (
                   <img key={`pre-${n}`} className="stage-preload" src={frameSrc(n)} alt="" aria-hidden="true" />
                 ))}
@@ -401,7 +445,7 @@ export default function LessonPage() {
                 {tip && i === resumedAt && !isCard && (
                   <div className="tip">
                     <p>
-                      <strong>First time here?</strong> Do what the panel says, on the green box. The numbers come from the sample drawing: keep it open with Show drawing, top right.
+                      <strong>First time here?</strong> Do what the panel says on the green box, or just press Enter to go step by step. The numbers come from the sample drawing: keep it open with Show drawing, top right.
                     </p>
                     <button type="button" className="tip-close" onClick={dismissTip}>
                       Got it
@@ -431,6 +475,9 @@ export default function LessonPage() {
                   Back
                 </button>
                 <span className="spacer" />
+                <span className="key-hint">
+                  {(step.kind === 'type' && !sameValue(typed, step.value ?? '')) || (step.kind === 'fill' && !filled) ? 'Enter fills it in' : 'Enter to continue'}
+                </span>
                 {step.kind === 'look' || step.kind === 'read' ? (
                   <button type="button" className="btn btn-primary" onClick={succeed} autoFocus>
                     Next
@@ -510,7 +557,7 @@ function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind:
   const t = target ? rect(target) : null;
   const hole = (r: { x: number; y: number; w: number; h: number }) => ` M${r.x} ${r.y}h${r.w}v${r.h}h${-r.w}Z`;
   // the label sits just above the box, or below it when there is no room
-  const tagPos = (r: { x: number; y: number; h: number }) => ({ left: Math.max(0, r.x - 3), top: r.y >= 28 ? r.y - 27 : r.y + r.h + 4 });
+  const tagPos = (r: { x: number; y: number; h: number }) => ({ left: Math.max(0, r.x), top: r.y >= 22 ? r.y - 21 : r.y + r.h });
   const tag = TAGS[kind];
   return (
     <>
@@ -535,17 +582,36 @@ function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind:
   );
 }
 
+function FilledValue({ box, view, value }: { box: Box; view: View; value: string }) {
+  const [bx, by, bw, bh] = box;
+  const inset = 3;
+  return (
+    <span
+      className="field-input is-filled"
+      aria-hidden="true"
+      style={{
+        left: (bx - view.ox) * view.s + inset,
+        top: (by - view.oy) * view.s + inset,
+        width: bw * view.s - inset * 2,
+        height: bh * view.s - inset * 2,
+        fontSize: Math.max(13, 16 * view.s),
+      }}
+    >
+      {value}
+    </span>
+  );
+}
+
 interface TypeFieldProps {
   box: Box;
   view: View;
   value: string;
   label: string;
   onChange: (v: string) => void;
-  onSubmit: () => void;
   ref: Ref<HTMLInputElement>;
 }
 
-function TypeField({ box, view, value, label, onChange, onSubmit, ref }: TypeFieldProps) {
+function TypeField({ box, view, value, label, onChange, ref }: TypeFieldProps) {
   const [bx, by, bw, bh] = box;
   const inset = 3;
   return (
@@ -559,12 +625,6 @@ function TypeField({ box, view, value, label, onChange, onSubmit, ref }: TypeFie
       value={value}
       placeholder=""
       onChange={(e) => onChange(e.target.value)}
-      onKeyDown={(e: ReactKeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          onSubmit();
-        }
-      }}
       style={{
         left: (bx - view.ox) * view.s + inset,
         top: (by - view.oy) * view.s + inset,

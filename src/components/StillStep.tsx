@@ -21,11 +21,11 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
           </text>
         </>
       )}
-      <rect x={bx - p - 1.5} y={by - p - 1.5} width={bw + p * 2 + 3} height={bh + p * 2 + 3} fill="none" stroke="#fff" strokeWidth={1.5} />
-      <rect x={bx - p + 1.5} y={by - p + 1.5} width={bw + p * 2 - 3} height={bh + p * 2 - 3} fill="none" stroke="#03743a" strokeWidth={3} />
-      <g transform={`translate(${bx - p - 1.5} ${by - p - 30})`}>
-        <rect width={label.length * 9 + 18} height={25} fill="#03743a" stroke="#fff" strokeWidth={1.5} />
-        <text x={9} y={17.5} fill="#fff" fontSize={13.5} fontWeight={700}>
+      <rect x={bx - p - 3} y={by - p - 3} width={bw + p * 2 + 6} height={bh + p * 2 + 6} fill="none" stroke="rgba(63,207,128,.22)" strokeWidth={4} />
+      <rect x={bx - p} y={by - p} width={bw + p * 2} height={bh + p * 2} fill="none" stroke="#3fcf80" strokeWidth={2} />
+      <g transform={`translate(${bx - p - 1} ${by - p - 22})`}>
+        <rect width={label.length * 8.5 + 16} height={22} fill="#3fcf80" />
+        <text x={8} y={15.5} fill="#06301a" fontSize={12.5} fontWeight={700}>
           {label}
         </text>
       </g>

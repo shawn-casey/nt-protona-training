@@ -17,6 +17,9 @@
   --accent: #03743a;
   --accent-2: #025a2d;
   --accent-tint: #e4f1e9;
+  --hi: #3fcf80; /* the brand green, lifted so it reads on Protona's dark screens */
+  --hi-glow: rgba(63, 207, 128, 0.22);
+  --hi-ink: #06301a;
 
   --font-body: 'Yu Gothic Medium', YuGothic, 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Yu Gothic', YuGothic, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Segoe UI', system-ui, sans-serif;
@@ -216,25 +219,25 @@ p { margin: 0; }
 .stage-img { position: absolute; left: 0; top: 0; max-width: none; user-select: none; -webkit-user-drag: none; display: block; }
 .stage-preload { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
-/* The spotlight: one cut-out in the dim, a green frame and a short label */
+/* The spotlight: one cut-out in the dim, a thin bright-green line and a tab label attached to it */
 .spot {
   position: absolute;
-  border: 3px solid var(--accent);
-  box-shadow: 0 0 0 1.5px #fff, 0 0 0 5px rgba(3, 116, 58, 0.35);
+  border: 2px solid var(--hi);
+  box-shadow: 0 0 0 4px var(--hi-glow);
   pointer-events: none;
   animation: spot-in 120ms ease-out;
 }
 .dim-svg { position: absolute; left: 0; top: 0; pointer-events: none; animation: spot-in 120ms ease-out; }
-.dim-svg path { fill: rgba(6, 8, 10, 0.5); }
+.dim-svg path { fill: rgba(6, 8, 10, 0.55); }
 .spot-tag {
   position: absolute; pointer-events: none; white-space: nowrap;
-  background: var(--accent); color: #fff; font: 700 12.5px/1 var(--font-display);
-  padding: 6px 8px 5px; box-shadow: 0 0 0 1.5px #fff;
+  background: var(--hi); color: var(--hi-ink); font: 700 12px/1 var(--font-display); letter-spacing: 0.01em;
+  padding: 5px 8px 4px;
   animation: spot-in 120ms ease-out;
 }
 .spot-target { border-style: dashed; box-shadow: none; }
-.spot-target.armed { border-style: solid; box-shadow: 0 0 0 1.5px #fff, 0 0 0 5px rgba(3, 116, 58, 0.35); }
-.spot-tag.is-target { background: #fff; color: var(--accent-2); box-shadow: 0 0 0 1.5px var(--accent); }
+.spot-target.armed { border-style: solid; box-shadow: 0 0 0 4px var(--hi-glow); }
+.spot-tag.is-target { background: rgba(6, 8, 10, 0.85); color: var(--hi); box-shadow: inset 0 0 0 1px var(--hi); }
 .stage-view.is-drag { cursor: grab; touch-action: none; }
 .spot.pulse::after {
   content: '';
@@ -257,6 +260,7 @@ p { margin: 0; }
   padding: 0 8px;
   caret-color: #fff;
 }
+.field-input.is-filled { display: flex; align-items: center; animation: spot-in 120ms ease-out; }
 
 .stage-tools { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 8px; }
 .stage-tool {
@@ -297,6 +301,7 @@ p { margin: 0; }
 .tip-close:hover { background: var(--accent-2); }
 .panel-foot { flex: none; border-top: 1px solid var(--line); padding: 14px 30px; display: flex; gap: 10px; align-items: center; }
 .panel-foot .spacer { flex: 1; }
+.key-hint { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
 
 .end-title { font: 700 26px/1.3 var(--font-display); text-wrap: balance; }
 .recap { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
