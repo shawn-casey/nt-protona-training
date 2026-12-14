@@ -21,6 +21,10 @@ export interface Step {
   kind: StepKind;
   /** The target. Required for click, type, fill and look. */
   box?: Box;
+  /** Number fields: the typing area inside the field outline, below its label. */
+  inner?: Box;
+  /** Number fields: the field's own background colour, so the typing area blends in. */
+  bg?: string;
   /** Drop target for drag steps. */
   to?: Box;
   /** Expected value for type steps; the value that appears for fill steps. */

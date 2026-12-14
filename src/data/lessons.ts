@@ -45,16 +45,23 @@ export const LESSONS: Lesson[] = [
     "frame": 3,
     "kind": "type",
     "box": [
-     399,
-     402,
-     413,
-     49
+     400,
+     395,
+     410,
+     54
     ],
     "value": "O0001",
     "say": "Type the program name O0001.",
     "where": "The Program Name box in the Add window.",
     "source": "Any name works. This lesson uses O0001, the letter O then 0001.",
-    "hint": "Type the letter O and then 0001."
+    "hint": "Type the letter O and then 0001.",
+    "inner": [
+     403,
+     412,
+     404,
+     34
+    ],
+    "bg": "#34343c"
    },
    {
     "frame": 3,
@@ -138,8 +145,8 @@ export const LESSONS: Lesson[] = [
     "kind": "type",
     "box": [
      564,
-     673,
-     167,
+     674,
+     166,
      52
     ],
     "value": "100",
@@ -149,16 +156,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "d100"
     ],
-    "hint": "Type 100, the largest diameter on the drawing."
+    "hint": "Type 100, the largest diameter on the drawing.",
+    "inner": [
+     567,
+     691,
+     160,
+     32
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 7,
     "kind": "type",
     "box": [
-     761,
-     673,
-     170,
-     56
+     762,
+     674,
+     167,
+     53
     ],
     "value": "102",
     "say": "Type the stock length: 102.",
@@ -168,7 +182,14 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "z100"
     ],
-    "hint": "Type 102: the 100 mm part plus a little extra."
+    "hint": "Type 102: the 100 mm part plus a little extra.",
+    "inner": [
+     765,
+     691,
+     161,
+     33
+    ],
+    "bg": "#24242c"
    },
    {
     "frame": 8,
@@ -277,8 +298,8 @@ export const LESSONS: Lesson[] = [
     "box": [
      355,
      376,
-     111,
-     87
+     110,
+     130
     ],
     "say": "Click Turning.",
     "where": "First tile, on the Outer tab."
@@ -329,10 +350,10 @@ export const LESSONS: Lesson[] = [
     "frame": 21,
     "kind": "click",
     "box": [
-     366,
-     728,
-     226,
-     36
+     365,
+     743,
+     225,
+     37
     ],
     "say": "Click PROCESS SHAPE SETTING.",
     "where": "In the TURNING section."
@@ -341,10 +362,10 @@ export const LESSONS: Lesson[] = [
     "frame": 23,
     "kind": "type",
     "box": [
-     415,
-     480,
-     118,
-     54
+     416,
+     479,
+     115,
+     52
     ],
     "value": "45",
     "say": "Type the start diameter: 45.",
@@ -354,16 +375,23 @@ export const LESSONS: Lesson[] = [
      "d45"
     ],
     "good": "The Guide says \"(diameter value)\": in this field X is a diameter.",
-    "hint": "Type 45, the smallest diameter on the drawing."
+    "hint": "Type 45, the smallest diameter on the drawing.",
+    "inner": [
+     419,
+     496,
+     109,
+     32
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 24,
     "kind": "fill",
     "box": [
      547,
-     479,
-     117,
-     54
+     478,
+     116,
+     52
     ],
     "value": "0",
     "say": "Click the Z field. It is already 0.",
@@ -371,16 +399,23 @@ export const LESSONS: Lesson[] = [
     "source": "Z0 is the right-hand face.",
     "dims": [
      "z0"
-    ]
+    ],
+    "inner": [
+     550,
+     495,
+     110,
+     32
+    ],
+    "bg": "#1c546c"
    },
    {
     "frame": 25,
     "kind": "click",
     "box": [
-     682,
-     574,
-     118,
-     28
+     679,
+     577,
+     115,
+     33
     ],
     "say": "Click Chamfer.",
     "where": "The Corner list, open below the START row.",
@@ -392,10 +427,10 @@ export const LESSONS: Lesson[] = [
     "frame": 27,
     "kind": "type",
     "box": [
-     809,
-     478,
-     118,
-     56
+     810,
+     479,
+     116,
+     52
     ],
     "value": "2",
     "say": "Type the chamfer size: 2.",
@@ -404,16 +439,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "c2"
     ],
-    "hint": "Type 2, from C2 on the drawing."
+    "hint": "Type 2, from C2 on the drawing.",
+    "inner": [
+     813,
+     496,
+     110,
+     32
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 28,
     "kind": "click",
     "box": [
-     277,
-     551,
-     300,
-     67
+     279,
+     550,
+     297,
+     68
     ],
     "say": "Click LINE to add the next element.",
     "where": "The row of LINE, ARC and CORNER below the profile."
@@ -437,8 +479,8 @@ export const LESSONS: Lesson[] = [
     "box": [
      878,
      634,
-     300,
-     66
+     298,
+     68
     ],
     "say": "Leave Z empty and click CORNER.",
     "where": "Right end of the LINE, ARC, CORNER row.",
@@ -464,10 +506,10 @@ export const LESSONS: Lesson[] = [
     "frame": 31,
     "kind": "type",
     "box": [
-     678,
-     656,
-     118,
-     50
+     679,
+     649,
+     115,
+     52
     ],
     "value": "3",
     "say": "Type the corner radius: 3.",
@@ -476,16 +518,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "r3a"
     ],
-    "hint": "Type 3, from R3 on the drawing."
+    "hint": "Type 3, from R3 on the drawing.",
+    "inner": [
+     682,
+     666,
+     109,
+     32
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 32,
     "kind": "click",
     "box": [
-     277,
-     716,
-     300,
-     69
+     279,
+     715,
+     297,
+     68
     ],
     "say": "Click LINE, then the ↖ arrow.",
     "where": "The LINE cell of the add row.",
@@ -495,10 +544,10 @@ export const LESSONS: Lesson[] = [
     "frame": 33,
     "kind": "type",
     "box": [
-     415,
-     736,
-     118,
-     49
+     416,
+     729,
+     115,
+     53
     ],
     "value": "60",
     "say": "Type the end diameter: 60.",
@@ -507,16 +556,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "d60"
     ],
-    "hint": "Type 60, the diameter where the taper ends."
+    "hint": "Type 60, the diameter where the taper ends.",
+    "inner": [
+     419,
+     746,
+     109,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 34,
     "kind": "type",
     "box": [
-     546,
-     736,
-     119,
-     49
+     547,
+     729,
+     116,
+     53
     ],
     "value": "-30",
     "say": "Type the end position: -30.",
@@ -525,16 +581,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "z30"
     ],
-    "hint": "Toward the chuck, Z is negative. Type -30."
+    "hint": "Toward the chuck, Z is negative. Type -30.",
+    "inner": [
+     550,
+     746,
+     110,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 35,
     "kind": "type",
     "box": [
-     678,
-     735,
-     118,
-     50
+     679,
+     729,
+     115,
+     53
     ],
     "value": "60",
     "say": "Type the taper angle: 60.",
@@ -543,16 +606,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "a60"
     ],
-    "hint": "Type 60, the angle on the drawing."
+    "hint": "Type 60, the angle on the drawing.",
+    "inner": [
+     682,
+     746,
+     109,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 37,
     "kind": "click",
     "box": [
-     274,
-     798,
-     317,
-     73
+     279,
+     799,
+     297,
+     68
     ],
     "say": "Click LINE.",
     "where": "The add row at the bottom."
@@ -574,9 +644,9 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      878,
-     867,
-     300,
-     66
+     884,
+     298,
+     68
     ],
     "say": "Leave Z empty again and click CORNER.",
     "where": "Right end of the add row."
@@ -612,10 +682,10 @@ export const LESSONS: Lesson[] = [
     "frame": 41,
     "kind": "type",
     "box": [
-     676,
-     905,
-     116,
-     49
+     677,
+     898,
+     114,
+     53
     ],
     "value": "3",
     "say": "Type the corner radius: 3.",
@@ -624,7 +694,14 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "r3b"
     ],
-    "hint": "Type 3."
+    "hint": "Type 3.",
+    "inner": [
+     680,
+     915,
+     108,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 42,
@@ -643,9 +720,9 @@ export const LESSONS: Lesson[] = [
     "kind": "type",
     "box": [
      416,
-     960,
-     115,
-     54
+     959,
+     114,
+     53
     ],
     "value": "90",
     "say": "Type the end diameter: 90.",
@@ -654,16 +731,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "d90"
     ],
-    "hint": "Type 90."
+    "hint": "Type 90.",
+    "inner": [
+     419,
+     976,
+     108,
+     33
+    ],
+    "bg": "#1c546c"
    },
    {
     "frame": 44,
     "kind": "type",
     "box": [
-     543,
+     547,
      874,
-     120,
-     56
+     114,
+     53
     ],
     "value": "-50",
     "say": "Type the end position: -50.",
@@ -672,16 +756,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "z50"
     ],
-    "hint": "Toward the chuck, Z is negative. Type -50."
+    "hint": "Toward the chuck, Z is negative. Type -50.",
+    "inner": [
+     550,
+     891,
+     108,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 45,
     "kind": "type",
     "box": [
-     676,
+     677,
      874,
-     117,
-     56
+     114,
+     53
     ],
     "value": "80",
     "say": "Type the taper angle: 80.",
@@ -690,7 +781,14 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "a80"
     ],
-    "hint": "Type 80."
+    "hint": "Type 80.",
+    "inner": [
+     680,
+     891,
+     108,
+     33
+    ],
+    "bg": "#2c2434"
    }
   ]
  },
@@ -711,10 +809,10 @@ export const LESSONS: Lesson[] = [
     "frame": 46,
     "kind": "click",
     "box": [
-     277,
-     946,
-     299,
-     69
+     279,
+     945,
+     295,
+     68
     ],
     "say": "Click LINE, then the ← arrow.",
     "where": "The add row at the bottom."
@@ -723,10 +821,10 @@ export const LESSONS: Lesson[] = [
     "frame": 47,
     "kind": "type",
     "box": [
-     545,
-     959,
-     118,
-     56
+     547,
+     960,
+     114,
+     52
     ],
     "value": "-80",
     "say": "Type the end position: -80.",
@@ -736,16 +834,23 @@ export const LESSONS: Lesson[] = [
      "z80"
     ],
     "good": "This time Z is typed: the next line goes straight up, so Protona cannot work it out.",
-    "hint": "Type -80."
+    "hint": "Type -80.",
+    "inner": [
+     550,
+     977,
+     108,
+     32
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 48,
     "kind": "click",
     "box": [
-     277,
-     947,
-     298,
-     66
+     279,
+     945,
+     295,
+     68
     ],
     "say": "Click LINE.",
     "where": "The add row at the bottom."
@@ -766,10 +871,10 @@ export const LESSONS: Lesson[] = [
     "frame": 50,
     "kind": "type",
     "box": [
-     415,
-     959,
-     117,
-     56
+     416,
+     960,
+     114,
+     52
     ],
     "value": "104",
     "say": "Type 104 to finish above the stock.",
@@ -778,7 +883,14 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "d100"
     ],
-    "hint": "Type 104, a little more than the Ø100 stock."
+    "hint": "Type 104, a little more than the Ø100 stock.",
+    "inner": [
+     419,
+     977,
+     108,
+     32
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 51,
@@ -1002,10 +1114,10 @@ export const LESSONS: Lesson[] = [
     "frame": 79,
     "kind": "type",
     "box": [
-     368,
-     848,
-     162,
-     55
+     366,
+     849,
+     165,
+     53
     ],
     "value": "2",
     "say": "Type the start position: 2.",
@@ -1016,7 +1128,14 @@ export const LESSONS: Lesson[] = [
      "side"
     ],
     "good": "The Guide says \"(radius value)\". In the profile X was a diameter; here it is a radius.",
-    "hint": "Type 2."
+    "hint": "Type 2.",
+    "inner": [
+     369,
+     866,
+     159,
+     33
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 81,
@@ -1024,8 +1143,8 @@ export const LESSONS: Lesson[] = [
     "box": [
      763,
      734,
-     164,
-     55
+     167,
+     54
     ],
     "value": "15",
     "say": "Type the hole depth: 15.",
@@ -1035,7 +1154,14 @@ export const LESSONS: Lesson[] = [
      "side"
     ],
     "hint": "Type 15, the depth on the drawing.",
-    "good": "Red outlines mark values Protona still needs. They turn blue once they are filled in."
+    "good": "Red outlines mark values Protona still needs. They turn blue once they are filled in.",
+    "inner": [
+     766,
+     751,
+     161,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 83,
@@ -1053,10 +1179,10 @@ export const LESSONS: Lesson[] = [
     "frame": 84,
     "kind": "type",
     "box": [
-     411,
-     585,
-     120,
-     50
+     412,
+     580,
+     117,
+     53
     ],
     "value": "30",
     "say": "Type the base X: 30.",
@@ -1066,15 +1192,22 @@ export const LESSONS: Lesson[] = [
      "d60",
      "side"
     ],
-    "hint": "This field wants the radius: half of Ø60 is 30."
+    "hint": "This field wants the radius: half of Ø60 is 30.",
+    "inner": [
+     415,
+     597,
+     111,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 86,
     "kind": "type",
     "box": [
-     411,
-     666,
-     119,
+     413,
+     664,
+     116,
      53
     ],
     "value": "-38",
@@ -1084,7 +1217,14 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "z38"
     ],
-    "hint": "Toward the chuck, Z is negative. Type -38."
+    "hint": "Toward the chuck, Z is negative. Type -38.",
+    "inner": [
+     416,
+     681,
+     110,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 87,
@@ -1092,22 +1232,29 @@ export const LESSONS: Lesson[] = [
     "box": [
      545,
      664,
-     118,
-     54
+     117,
+     53
     ],
     "value": "0",
     "say": "Click the C field. It is already 0.",
     "where": "Same row, right of Z.",
-    "source": "The first hole is at C 0°."
+    "source": "The first hole is at C 0°.",
+    "inner": [
+     548,
+     681,
+     111,
+     33
+    ],
+    "bg": "#1c546c"
    },
    {
     "frame": 87,
     "kind": "click",
     "box": [
-     270,
+     280,
      734,
-     915,
-     66
+     900,
+     68
     ],
     "say": "Click HOLE ADD for the next hole.",
     "where": "Below the hole rows."
@@ -1116,39 +1263,53 @@ export const LESSONS: Lesson[] = [
     "frame": 88,
     "kind": "fill",
     "box": [
-     411,
-     755,
-     119,
-     49
+     413,
+     748,
+     116,
+     54
     ],
     "value": "-38",
     "say": "Click the Z field to fill in -38.",
     "where": "The new HOLE row.",
-    "source": "All four holes sit at Z-38."
+    "source": "All four holes sit at Z-38.",
+    "inner": [
+     416,
+     765,
+     110,
+     34
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 89,
     "kind": "type",
     "box": [
      545,
-     755,
-     120,
-     49
+     748,
+     117,
+     54
     ],
     "value": "90",
     "say": "Type the angle of the second hole: 90.",
     "where": "Same row, the C field.",
     "source": "Four holes evenly round the part: 360° ÷ 4 = 90° apart.",
-    "hint": "Type 90: four holes, 90° apart."
+    "hint": "Type 90: four holes, 90° apart.",
+    "inner": [
+     548,
+     765,
+     111,
+     34
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 90,
     "kind": "click",
     "box": [
-     270,
+     273,
      819,
-     915,
-     66
+     907,
+     67
     ],
     "say": "Click HOLE ADD.",
     "where": "Below the hole rows."
@@ -1157,35 +1318,49 @@ export const LESSONS: Lesson[] = [
     "frame": 91,
     "kind": "fill",
     "box": [
-     411,
-     835,
-     120,
+     413,
+     833,
+     116,
      53
     ],
     "value": "-38",
     "say": "Click Z to fill in -38.",
-    "where": "The third HOLE row."
+    "where": "The third HOLE row.",
+    "inner": [
+     416,
+     850,
+     110,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 92,
     "kind": "fill",
     "box": [
-     544,
-     832,
-     120,
-     56
+     545,
+     833,
+     117,
+     53
     ],
     "value": "180",
     "say": "Click C to fill in 180.",
-    "where": "Same row."
+    "where": "Same row.",
+    "inner": [
+     548,
+     850,
+     111,
+     33
+    ],
+    "bg": "#242434"
    },
    {
     "frame": 93,
     "kind": "click",
     "box": [
-     270,
-     988,
-     915,
+     275,
+     987,
+     905,
      36
     ],
     "say": "Click HOLE ADD for the last hole.",
@@ -1195,27 +1370,41 @@ export const LESSONS: Lesson[] = [
     "frame": 94,
     "kind": "fill",
     "box": [
-     411,
-     880,
-     119,
-     50
+     412,
+     875,
+     116,
+     53
     ],
     "value": "-38",
     "say": "Click Z to fill in -38.",
-    "where": "The fourth HOLE row."
+    "where": "The fourth HOLE row.",
+    "inner": [
+     415,
+     892,
+     110,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 95,
     "kind": "fill",
     "box": [
-     543,
-     877,
-     119,
+     544,
+     875,
+     116,
      53
     ],
     "value": "270",
     "say": "Click C to fill in 270.",
-    "where": "Same row."
+    "where": "Same row.",
+    "inner": [
+     547,
+     892,
+     110,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 96,
@@ -1390,29 +1579,43 @@ export const LESSONS: Lesson[] = [
     "frame": 110,
     "kind": "fill",
     "box": [
-     365,
-     848,
-     165,
-     56
+     366,
+     852,
+     166,
+     51
     ],
     "value": "2",
     "say": "Click the start position to fill in 2.",
     "where": "Centre drill, MACHINING CONDITION.",
-    "source": "Demo setting: start 2 mm clear of the face."
+    "source": "Demo setting: start 2 mm clear of the face.",
+    "inner": [
+     369,
+     869,
+     160,
+     31
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 113,
     "kind": "fill",
     "box": [
-     765,
+     763,
      734,
-     164,
-     55
+     167,
+     54
     ],
     "value": "1",
     "say": "Click Cut depth to fill in 1.",
     "where": "Same row.",
-    "source": "Demo setting: a 1 mm centre spot."
+    "source": "Demo setting: a 1 mm centre spot.",
+    "inner": [
+     766,
+     751,
+     161,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 115,
@@ -1430,10 +1633,10 @@ export const LESSONS: Lesson[] = [
     "frame": 118,
     "kind": "type",
     "box": [
-     412,
+     413,
      664,
-     115,
-     51
+     116,
+     53
     ],
     "value": "10",
     "say": "Type the first hole X: 10.",
@@ -1443,16 +1646,23 @@ export const LESSONS: Lesson[] = [
      "face"
     ],
     "good": "The Guide says \"(radius value)\": X is measured from the centre.",
-    "hint": "Type 10."
+    "hint": "Type 10.",
+    "inner": [
+     416,
+     681,
+     110,
+     33
+    ],
+    "bg": "#1c5474"
    },
    {
     "frame": 120,
     "kind": "type",
     "box": [
-     544,
-     663,
-     120,
-     56
+     545,
+     664,
+     117,
+     53
     ],
     "value": "-10",
     "say": "Type the first hole Y: -10.",
@@ -1461,16 +1671,23 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "face"
     ],
-    "hint": "Type -10."
+    "hint": "Type -10.",
+    "inner": [
+     548,
+     681,
+     111,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 120,
     "kind": "click",
     "box": [
-     270,
-     735,
-     915,
-     66
+     280,
+     734,
+     900,
+     68
     ],
     "say": "Click HOLE ADD. The other seven holes fill in.",
     "where": "Below the hole rows.",
@@ -1493,10 +1710,10 @@ export const LESSONS: Lesson[] = [
     "frame": 139,
     "kind": "look",
     "box": [
-     372,
-     970,
-     162,
-     30
+     362,
+     978,
+     155,
+     24
     ],
     "say": "The drill reuses the same eight positions.",
     "where": "Drill, POSITION section: \"Settings are linked.\""
@@ -1505,15 +1722,22 @@ export const LESSONS: Lesson[] = [
     "frame": 140,
     "kind": "fill",
     "box": [
-     364,
+     366,
      849,
-     170,
-     55
+     166,
+     53
     ],
     "value": "2",
     "say": "Click the drill start position to fill in 2.",
     "where": "Drill, MACHINING CONDITION.",
-    "source": "Demo setting, same as the centre drill."
+    "source": "Demo setting, same as the centre drill.",
+    "inner": [
+     369,
+     866,
+     160,
+     33
+    ],
+    "bg": "#24242c"
    },
    {
     "frame": 145,
@@ -1571,7 +1795,14 @@ export const LESSONS: Lesson[] = [
     "dims": [
      "face"
     ],
-    "hint": "Type 20."
+    "hint": "Type 20.",
+    "inner": [
+     766,
+     751,
+     161,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 156,
@@ -1692,59 +1923,87 @@ export const LESSONS: Lesson[] = [
     "frame": 170,
     "kind": "fill",
     "box": [
-     264,
-     632,
-     458,
-     49
+     266,
+     626,
+     453,
+     54
     ],
     "value": "86",
     "say": "Click Sticking Length to fill in 86.",
     "where": "easy setup, LSP side.",
     "source": "Demo setting for this bar and chuck.",
-    "good": "Sticking length is the distance from the end of the chuck jaws to the end face of the material."
+    "good": "Sticking length is the distance from the end of the chuck jaws to the end face of the material.",
+    "inner": [
+     269,
+     643,
+     447,
+     34
+    ],
+    "bg": "#24242c"
    },
    {
     "frame": 174,
     "kind": "fill",
     "box": [
-     501,
-     686,
+     500,
+     687,
      219,
-     55
+     54
     ],
     "value": "100",
     "say": "Click Chuck Length to fill in 100.",
     "where": "LSP, right of Chuck.",
-    "source": "Demo setting: spindle end to chuck face."
+    "source": "Demo setting: spindle end to chuck face.",
+    "inner": [
+     503,
+     704,
+     213,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 175,
     "kind": "fill",
     "box": [
-     269,
+     266,
      748,
-     452,
-     51
+     453,
+     54
     ],
     "value": "16",
     "say": "Click Jaw Length to fill in 16.",
     "where": "LSP, bottom row.",
     "source": "Demo setting.",
-    "good": "With a collet chuck, the Guide says to enter 0."
+    "good": "With a collet chuck, the Guide says to enter 0.",
+    "inner": [
+     269,
+     765,
+     447,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 177,
     "kind": "fill",
     "box": [
-     739,
-     625,
-     451,
-     52
+     735,
+     626,
+     453,
+     54
     ],
     "value": "40",
     "say": "Click Chucking Width to fill in 40.",
     "where": "easy setup, RSP side.",
-    "source": "Demo setting: how much of the part the right chuck grips."
+    "source": "Demo setting: how much of the part the right chuck grips.",
+    "inner": [
+     738,
+     643,
+     447,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 179,
@@ -1787,15 +2046,22 @@ export const LESSONS: Lesson[] = [
     "frame": 183,
     "kind": "fill",
     "box": [
-     736,
-     747,
-     454,
-     55
+     735,
+     748,
+     453,
+     54
     ],
     "value": "40",
     "say": "Click Jaw Length to fill in 40.",
     "where": "RSP, bottom row.",
-    "source": "Demo setting."
+    "source": "Demo setting.",
+    "inner": [
+     738,
+     765,
+     447,
+     34
+    ],
+    "bg": "#1c5464"
    },
    {
     "frame": 185,
@@ -1893,8 +2159,8 @@ export const LESSONS: Lesson[] = [
     "box": [
      355,
      376,
-     111,
-     88
+     110,
+     130
     ],
     "say": "Click Turning.",
     "where": "First tile."
@@ -1929,25 +2195,32 @@ export const LESSONS: Lesson[] = [
     "frame": 199,
     "kind": "fill",
     "box": [
-     964,
-     773,
-     166,
-     52
+     961,
+     774,
+     167,
+     53
     ],
     "value": "1",
     "say": "Click the red Allowance field to fill in 1.",
     "where": "FACING, right end.",
     "source": "Demo setting: 1 mm left on the face.",
-    "good": "Red means Protona still needs this value."
+    "good": "Red means Protona still needs this value.",
+    "inner": [
+     964,
+     791,
+     161,
+     33
+    ],
+    "bg": "#24242c"
    },
    {
     "frame": 203,
     "kind": "click",
     "box": [
-     366,
-     850,
-     226,
-     36
+     365,
+     852,
+     225,
+     35
     ],
     "say": "Click PROCESS SHAPE SETTING.",
     "where": "In the TURNING section."
@@ -1956,10 +2229,10 @@ export const LESSONS: Lesson[] = [
     "frame": 206,
     "kind": "click",
     "box": [
-     682,
      679,
-     118,
-     28
+     681,
+     115,
+     33
     ],
     "say": "Click Chamfer.",
     "where": "The Corner list on the START row."
@@ -1968,24 +2241,31 @@ export const LESSONS: Lesson[] = [
     "frame": 207,
     "kind": "fill",
     "box": [
-     809,
+     810,
      583,
-     119,
-     56
+     116,
+     53
     ],
     "value": "2",
     "say": "Click Amount to fill in 2.",
     "where": "START row, the Amount field.",
-    "source": "A C2 chamfer on the back edge."
+    "source": "A C2 chamfer on the back edge.",
+    "inner": [
+     813,
+     600,
+     110,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 208,
     "kind": "click",
     "box": [
-     274,
-     653,
-     307,
-     73
+     283,
+     654,
+     293,
+     68
     ],
     "say": "Click LINE.",
     "where": "The add row."
@@ -2007,38 +2287,52 @@ export const LESSONS: Lesson[] = [
     "frame": 210,
     "kind": "fill",
     "box": [
-     545,
-     668,
-     120,
-     56
+     547,
+     669,
+     116,
+     52
     ],
     "value": "25",
     "say": "Click Z to fill in 25.",
     "where": "The new LINE row.",
-    "source": "Back-side values come from the demo, not from the drawing."
+    "source": "Back-side values come from the demo, not from the drawing.",
+    "inner": [
+     550,
+     686,
+     110,
+     32
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 213,
     "kind": "fill",
     "box": [
-     419,
-     580,
-     113,
-     51
+     416,
+     579,
+     115,
+     54
     ],
     "value": "90",
     "say": "Click the START X field to set it to 90.",
     "where": "START row, the X field.",
-    "source": "The demo typed 80 here at first and corrected it. Any value can be changed later."
+    "source": "The demo typed 80 here at first and corrected it. Any value can be changed later.",
+    "inner": [
+     419,
+     596,
+     109,
+     34
+    ],
+    "bg": "#1c546c"
    },
    {
     "frame": 214,
     "kind": "click",
     "box": [
-     276,
-     737,
-     300,
-     66
+     279,
+     739,
+     298,
+     68
     ],
     "say": "Click LINE.",
     "where": "The add row."
@@ -2059,15 +2353,22 @@ export const LESSONS: Lesson[] = [
     "frame": 216,
     "kind": "fill",
     "box": [
-     415,
-     760,
-     118,
-     49
+     416,
+     753,
+     115,
+     53
     ],
     "value": "104",
     "say": "Click X to fill in 104.",
     "where": "The new LINE row.",
-    "source": "Up past the Ø100 stock, as on the front side."
+    "source": "Up past the Ø100 stock, as on the front side.",
+    "inner": [
+     419,
+     770,
+     109,
+     33
+    ],
+    "bg": "#2c2434"
    },
    {
     "frame": 221,

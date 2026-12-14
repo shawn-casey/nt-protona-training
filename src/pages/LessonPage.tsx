@@ -264,6 +264,7 @@ export default function LessonPage() {
   // keyboard: Enter or Space walks through everything. On a number step the first press puts the
   // number in, the next press moves on. ← goes back, D opens the drawing.
   const advanceByKey = () => {
+    if (phase === 'step' && !ready) return; // wait for the screen, so the box never gets ahead of it
     if (phase === 'end') {
       if (next) navigate(`/lesson/${next.id}`);
       return;
@@ -290,28 +291,32 @@ export default function LessonPage() {
         setDrawing(false);
         return;
       }
-      const el = e.target as HTMLElement;
-      const tag = el?.tagName;
-      const isGo = e.key === 'Enter' || e.key === ' ';
-      if (isGo && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      const tag = (e.target as HTMLElement)?.tagName;
+      const plain = !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey;
+      const isGo = e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight';
+      const inField = tag === 'INPUT';
+      const fieldBusy = inField && step?.value && typed.trim() !== '' && !sameValue(typed, step.value);
+      if (isGo && plain) {
         // buttons and links reached with Tab keep their own Enter / Space
-        if (tag === 'A' || tag === 'BUTTON' || tag === 'TEXTAREA') return;
-        // in the number box, Space only acts while the box is empty or already right
-        if (tag === 'INPUT' && e.key === ' ' && step?.value && typed.trim() !== '' && !sameValue(typed, step.value)) return;
+        if ((tag === 'A' || tag === 'BUTTON') && e.key !== 'ArrowRight') return;
+        if (tag === 'TEXTAREA') return;
+        // in the number box, Space and → only act while the box is empty or already right
+        if (fieldBusy && e.key !== 'Enter') return;
         e.preventDefault();
         advanceByKey();
         return;
       }
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey && lesson && !lesson.card) {
+      if (e.key === 'ArrowLeft' && plain) {
+        if (fieldBusy && (e.target as HTMLInputElement).selectionStart !== 0) return;
+        e.preventDefault();
+        if (phase === 'end') goTo(lesson ? lesson.steps.length - 1 : 0);
+        else if (i > 0) goTo(i - 1);
+        return;
+      }
+      if (inField || tag === 'TEXTAREA') return;
+      if ((e.key === 'd' || e.key === 'D') && plain && lesson && !lesson.card) {
         e.preventDefault();
         setDrawing(!drawing);
-      } else if (phase === 'step' && e.key === 'ArrowRight' && step && (step.kind === 'look' || step.kind === 'read')) {
-        e.preventDefault();
-        succeed();
-      } else if (phase === 'step' && e.key === 'ArrowLeft' && i > 0) {
-        e.preventDefault();
-        goTo(i - 1);
       }
     };
     window.addEventListener('keydown', onKey);
@@ -439,6 +444,8 @@ export default function LessonPage() {
                   <TypeField
                     ref={inputRef}
                     box={step.box}
+                    inner={step.inner}
+                    bg={step.bg}
                     view={view}
                     value={typed}
                     onChange={(v) => {
@@ -448,7 +455,7 @@ export default function LessonPage() {
                     label={step.say}
                   />
                 )}
-                {ready && phase === 'step' && step?.kind === 'fill' && filled && step.box && step.value && <FilledValue box={step.box} view={view} value={step.value} />}
+                {ready && phase === 'step' && step?.kind === 'fill' && filled && step.box && step.value && <FilledValue box={step.box} inner={step.inner} bg={step.bg} view={view} value={step.value} />}
               </div>
             )
           )}
@@ -488,7 +495,7 @@ export default function LessonPage() {
                 {tip && i === resumedAt && !isCard && (
                   <div className="tip">
                     <p>
-                      <strong>First time here?</strong> Do what the panel says on the green box, or just press Enter to go step by step. The numbers come from the sample drawing: keep it open with Show drawing, top right.
+                      <strong>First time here?</strong> Do what the panel says on the green box, or press Enter or → to go step by step (← goes back). The numbers come from the sample drawing: keep it open with Show drawing, top right.
                     </p>
                     <button type="button" className="tip-close" onClick={dismissTip}>
                       Got it
@@ -519,7 +526,7 @@ export default function LessonPage() {
                 </button>
                 <span className="spacer" />
                 <span className="key-hint">
-                  {(step.kind === 'type' && !sameValue(typed, step.value ?? '')) || (step.kind === 'fill' && !filled) ? 'Enter fills it in' : 'Enter to continue'}
+                  {(step.kind === 'type' && !sameValue(typed, step.value ?? '')) || (step.kind === 'fill' && !filled) ? 'Enter or → fills it in' : 'Enter or → to continue'}
                 </span>
                 {step.kind === 'look' || step.kind === 'read' ? (
                   <button type="button" className="btn btn-primary" onClick={succeed} autoFocus>
@@ -625,18 +632,13 @@ function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind:
   );
 }
 
-function FilledValue({ box, view, value }: { box: Box; view: View; value: string }) {
-  const [bx, by, bw, bh] = box;
-  const inset = 3;
+function FilledValue({ box, inner, bg, view, value }: { box: Box; inner?: Box; bg?: string; view: View; value: string }) {
   return (
     <span
       className="field-input is-filled"
       aria-hidden="true"
       style={{
-        left: (bx - view.ox) * view.s + inset * view.s,
-        top: (by - view.oy + LABEL_GAP) * view.s,
-        width: (bw - inset * 2) * view.s,
-        height: (bh - LABEL_GAP - inset) * view.s,
+        ...areaStyle(box, view, inner, bg),
         fontSize: Math.max(13, 16 * view.s),
       }}
     >
@@ -645,8 +647,22 @@ function FilledValue({ box, view, value }: { box: Box; view: View; value: string
   );
 }
 
+/** Where the typing area goes: the measured inside of the field, or a safe guess inside the box. */
+function areaStyle(box: Box, view: View, inner?: Box, bg?: string) {
+  const [x, y, w, h] = inner ?? [box[0] + 3, box[1] + LABEL_GAP, box[2] - 6, box[3] - LABEL_GAP - 3];
+  return {
+    left: (x - view.ox) * view.s,
+    top: (y - view.oy) * view.s,
+    width: w * view.s,
+    height: h * view.s,
+    ...(bg ? { background: bg } : {}),
+  };
+}
+
 interface TypeFieldProps {
   box: Box;
+  inner?: Box;
+  bg?: string;
   view: View;
   value: string;
   label: string;
@@ -654,9 +670,7 @@ interface TypeFieldProps {
   ref: Ref<HTMLInputElement>;
 }
 
-function TypeField({ box, view, value, label, onChange, ref }: TypeFieldProps) {
-  const [bx, by, bw, bh] = box;
-  const inset = 3;
+function TypeField({ box, inner, bg, view, value, label, onChange, ref }: TypeFieldProps) {
   return (
     <input
       ref={ref}
@@ -669,10 +683,7 @@ function TypeField({ box, view, value, label, onChange, ref }: TypeFieldProps) {
       placeholder=""
       onChange={(e) => onChange(e.target.value)}
       style={{
-        left: (bx - view.ox) * view.s + inset * view.s,
-        top: (by - view.oy + LABEL_GAP) * view.s,
-        width: (bw - inset * 2) * view.s,
-        height: (bh - LABEL_GAP - inset) * view.s,
+        ...areaStyle(box, view, inner, bg),
         fontSize: Math.max(13, 16 * view.s),
       }}
     />

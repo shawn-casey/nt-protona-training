@@ -3,6 +3,8 @@ import json, os, sys
 import cv2, numpy as np
 sys.path.insert(0, '/home/claude/protona/tools'); sys.path.insert(0, os.path.dirname(__file__))
 from ui import img, rect_at
+from fields import outline, interior_colour
+from addrows import addrow
 import lessons_spec as S
 
 QA = '/home/claude/protona/qa/lessons'; os.makedirs(QA, exist_ok=True)
@@ -55,13 +57,30 @@ for L in S.LESSONS:
             st['box'] = [int(v) for v in r]
         elif t: st['box'] = resolve(t)
         if st.get('to'): st['to'] = resolve(st['to'])
-        if st.get('box') and st['frame'] > 0 and not st.get('exact') and st['kind'] in ('click', 'type', 'fill') and st['box'][2] * st['box'][3] < 300 * 160:
+        if st.get('box') and st['frame'] > 0 and st['kind'] in ('type', 'fill'):
+            # a number field: measure its outline; the box takes in the floating label above it,
+            # and the typing area sits inside the outline, below the label, in the field's own colour
+            im = img(st['frame']); o = outline(im, st['box'])
+            if not o: raise SystemExit(f"{L['id']} step {i+1}: no field outline found on frame {st['frame']} near {st['box']}")
+            x1, y1, x2, y2 = o
+            nb = [x1, y1 - 8, x2 - x1 + 1, y2 - y1 + 9]
+            st['inner'] = [x1 + 3, y1 + 9, x2 - x1 - 5, y2 - y1 - 11]
+            st['bg'] = interior_colour(im, o)
+            d = max(abs(a - b) for a, b in zip(nb, st['box']))
+            if d: CHANGES.append((L['id'], i + 1, st['frame'], st['kind'], st['box'], nb, 1.0, d))
+            st['box'] = nb
+        elif st.get('box') and st['frame'] > 0 and st['kind'] == 'click' and (st['box'][2], st['box'][3]) in ((300, 66), (915, 66), (915, 36)):
+            # a dashed add row: LINE | ARC | CORNER, or HOLE ADD. Box the segment exactly.
+            r = addrow(img(st['frame']), st['box'])
+            if not r: raise SystemExit(f"{L['id']} step {i+1}: no add row found on frame {st['frame']}")
+            x1, y1, x2, y2, seps = r
+            if st['box'][2] == 915: nb = [x1, y1, min(x2, 1180) - x1, y2 - y1]
+            elif st['box'][0] > 600: nb = [seps[-1], y1, x2 - seps[-1], y2 - y1]
+            else: nb = [x1, y1, seps[0] - x1, y2 - y1]
+            CHANGES.append((L['id'], i + 1, st['frame'], 'addrow', st['box'], nb, 1.0, max(abs(a - b) for a, b in zip(nb, st['box']))))
+            st['box'] = nb
+        elif st.get('box') and st['frame'] > 0 and not st.get('exact') and st['kind'] == 'click' and st['box'][2] * st['box'][3] < 300 * 160:
             nb, iou = refine(st['frame'], st['box'])
-            if st['kind'] in ('type', 'fill'):
-                # a number field: take in its floating label (about 8 px above the outline) so nothing covers it
-                rx, ry, rw, rh = nb
-                top = ry + 8 if rh > 48 else ry
-                nb = [rx, top - 8, rw, ry + rh - top + 8]
             d = max(abs(a - b) for a, b in zip(nb, st['box']))
             if d: CHANGES.append((L['id'], i + 1, st['frame'], st['kind'], st['box'], nb, round(iou, 2), d))
             st['box'] = nb

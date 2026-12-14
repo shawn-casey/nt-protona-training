@@ -256,8 +256,8 @@ p { margin: 0; }
   outline: none;
   background: #1d232b;
   color: #fff;
-  font: 500 15px/1 var(--font-mono);
-  padding: 0 8px;
+  font: 500 15px/1 var(--font-body);
+  padding: 0 6px;
   caret-color: #fff;
 }
 .field-input.is-filled { display: flex; align-items: center; animation: spot-in 120ms ease-out; }
