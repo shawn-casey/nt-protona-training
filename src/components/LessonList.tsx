@@ -51,7 +51,7 @@ export default function LessonList() {
                             <span className="visually-hidden">Done</span>
                           </>
                         ) : isNext ? (
-                          <span className="lr-next">{st && st.step > 0 ? `Continue at step ${st.step + 1}` : 'Up next'}</span>
+                          <span className="lr-next">{st && st.step > 0 ? `Continue at step ${st.step + 1} of ${l.steps.length}` : `Up next, ${l.steps.length} steps`}</span>
                         ) : st && st.step > 0 ? (
                           <span>Step {st.step + 1} of {l.steps.length}</span>
                         ) : (

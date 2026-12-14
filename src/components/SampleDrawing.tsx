@@ -88,6 +88,9 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
         return <line key={z} x1={zx(z)} y1={CY - ry(d)} x2={zx(z)} y2={CY + ry(d)} className="thin" />;
       })}
       <line x1={zx(2)} y1={CY - ry(45)} x2={zx(2)} y2={CY + ry(45)} className="thin" />
+      {/* left end of the part, and the extension line at Z0 that every length starts from */}
+      <line x1={zx(100)} y1={CY - ry(100)} x2={zx(100)} y2={CY + ry(100)} className="part" />
+      <line x1={zx(0)} y1={CY + ry(45) + 4} x2={zx(0)} y2={bottom + 26 + 4 * 24 + 6} className="dim ext-z0" />
 
       {/* side holes (4 x Ø10, 15 deep) at Z38 */}
       <g className={cls('side')}>

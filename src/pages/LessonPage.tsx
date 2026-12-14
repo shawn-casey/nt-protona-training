@@ -55,7 +55,7 @@ export default function LessonPage() {
   const [phase, setPhase] = useState<Phase>('step');
   const [i, setI] = useState(0);
   const [resumedAt, setResumedAt] = useState(0);
-  const [misses, setMisses] = useState(0);
+  const [, setMisses] = useState(0);
   const [hint, setHint] = useState<string | null>(null);
   const [pulse, setPulse] = useState(0);
   const [whole, setWhole] = useState(false);
@@ -64,6 +64,7 @@ export default function LessonPage() {
   const [typed, setTyped] = useState('');
   const [armed, setArmed] = useState(false);
   const [filled, setFilled] = useState(false);
+  const [ghost, setGhost] = useState<{ x: number; y: number } | null>(null);
   const [stageRef, stage] = useSize<HTMLDivElement>();
   const origin = useRef<{ x: number; y: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -143,6 +144,7 @@ export default function LessonPage() {
       setTyped('');
       setArmed(false);
       setFilled(false);
+      setGhost(null);
       if (n >= lesson.steps.length) {
         markDone(lesson.id);
         setPhase('end');
@@ -166,7 +168,10 @@ export default function LessonPage() {
   const miss = useCallback(() => {
     setMisses((m) => m + 1);
     setPulse((p) => p + 1);
-  }, []);
+    if (step && step.kind !== 'type') {
+      setHint(step.kind === 'drag' ? 'Press on the green box, move into the dashed box and let go. Or click one, then the other.' : 'Click inside the green box.');
+    }
+  }, [step]);
 
   // --- stage geometry: a close-up that never upscales and moves only when it must
   const view = useMemo(() => {
@@ -183,7 +188,10 @@ export default function LessonPage() {
     let ox = 0;
     let oy = 0;
     if (box && !whole) {
-      const [bx, by, bw, bh] = box;
+      const f = phase === 'step' ? step?.focus : undefined;
+      const [bx, by, bw, bh] = f
+        ? [Math.min(box[0], f[0]), Math.min(box[1], f[1]), Math.max(box[0] + box[2], f[0] + f[2]) - Math.min(box[0], f[0]), Math.max(box[1] + box[3], f[1] + f[3]) - Math.min(box[1], f[1])]
+        : box;
       const prev = origin.current;
       const fits = (x: number, y: number) => bx - MARGIN >= x && by - MARGIN >= y && bx + bw + MARGIN <= x + cw && by + bh + MARGIN <= y + ch;
       if (prev && fits(prev.x, prev.y)) {
@@ -230,10 +238,21 @@ export default function LessonPage() {
       miss();
     }
   };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!armed || step?.kind !== 'drag' || !(e.buttons & 1)) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setGhost({ x: e.clientX - r.left, y: e.clientY - r.top });
+  };
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!ready || phase !== 'step' || step?.kind !== 'drag' || !armed || !step.to) return;
+    const wasDragging = ghost !== null;
+    setGhost(null);
     const { nx, ny } = toNative(e);
     if (inBox(step.to, nx, ny)) succeed();
+    else if (wasDragging) {
+      setArmed(false);
+      miss();
+    }
   };
 
   const onStageClick = (e: ReactMouseEvent<HTMLDivElement>) => {
@@ -258,7 +277,7 @@ export default function LessonPage() {
       return;
     }
     miss();
-    setHint(wrongReason(typed, step.value) ?? step.hint ?? `Type ${step.value}.`);
+    setHint(wrongReason(typed, step.value, step.field) ?? step.hint ?? `Type ${step.value}.`);
   };
 
   // keyboard: Enter or Space walks through everything. On a number step the first press puts the
@@ -296,12 +315,24 @@ export default function LessonPage() {
       const isGo = e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight';
       const inField = tag === 'INPUT';
       const fieldBusy = inField && step?.value && typed.trim() !== '' && !sameValue(typed, step.value);
+      if ((e.key === 'd' || e.key === 'D') && plain && inField && lesson && !lesson.card) {
+        e.preventDefault();
+        setDrawing(!drawing);
+        return;
+      }
       if (isGo && plain) {
         // buttons and links reached with Tab keep their own Enter / Space
         if ((tag === 'A' || tag === 'BUTTON') && e.key !== 'ArrowRight') return;
         if (tag === 'TEXTAREA') return;
         // in the number box, Space and → only act while the box is empty or already right
-        if (fieldBusy && e.key !== 'Enter') return;
+        if (fieldBusy && e.key === ' ') return;
+        if (fieldBusy && e.key === 'ArrowRight') {
+          const el = e.target as HTMLInputElement;
+          if (el.selectionStart !== el.value.length) return;
+          e.preventDefault();
+          submitTyped();
+          return;
+        }
         e.preventDefault();
         advanceByKey();
         return;
@@ -353,26 +384,30 @@ export default function LessonPage() {
   const showDrawing = drawing && !isCard;
   const body = step ? [step.where, step.kind === 'type' || step.kind === 'fill' ? step.source : undefined].filter(Boolean).join(' ') : '';
 
-  // put the drawing in the biggest free area around the green box, so it never covers it
+  // The drawing goes in a steady corner: top right unless that would cover the green box, then the
+  // next corner that doesn't. Its size stays the same from step to step.
+  const drawCompact = !(phase === 'step' && step?.dims && step.dims.length > 0);
   const drawStyle = (() => {
-    const M = 14, HEAD = 37, GAP = 14, MAX = 760, BOTTOM = 54;
-    const fitW = (w: number, h: number) => Math.min(MAX, w, (h - HEAD) * (900 / 540));
+    const M = 14, HEAD = 37, BOTTOM = 54;
     const W = stage.w, H = stage.h;
-    if (!(phase === 'step' && step?.box)) return { right: M, bottom: BOTTOM, width: fitW(W * 0.64, H - M - BOTTOM) };
+    const width = Math.round(Math.min(620, W * 0.56, (H * 0.62 - HEAD) * (900 / 540)));
+    const height = drawCompact ? HEAD : Math.round(width * (540 / 900) + HEAD);
+    const corners = [
+      { css: { right: M, top: M }, x: W - M - width, y: M },
+      { css: { right: M, bottom: BOTTOM }, x: W - M - width, y: H - BOTTOM - height },
+      { css: { left: M, top: M }, x: M, y: M },
+      { css: { left: M, bottom: BOTTOM }, x: M, y: H - BOTTOM - height },
+    ];
+    if (!(phase === 'step' && step?.box)) return { ...corners[0].css, width };
     const offX = (W - view.vw) / 2, offY = (H - view.vh) / 2;
     const b = step.kind === 'drag' && step.to
       ? [Math.min(step.box[0], step.to[0]), Math.min(step.box[1], step.to[1]), Math.max(step.box[0] + step.box[2], step.to[0] + step.to[2]), Math.max(step.box[1] + step.box[3], step.to[1] + step.to[3])]
       : [step.box[0], step.box[1], step.box[0] + step.box[2], step.box[1] + step.box[3]];
-    const x1 = offX + (b[0] - view.ox) * view.s - 34, y1 = offY + (b[1] - view.oy) * view.s - 34;
-    const x2 = offX + (b[2] - view.ox) * view.s + 8, y2 = offY + (b[3] - view.oy) * view.s + 8;
-    const opts = [
-      { w: fitW(x1 - GAP - M, H - M - BOTTOM), css: { left: M, top: M } },
-      { w: fitW(W - M - x2 - GAP, H - M - BOTTOM), css: { right: M, top: M } },
-      { w: fitW(W - 2 * M, y1 - GAP - M), css: { left: M, top: M } },
-      { w: fitW(W - 2 * M, H - BOTTOM - y2 - GAP), css: { right: M, bottom: BOTTOM } },
-    ];
-    const best = opts.reduce((a, o) => (o.w > a.w ? o : a));
-    return { ...best.css, width: Math.max(320, Math.round(best.w)) };
+    const bx1 = offX + (b[0] - view.ox) * view.s - 36, by1 = offY + (b[1] - view.oy) * view.s - 36;
+    const bx2 = offX + (b[2] - view.ox) * view.s + 12, by2 = offY + (b[3] - view.oy) * view.s + 12;
+    const clear = (c: { x: number; y: number }) => c.x > bx2 || c.x + width < bx1 || c.y > by2 || c.y + height < by1;
+    const pick = corners.find(clear) ?? corners[0];
+    return { ...pick.css, width };
   })();
 
   return (
@@ -393,11 +428,19 @@ export default function LessonPage() {
             )}
           </div>
         </div>
-        <div className="steps-line" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={doneCount}>
-          {lesson.steps.map((_, n) => (
-            <span key={n} className={n < doneCount ? 'is-done' : n === i && phase === 'step' ? 'is-now' : ''} />
+        <nav className="steps-line" aria-label={`Lesson progress: step ${Math.min(i + 1, total)} of ${total}`}>
+          {lesson.steps.map((st, n) => (
+            <button
+              type="button"
+              key={n}
+              className={n < doneCount ? 'is-done' : n === i && phase === 'step' ? 'is-now' : ''}
+              title={`Step ${n + 1}: ${st.say}`}
+              aria-label={`Go to step ${n + 1}`}
+              aria-current={n === i && phase === 'step' ? 'step' : undefined}
+              onClick={() => goTo(n)}
+            />
           ))}
-        </div>
+        </nav>
       </header>
 
       <div className="player">
@@ -416,6 +459,7 @@ export default function LessonPage() {
                 onClick={onStageClick}
                 onPointerDown={onPointerDown}
                 onPointerUp={onPointerUp}
+                onPointerMove={onPointerMove}
               >
                 <img
                   key={frame}
@@ -440,6 +484,12 @@ export default function LessonPage() {
                     size={{ w: view.vw, h: view.vh }}
                   />
                 )}
+                {ghost && step?.kind === 'drag' && step.box && (
+                  <div
+                    className="drag-ghost"
+                    style={{ left: ghost.x - (step.box[2] * view.s) / 2, top: ghost.y - (step.box[3] * view.s) / 2, width: step.box[2] * view.s, height: step.box[3] * view.s }}
+                  />
+                )}
                 {ready && phase === 'step' && step?.kind === 'type' && step.box && (
                   <TypeField
                     ref={inputRef}
@@ -455,7 +505,9 @@ export default function LessonPage() {
                     label={step.say}
                   />
                 )}
-                {ready && phase === 'step' && step?.kind === 'fill' && filled && step.box && step.value && <FilledValue box={step.box} inner={step.inner} bg={step.bg} view={view} value={step.value} />}
+                {ready && phase === 'step' && step?.kind === 'fill' && step.box && step.value && (step.inner || filled) && (
+                  <FilledValue box={step.box} inner={step.inner} bg={step.bg} view={view} value={filled ? step.value : ''} />
+                )}
               </div>
             )
           )}
@@ -468,7 +520,7 @@ export default function LessonPage() {
             </div>
           )}
 
-          {showDrawing && stage.w > 0 && <DrawingPanel dims={phase === 'step' ? step?.dims : undefined} style={drawStyle} onHide={() => setDrawing(false)} />}
+          {showDrawing && stage.w > 0 && <DrawingPanel key={drawCompact ? `c${i}` : 'full'} dims={phase === 'step' ? step?.dims : undefined} compact={drawCompact} style={drawStyle} onHide={() => setDrawing(false)} />}
         </div>
 
         <aside className="panel" aria-live="polite">
@@ -495,7 +547,7 @@ export default function LessonPage() {
                 {tip && i === resumedAt && !isCard && (
                   <div className="tip">
                     <p>
-                      <strong>First time here?</strong> Do what the panel says on the green box, or press Enter or → to go step by step (← goes back). The numbers come from the sample drawing: keep it open with Show drawing, top right.
+                      <strong>First time here?</strong> Do what this panel says on the green box, or press Enter to go step by step. Numbers come from the sample drawing: Show drawing, top right.
                     </p>
                     <button type="button" className="tip-close" onClick={dismissTip}>
                       Got it
@@ -526,14 +578,18 @@ export default function LessonPage() {
                 </button>
                 <span className="spacer" />
                 <span className="key-hint">
-                  {(step.kind === 'type' && !sameValue(typed, step.value ?? '')) || (step.kind === 'fill' && !filled) ? 'Enter or → fills it in' : 'Enter or → to continue'}
+                  {step.kind === 'type' && typed.trim() !== '' && !sameValue(typed, step.value ?? '')
+                    ? 'Enter to check'
+                    : (step.kind === 'type' && !sameValue(typed, step.value ?? '')) || (step.kind === 'fill' && !filled)
+                      ? 'Enter fills it in'
+                      : 'Enter to continue'}
                 </span>
                 {step.kind === 'look' || step.kind === 'read' ? (
                   <button type="button" className="btn btn-primary" onClick={succeed} autoFocus>
                     Next
                   </button>
                 ) : (
-                  <button type="button" className={`btn ${misses >= 2 ? 'btn-primary' : 'btn-secondary'}`} onClick={succeed}>
+                  <button type="button" className="btn btn-secondary" onClick={succeed}>
                     Skip step
                   </button>
                 )}
@@ -561,7 +617,7 @@ export default function LessonPage() {
                     Next: <strong>{next.num === 'Card' ? '' : `Lesson ${next.num}, `}{next.title}</strong>
                   </p>
                 ) : (
-                  <p className="body">That was the last lesson. The whole part is programmed and both turrets are balanced.</p>
+                  <p className="body">That was the last lesson. The whole part is programmed, and the finishing pass now runs on the lower turret.</p>
                 )}
               </div>
               <div className="panel-foot">
@@ -641,7 +697,7 @@ function FilledValue({ box, inner, bg, view, value }: { box: Box; inner?: Box; b
         ...areaStyle(box, view, inner, bg),
       }}
     >
-      {value}
+      {/^-?\d+$/.test(value) ? `${value}.0` : value}
     </span>
   );
 }

@@ -6,9 +6,11 @@ const VW = 900;
 const VH = 540;
 
 /** The sample drawing in a small sheet. When a step names dimensions, it zooms in on them. */
-export default function DrawingPanel({ dims, style, onHide }: { dims?: string[]; style: CSSProperties; onHide: () => void }) {
+export default function DrawingPanel({ dims, style, compact, onHide }: { dims?: string[]; style: CSSProperties; compact?: boolean; onHide: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const [whole, setWhole] = useState(false);
+  const [open, setOpen] = useState(false);
+  const small = compact && !open;
   const canZoom = !!dims && dims.length > 0;
 
   useLayoutEffect(() => {
@@ -38,10 +40,15 @@ export default function DrawingPanel({ dims, style, onHide }: { dims?: string[];
   });
 
   return (
-    <section className="drawing-float" style={style} aria-label="Sample drawing">
+    <section className={`drawing-float${small ? ' is-small' : ''}`} style={style} aria-label="Sample drawing">
       <header>
-        <span>Sample drawing</span>
+        <span>{small ? 'Sample drawing: no dimension on this step' : 'Sample drawing'}</span>
         <span className="df-actions">
+          {compact && (
+            <button type="button" onClick={() => setOpen((o) => !o)}>
+              {open ? 'Make small' : 'Open'}
+            </button>
+          )}
           {canZoom && (
             <button type="button" onClick={() => setWhole((w) => !w)}>
               {whole ? 'Zoom to this step' : 'Whole drawing'}
@@ -52,7 +59,7 @@ export default function DrawingPanel({ dims, style, onHide }: { dims?: string[];
           </button>
         </span>
       </header>
-      <div ref={ref}>
+      <div ref={ref} hidden={small}>
         <SampleDrawing highlight={dims} />
       </div>
     </section>

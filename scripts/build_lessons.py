@@ -57,6 +57,7 @@ for L in S.LESSONS:
             st['box'] = [int(v) for v in r]
         elif t: st['box'] = resolve(t)
         if st.get('to'): st['to'] = resolve(st['to'])
+        if st.get('focus'): st['focus'] = resolve(st['focus'])
         if st.get('box') and st['frame'] > 0 and st['kind'] in ('type', 'fill'):
             # a number field: measure its outline; the box takes in the floating label above it,
             # and the typing area sits inside the outline, below the label, in the field's own colour
@@ -84,6 +85,12 @@ for L in S.LESSONS:
             d = max(abs(a - b) for a, b in zip(nb, st['box']))
             if d: CHANGES.append((L['id'], i + 1, st['frame'], st['kind'], st['box'], nb, round(iou, 2), d))
             st['box'] = nb
+        if st['kind'] == 'type' and st.get('value'):
+            say = st['say']; v = st['value']
+            if 'field' in st: pass
+            elif 'diameter' in say: st['field'] = 'xd'
+            elif 'base X' in say or (L['id'] in ('side-holes', 'face-holes') and ' X' in say): st['field'] = 'xr'
+            elif v.startswith('-') and ('position' in say or ' Z' in say or 'length' in say): st['field'] = 'z'
         st.pop('exact', None)
         steps.append(st)
     L = dict(L); L['steps'] = steps; out.append(L)

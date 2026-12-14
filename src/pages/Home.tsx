@@ -44,7 +44,9 @@ export default function Home() {
           </div>
           {demo && (
             <figure className="hero-still">
-              <StillStep step={demo} typed={demo.value} cw={600} ch={340} dy={70} />
+              <Link to="/lesson/profile-1" aria-label="Try this step: lesson 4a">
+                <StillStep step={demo} typed={demo.value} cw={600} ch={340} dy={70} />
+              </Link>
               <figcaption>
                 Each step is a real Protona screen. Click where the green box is, type the numbers from the drawing, and skip anything you already know.
               </figcaption>

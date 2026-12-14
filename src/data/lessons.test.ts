@@ -86,14 +86,20 @@ describe('typed values', () => {
     expect(sameValue('45.0', '45')).toBe(true);
     expect(sameValue('45,00', '45')).toBe(true);
     expect(sameValue(' -30 ', '-30')).toBe(true);
+    expect(sameValue('60.', '60')).toBe(true);
+    expect(sameValue('-30.', '-30')).toBe(true);
+    expect(sameValue('+90', '90')).toBe(true);
     expect(sameValue('30', '-30')).toBe(false);
     expect(sameValue('o0001', 'O0001')).toBe(true);
     expect(sameValue('', '45')).toBe(false);
   });
   it('explains common mistakes', () => {
-    expect(wrongReason('30', '-30')).toMatch(/negative/);
-    expect(wrongReason('15', '30')).toMatch(/diameter/);
-    expect(wrongReason('60', '30')).toMatch(/radius/);
-    expect(wrongReason('7', '30')).toBeNull();
+    expect(wrongReason('30', '-30', 'z')).toMatch(/negative/);
+    expect(wrongReason('15', '30', 'xd')).toMatch(/diameter/);
+    expect(wrongReason('60', '30', 'xr')).toMatch(/radius/);
+    expect(wrongReason('7', '30', 'xd')).toBeNull();
+    // no field kind, no guess: an angle of 30 for 60 is not a radius mistake
+    expect(wrongReason('30', '60')).toBeNull();
+    expect(wrongReason('10', '-10')).toBeNull();
   });
 });

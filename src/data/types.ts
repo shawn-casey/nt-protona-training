@@ -21,6 +21,8 @@ export interface Step {
   kind: StepKind;
   /** The target. Required for click, type, fill and look. */
   box?: Box;
+  /** Number fields: what the field holds (X as diameter or radius, Z), for the right hint. */
+  field?: 'xd' | 'xr' | 'z';
   /** Number fields: the typing area inside the field outline, below its label. */
   inner?: Box;
   /** Number fields: the field's own background colour, so the typing area blends in. */

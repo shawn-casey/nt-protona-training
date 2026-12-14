@@ -20,10 +20,10 @@ export const LESSONS: Lesson[] = [
     "frame": 1,
     "kind": "click",
     "box": [
-     901,
-     226,
-     92,
-     91
+     900,
+     224,
+     94,
+     116
     ],
     "say": "Click Protona.",
     "where": "NT SmartX menu, second row, last icon.",
@@ -163,7 +163,8 @@ export const LESSONS: Lesson[] = [
      160,
      32
     ],
-    "bg": "#1c5464"
+    "bg": "#1c5464",
+    "field": "xd"
    },
    {
     "frame": 7,
@@ -225,7 +226,7 @@ export const LESSONS: Lesson[] = [
     "frame": 0,
     "kind": "read",
     "say": "X is a diameter.",
-    "where": "Where the drawing says Ø60, you type X 60.",
+    "where": "Where the drawing says Ø60, you type X 60. A few fields, such as hole positions, want a radius instead: the Guide on the left of the screen always says which.",
     "dims": [
      "d45",
      "d60",
@@ -277,7 +278,7 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click + under Upper.",
-    "where": "Left column, below Start."
+    "where": "Left column: the + just above the word Lower."
    },
    {
     "frame": 14,
@@ -382,7 +383,8 @@ export const LESSONS: Lesson[] = [
      109,
      32
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "xd"
    },
    {
     "frame": 24,
@@ -495,7 +497,7 @@ export const LESSONS: Lesson[] = [
   "title": "Profile: corner and first taper",
   "blurb": "Add the R3 corner and the 60° taper up to Ø60.",
   "goal": "You will add an R3 corner and the taper that rises to Ø60 at 30 mm from the face.",
-  "partFrame": 40,
+  "partFrame": 41,
   "recap": [
    "Added the R3 corner",
    "Drew the 60° taper to X60 Z-30",
@@ -563,7 +565,8 @@ export const LESSONS: Lesson[] = [
      109,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "xd"
    },
    {
     "frame": 34,
@@ -588,7 +591,8 @@ export const LESSONS: Lesson[] = [
      110,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "z"
    },
    {
     "frame": 35,
@@ -712,8 +716,8 @@ export const LESSONS: Lesson[] = [
      64,
      69
     ],
-    "say": "Click the ↖ arrow.",
-    "where": "The direction pad."
+    "say": "Click the ↖ arrow for the next line.",
+    "where": "LINE is already added here, so the direction pad is open."
    },
    {
     "frame": 43,
@@ -738,7 +742,8 @@ export const LESSONS: Lesson[] = [
      108,
      33
     ],
-    "bg": "#1c546c"
+    "bg": "#1c546c",
+    "field": "xd"
    },
    {
     "frame": 44,
@@ -763,7 +768,8 @@ export const LESSONS: Lesson[] = [
      108,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "z"
    },
    {
     "frame": 45,
@@ -841,7 +847,8 @@ export const LESSONS: Lesson[] = [
      108,
      32
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "z"
    },
    {
     "frame": 48,
@@ -1025,12 +1032,12 @@ export const LESSONS: Lesson[] = [
   "num": "6",
   "part": 2,
   "title": "Side holes with the C-axis",
-  "blurb": "Drill four Ø10 holes around the Ø60 neck, indexing with the C-axis.",
+  "blurb": "Drill four Ø10 holes around the Ø60 diameter, indexing with the C-axis.",
   "goal": "You will add a drilling process from the side and place four holes at 90° steps.",
   "partFrame": 105,
   "recap": [
    "Added SIDE C RANDOM DRILL from the Side tab",
-   "Entered the start, depth and base X as radius values",
+   "Entered the start and base X as radius values, and the 15 mm depth",
    "Placed 4 holes at Z-38, C 0 / 90 / 180 / 270",
    "Drilling takes 03:08"
   ],
@@ -1045,7 +1052,7 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click + under Upper.",
-    "where": "Left column."
+    "where": "Left column: the + just above the word Lower."
    },
    {
     "frame": 73,
@@ -1122,12 +1129,12 @@ export const LESSONS: Lesson[] = [
     "value": "2",
     "say": "Type the start position: 2.",
     "where": "MACHINING CONDITION, the first field.",
-    "source": "The drill starts 2 mm clear of the surface.",
+    "source": "The demo enters 2 here.",
     "unconfirmed": true,
     "dims": [
      "side"
     ],
-    "good": "The Guide says \"(radius value)\". In the profile X was a diameter; here it is a radius.",
+    "good": "The Guide calls this field \"(radius value)\". In the profile X was a diameter; here it is a radius.",
     "hint": "Type 2.",
     "inner": [
      369,
@@ -1193,13 +1200,15 @@ export const LESSONS: Lesson[] = [
      "side"
     ],
     "hint": "This field wants the radius: half of Ø60 is 30.",
+    "good": "Hole positions use radius values, unlike the profile. The Guide on the left says \"(radius value)\" for this field.",
     "inner": [
      415,
      597,
      111,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "xr"
    },
    {
     "frame": 86,
@@ -1224,7 +1233,8 @@ export const LESSONS: Lesson[] = [
      110,
      33
     ],
-    "bg": "#2c2434"
+    "bg": "#2c2434",
+    "field": "z"
    },
    {
     "frame": 87,
@@ -1511,7 +1521,7 @@ export const LESSONS: Lesson[] = [
      33
     ],
     "say": "Click + under Upper.",
-    "where": "Left column."
+    "where": "Left column: the + just above the word Lower."
    },
    {
     "frame": 73,
@@ -1653,7 +1663,8 @@ export const LESSONS: Lesson[] = [
      110,
      33
     ],
-    "bg": "#1c5474"
+    "bg": "#1c5474",
+    "field": "xr"
    },
    {
     "frame": 120,
@@ -1760,12 +1771,15 @@ export const LESSONS: Lesson[] = [
      1100,
      33
     ],
+    "focus": [
+     54,
+     220,
+     1100,
+     430
+    ],
     "say": "Click tool 11: Drill, radius 2.",
     "where": "The tool table, row 11.",
-    "good": "Radius 2 is a Ø4 drill, as on the drawing.",
-    "dims": [
-     "face"
-    ]
+    "good": "Radius 2 is a Ø4 drill, as on the drawing."
    },
    {
     "frame": 147,
@@ -1853,6 +1867,7 @@ export const LESSONS: Lesson[] = [
   "recap": [
    "Added a Simple transfer from the Lower +",
    "Filled in easy setup for the left (LSP) and right (RSP) chucks",
+   "Picked a tool for the transfer",
    "TRANSFER #09 now appears on both turrets"
   ],
   "steps": [
@@ -1867,7 +1882,7 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click + under Lower.",
     "where": "Left column, bottom.",
-    "good": "The transfer and the back-side turning belong to the lower turret."
+    "good": "You add the transfer from the lower turret. Protona then puts it in both turret programs, so they meet at the hand-over."
    },
    {
     "frame": 166,
@@ -2085,7 +2100,7 @@ export const LESSONS: Lesson[] = [
      170,
      50
     ],
-    "say": "Click the red Tool field.",
+    "say": "Click the red Tool field: the transfer needs a tool too.",
     "where": "PREPARE, in the lower transfer process."
    },
    {
@@ -2097,7 +2112,7 @@ export const LESSONS: Lesson[] = [
      1100,
      26
     ],
-    "say": "Click tool 1.",
+    "say": "Click tool 1, as the demo does.",
     "where": "First row of the table."
    },
    {
@@ -2120,7 +2135,7 @@ export const LESSONS: Lesson[] = [
   "part": 2,
   "title": "Turn the back side",
   "blurb": "Rough the back of the part on the right spindle.",
-  "goal": "You will add roughing on the right spindle and draw the short back-side profile.",
+  "goal": "You will add roughing on the right spindle and draw the short back-side profile. The back-side values (X90, C2, Z25) are the demo's; they are not on the sample drawing.",
   "partFrame": 228,
   "recap": [
    "Added O.D. Rough on the R spindle, lower turret",
@@ -2418,7 +2433,7 @@ export const LESSONS: Lesson[] = [
   "partFrame": 239,
   "recap": [
    "Read each turret's total machining time on the PROCESS screen",
-   "Dragged O.D. Finish to the lower turret: Upper went from 16:29 to 13:46",
+   "Dragged O.D. Finish to the lower turret: Upper's own time went from 16:29 to 13:46",
    "Added wait codes M100 and M101"
   ],
   "steps": [
@@ -2487,7 +2502,7 @@ export const LESSONS: Lesson[] = [
      438,
      40
     ],
-    "say": "Upper is down to 13:46, and Lower now has 02:43.",
+    "say": "Upper's own time is down to 13:46. Lower now has the 02:43 finish.",
     "where": "Top of the L spindle column."
    },
    {
