@@ -28,15 +28,11 @@ function detect(): Lang {
   } catch {
     /* storage blocked */
   }
-  try {
-    if ((navigator.language || '').toLowerCase().startsWith('ja')) return 'ja';
-  } catch {
-    /* ignore */
-  }
-  return 'en';
+  // Japanese unless the visitor chose English (or arrived with ?lang=en).
+  return 'ja';
 }
 
-let current: Lang = typeof window === 'undefined' ? 'en' : detect();
+let current: Lang = typeof window === 'undefined' ? 'ja' : detect();
 const listeners = new Set<() => void>();
 
 export const getLang = (): Lang => current;

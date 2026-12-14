@@ -1823,7 +1823,7 @@ export const LESSONS: Lesson[] = [
   "part": 2,
   "title": "Face holes with the Y-axis",
   "blurb": "Centre-drill and drill eight Ø4 holes in the end face.",
-  "goal": "You will add centre drilling and drilling on the end face, place eight holes on a 10 mm grid and pick the drill.",
+  "goal": "You will add centre drilling and drilling on the end face, place eight holes on a 10 mm grid and pick the Ø4 drill.",
   "partFrame": 165,
   "recap": [
    "Added FACE Y RANDOM CENTER and FACE Y RANDOM DRILL in one Insert",
@@ -1832,54 +1832,6 @@ export const LESSONS: Lesson[] = [
    "Times: 00:23 and 03:15"
   ],
   "steps": [
-   {
-    "frame": 105,
-    "kind": "click",
-    "box": [
-     137,
-     532,
-     61,
-     33
-    ],
-    "say": "Click + under Upper.",
-    "where": "Left column: the + just above the word Lower.",
-    "ja": {
-     "say": "「Upper」の下の「+」をクリックします。",
-     "where": "左の列、「Lower」の文字のすぐ上にある「+」です。"
-    }
-   },
-   {
-    "frame": 73,
-    "kind": "click",
-    "box": [
-     483,
-     385,
-     114,
-     133
-    ],
-    "say": "Click L Spindle.",
-    "where": "Middle of the window.",
-    "ja": {
-     "say": "「L Spindle」をクリックします。",
-     "where": "画面の中央です。"
-    }
-   },
-   {
-    "frame": 106,
-    "kind": "click",
-    "box": [
-     569,
-     220,
-     71,
-     33
-    ],
-    "say": "Click the Milling tab.",
-    "where": "Top of the window.",
-    "ja": {
-     "say": "「Milling」タブをクリックします。",
-     "where": "画面の上部です。"
-    }
-   },
    {
     "frame": 107,
     "kind": "click",
@@ -1890,30 +1842,12 @@ export const LESSONS: Lesson[] = [
      133
     ],
     "say": "Click Hole random with the Y badge.",
-    "where": "Edge tab, second row, last tile.",
-    "good": "The holes are off the centre line, so the tool moves in Y. Picking the C tile here is the mistake in lesson 6+.",
+    "where": "Milling, Edge tab, second row, last tile. You get here as in lesson 6: + under Upper, L Spindle, Milling.",
+    "good": "The holes are off the centre line, so the tool moves in Y. The C tile here is the mistake in lesson 6+.",
     "ja": {
      "say": "「Y」マークの付いた「Hole random」をクリックします。",
-     "where": "「Edge」タブの2段目、いちばん右のタイルです。",
+     "where": "「Milling」の「Edge」タブ、2段目のいちばん右のタイルです。ここまではレッスン6と同じく、「Upper」の「+」、「L Spindle」、「Milling」の順に進みます。",
      "good": "穴が中心線から外れているので、工具をY方向に動かします。ここで「C」のタイルを選ぶのが、レッスン6+の間違いです。"
-    }
-   },
-   {
-    "frame": 108,
-    "kind": "look",
-    "box": [
-     606,
-     458,
-     110,
-     74
-    ],
-    "say": "Tick Center as well as Drill.",
-    "where": "InsertProcess.",
-    "good": "Center is not ticked on this tile by default. With it ticked, one Insert makes a centre-drilling process before the drill.",
-    "ja": {
-     "say": "「Drill」に加えて「Center」にもチェックを入れます。",
-     "where": "「InsertProcess」です。",
-     "good": "このタイルでは「Center」に最初はチェックが入っていません。チェックを入れると、1回の追加でドリルの前にセンタ穴あけの工程ができます。"
     }
    },
    {
@@ -1925,63 +1859,13 @@ export const LESSONS: Lesson[] = [
      470,
      36
     ],
-    "say": "Click Insert process.",
-    "where": "The blue button.",
+    "say": "Tick Center, then click Insert process.",
+    "where": "The blue button. Center sits next to Drill and is off by default on this tile.",
+    "good": "With Center ticked, one Insert makes a centre-drilling process before the drill.",
     "ja": {
-     "say": "「Insert process」をクリックします。",
-     "where": "青いボタンです。"
-    }
-   },
-   {
-    "frame": 110,
-    "kind": "fill",
-    "box": [
-     366,
-     852,
-     166,
-     51
-    ],
-    "value": "2",
-    "say": "Click the start position to fill in 2.",
-    "where": "Centre drill, MACHINING CONDITION.",
-    "source": "Demo setting: start 2 mm clear of the face.",
-    "inner": [
-     369,
-     869,
-     116,
-     31
-    ],
-    "bg": "#1c5464",
-    "ja": {
-     "say": "開始位置の欄をクリックして入力します：2",
-     "where": "センタ穴あけの「MACHINING CONDITION」です。",
-     "source": "デモの設定：端面から2mm離れた位置から始めます。"
-    }
-   },
-   {
-    "frame": 113,
-    "kind": "fill",
-    "box": [
-     763,
-     734,
-     167,
-     54
-    ],
-    "value": "1",
-    "say": "Click Cut depth to fill in 1.",
-    "where": "Same row.",
-    "source": "Demo setting: a 1 mm centre spot.",
-    "inner": [
-     766,
-     751,
-     116,
-     34
-    ],
-    "bg": "#1c5464",
-    "ja": {
-     "say": "「Cut depth」欄をクリックして入力します：1",
-     "where": "同じ行です。",
-     "source": "デモの設定：深さ1mmのセンタ穴です。"
+     "say": "「Center」にチェックを入れ、「Insert process」をクリックします。",
+     "where": "青いボタンです。「Center」は「Drill」の横にあり、このタイルでは最初はチェックが入っていません。",
+     "good": "「Center」にチェックを入れると、1回の追加でドリルの前にセンタ穴あけの工程ができます。"
     }
    },
    {
@@ -1995,9 +1879,11 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Click POSITION SETTING.",
     "where": "Centre drill, POSITION section.",
+    "good": "The centre drill starts 2 mm clear and spots 1 mm deep. Those are the demo settings, already filled in here.",
     "ja": {
      "say": "「POSITION SETTING」をクリックします。",
-     "where": "センタ穴あけの「POSITION」の欄です。"
+     "where": "センタ穴あけの「POSITION」の欄です。",
+     "good": "センタ穴あけは、端面から2mm離れた位置から始めて深さ1mmです。デモの設定で、この画面では入力済みです。"
     }
    },
    {
@@ -2085,22 +1971,6 @@ export const LESSONS: Lesson[] = [
     }
    },
    {
-    "frame": 136,
-    "kind": "click",
-    "box": [
-     1046,
-     911,
-     112,
-     48
-    ],
-    "say": "Click CLOSE.",
-    "where": "Bottom right.",
-    "ja": {
-     "say": "「CLOSE」をクリックします。",
-     "where": "右下です。"
-    }
-   },
-   {
     "frame": 139,
     "kind": "look",
     "box": [
@@ -2109,37 +1979,11 @@ export const LESSONS: Lesson[] = [
      155,
      24
     ],
-    "say": "The drill reuses the same eight positions.",
+    "say": "After CLOSE, the drill reuses the same eight positions.",
     "where": "Drill, POSITION section: \"Settings are linked.\"",
     "ja": {
-     "say": "ドリルにも同じ8つの位置が使われます。",
+     "say": "「CLOSE」で戻ると、ドリルにも同じ8つの位置が使われています。",
      "where": "ドリルの「POSITION」の欄：「Settings are linked.」"
-    }
-   },
-   {
-    "frame": 140,
-    "kind": "fill",
-    "box": [
-     366,
-     849,
-     166,
-     53
-    ],
-    "value": "2",
-    "say": "Click the drill start position to fill in 2.",
-    "where": "Drill, MACHINING CONDITION.",
-    "source": "Demo setting, same as the centre drill.",
-    "inner": [
-     369,
-     866,
-     116,
-     33
-    ],
-    "bg": "#24242c",
-    "ja": {
-     "say": "ドリルの開始位置の欄をクリックして入力します：2",
-     "where": "ドリルの「MACHINING CONDITION」です。",
-     "source": "デモの設定。センタ穴あけと同じです。"
     }
    },
    {
@@ -2152,10 +1996,10 @@ export const LESSONS: Lesson[] = [
      50
     ],
     "say": "Click the Tool field to pick the drill.",
-    "where": "Drill, PREPARE section.",
+    "where": "Drill, PREPARE section. Its start, 2, is already filled in.",
     "ja": {
      "say": "「Tool」欄をクリックしてドリルを選びます。",
-     "where": "ドリルの「PREPARE」の欄です。"
+     "where": "ドリルの「PREPARE」の欄です。開始位置の2は入力済みです。"
     }
    },
    {
@@ -2174,28 +2018,12 @@ export const LESSONS: Lesson[] = [
      430
     ],
     "say": "Click tool 11: Drill, radius 2.",
-    "where": "The tool table, row 11.",
+    "where": "The tool table, row 11. Then OK.",
     "good": "Radius 2 is a Ø4 drill, as on the drawing.",
     "ja": {
      "say": "工具11をクリックします：ドリル、半径2",
-     "where": "工具一覧の11行目です。",
+     "where": "工具一覧の11行目です。続けて「OK」をクリックします。",
      "good": "半径2は、図面どおりØ4のドリルです。"
-    }
-   },
-   {
-    "frame": 147,
-    "kind": "click",
-    "box": [
-     1010,
-     838,
-     52,
-     30
-    ],
-    "say": "Click OK.",
-    "where": "Bottom right of the table.",
-    "ja": {
-     "say": "「OK」をクリックします。",
-     "where": "一覧の右下です。"
     }
    },
    {
@@ -2230,38 +2058,6 @@ export const LESSONS: Lesson[] = [
     }
    },
    {
-    "frame": 156,
-    "kind": "click",
-    "box": [
-     960,
-     760,
-     123,
-     33
-    ],
-    "say": "Click ▶ next to the centre-drilling process.",
-    "where": "N40M91(FACE Y RANDOM CENTER).",
-    "ja": {
-     "say": "センタ穴あけ工程の横の「▶」をクリックします。",
-     "where": "「N40M91(FACE Y RANDOM CENTER)」です。"
-    }
-   },
-   {
-    "frame": 160,
-    "kind": "click",
-    "box": [
-     959,
-     807,
-     127,
-     34
-    ],
-    "say": "Click ▶ next to the drilling process.",
-    "where": "N50M91(FACE Y RANDOM DRILL).",
-    "ja": {
-     "say": "穴あけ工程の横の「▶」をクリックします。",
-     "where": "「N50M91(FACE Y RANDOM DRILL)」です。"
-    }
-   },
-   {
     "frame": 162,
     "kind": "look",
     "box": [
@@ -2271,17 +2067,17 @@ export const LESSONS: Lesson[] = [
      32
     ],
     "say": "Centre drilling takes 00:23 and drilling 03:15.",
-    "where": "The times next to ▶.",
+    "where": "Click ▶ next to each process to see its time.",
     "ja": {
      "say": "センタ穴あけは00:23、穴あけは03:15です。",
-     "where": "「▶」の横の時間です。"
+     "where": "各工程の横の「▶」をクリックすると、加工時間が表示されます。"
     }
    }
   ],
   "ja": {
    "title": "Y軸で端面に穴をあける",
    "blurb": "端面にØ4の穴を8つ、センタ穴あけとドリルであけます。",
-   "goal": "端面のセンタ穴あけと穴あけを追加し、10mmの格子に穴を8つ配置して、ドリルを選びます。",
+   "goal": "端面のセンタ穴あけと穴あけを追加し、10mmの格子に穴を8つ配置して、Ø4のドリルを選びます。",
    "recap": [
     "1回の「Insert process」で「FACE Y RANDOM CENTER」と「FACE Y RANDOM DRILL」を追加しました",
     "±10mmの格子に穴を8つ配置しました",

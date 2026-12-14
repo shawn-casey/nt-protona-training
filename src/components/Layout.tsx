@@ -19,6 +19,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0 });
+    document.title = t('Protona Training | Nakamura-Tome', 'Protonaトレーニング | 中村留');
   }, [pathname]);
 
   return (

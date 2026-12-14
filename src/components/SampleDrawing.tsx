@@ -69,9 +69,9 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
 
   const ex = 730; // end view centre
   return (
-    <svg viewBox="0 0 900 540" className={`sample-drawing ${className ?? ''}`} role="img" aria-label={t('Sample part drawing', 'サンプル製品の図面')}>
+    <svg viewBox="0 0 900 540" className={`sample-drawing${highlight.length ? ' has-on' : ''} ${className ?? ''}`} role="img" aria-label={t('Sample part drawing', 'サンプル製品の図面')}>
       <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
           <path d="M0 1 L10 5 L0 9 z" fill="context-stroke" />
         </marker>
       </defs>

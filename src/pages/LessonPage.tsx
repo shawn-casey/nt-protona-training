@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LESSONS } from '../data/lessons';
 import type { Box, Lesson, Step } from '../data/types';
 import SampleDrawing from '../components/SampleDrawing';
-import DrawingPanel from '../components/DrawingPanel';
+import DrawingPanel, { type Corner } from '../components/DrawingPanel';
 import { drawingOpen, getProgress, markDone, saveStep, setDrawingOpen, setTipSeen, tipSeen } from '../lib/progress';
 import { sameValue, wrongReason } from '../lib/check';
 import { t } from '../i18n';
@@ -70,7 +70,14 @@ export default function LessonPage() {
   const [hint, setHint] = useState<string | null>(null);
   const [pulse, setPulse] = useState(0);
   const whole = true; // the whole Protona screen is always shown: no close-ups
-  const [drawing, setDrawingState] = useState(drawingOpen);
+  // The drawing opens by itself on steps that use a dimension. Opened by hand, it stays open until
+  // closed; closed by hand on a measurement step, it stays closed for that step only.
+  const [pinned, setPinned] = useState(drawingOpen);
+  const [closedAt, setClosedAt] = useState<string | null>(null);
+  // a size the learner dragged to: kept until the drawing is closed by hand
+  const [drawW, setDrawW] = useState<number | null>(null);
+  // while the learner resizes, the sheet keeps its corner until the step changes
+  const [lockCorner, setLockCorner] = useState<{ at: string; corner: Corner } | null>(null);
   const [tip, setTip] = useState(() => !tipSeen());
   const [typed, setTyped] = useState('');
   const [armed, setArmed] = useState(false);
@@ -81,10 +88,7 @@ export default function LessonPage() {
   const origin = useRef<{ x: number; y: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const setDrawing = useCallback((on: boolean) => {
-    setDrawingState(on);
-    setDrawingOpen(on);
-  }, []);
+
 
   // open straight on a step: where the learner left off, or step 1
   useEffect(() => {
@@ -105,6 +109,21 @@ export default function LessonPage() {
   }, [lesson]);
 
   const step: Step | undefined = lesson?.steps[i];
+  const here = `${lesson?.id}:${phase}:${i}`;
+  const autoDrawing = phase === 'step' && !!step?.dims?.length && !lesson?.card;
+  const drawing = pinned || (autoDrawing && closedAt !== here);
+  const setDrawing = (on: boolean) => {
+    if (on) {
+      setPinned(true);
+      setDrawingOpen(true);
+      setClosedAt(null);
+    } else {
+      setPinned(false);
+      setDrawingOpen(false);
+      setClosedAt(here);
+      setDrawW(null);
+    }
+  };
 
   // The screen and its box appear together, going forward or back. Each screen is loaded and
   // decoded first, then drawn onto a canvas in the same update that shows its box, so the browser
@@ -446,15 +465,18 @@ export default function LessonPage() {
   const drawStyle = (() => {
     const M = 14, HEAD = 37, BOTTOM = 14;
     const W = stage.w, H = stage.h;
-    const width = Math.round(Math.min(620, W * 0.56, (H * 0.62 - HEAD) * (900 / 540)));
+    const maxW = Math.round(Math.max(320, Math.min(W - 2 * M, (H - M - BOTTOM - HEAD) * (900 / 540))));
+    const width = Math.round(Math.min(maxW, drawW ?? Math.min(620, W * 0.56, (H * 0.62 - HEAD) * (900 / 540))));
     const height = drawCompact ? HEAD : Math.round(width * (540 / 900) + HEAD);
     const corners = [
-      { css: { right: M, top: M }, x: W - M - width, y: M },
-      { css: { right: M, bottom: BOTTOM }, x: W - M - width, y: H - BOTTOM - height },
-      { css: { left: M, top: M }, x: M, y: M },
-      { css: { left: M, bottom: BOTTOM }, x: M, y: H - BOTTOM - height },
+      { corner: 'tr' as const, css: { right: M, top: M }, x: W - M - width, y: M },
+      { corner: 'br' as const, css: { right: M, bottom: BOTTOM }, x: W - M - width, y: H - BOTTOM - height },
+      { corner: 'tl' as const, css: { left: M, top: M }, x: M, y: M },
+      { corner: 'bl' as const, css: { left: M, bottom: BOTTOM }, x: M, y: H - BOTTOM - height },
     ];
-    if (!(phase === 'step' && step?.box)) return { ...corners[0].css, width };
+    const out = (c: (typeof corners)[number]) => ({ css: { ...c.css, width }, corner: c.corner, maxW });
+    if (lockCorner && lockCorner.at === here) return out(corners.find((c) => c.corner === lockCorner.corner) ?? corners[0]);
+    if (!(phase === 'step' && step?.box)) return out(corners[0]);
     const offX = (W - view.vw) / 2, offY = (H - view.vh) / 2;
     const b = step.kind === 'drag' && step.to
       ? [Math.min(step.box[0], step.to[0]), Math.min(step.box[1], step.to[1]), Math.max(step.box[0] + step.box[2], step.to[0] + step.to[2]), Math.max(step.box[1] + step.box[3], step.to[1] + step.to[3])]
@@ -462,8 +484,12 @@ export default function LessonPage() {
     const bx1 = offX + (b[0] - view.ox) * view.s - 36, by1 = offY + (b[1] - view.oy) * view.s - 36;
     const bx2 = offX + (b[2] - view.ox) * view.s + 12, by2 = offY + (b[3] - view.oy) * view.s + 12;
     const clear = (c: { x: number; y: number }) => c.x > bx2 || c.x + width < bx1 || c.y > by2 || c.y + height < by1;
-    const pick = corners.find(clear) ?? corners[0];
-    return { ...pick.css, width };
+    const free = corners.find(clear);
+    if (free) return out(free);
+    // nothing is fully clear (a big drawing): take the corner that covers the least of the box
+    const cover = (c: { x: number; y: number }) =>
+      Math.max(0, Math.min(c.x + width, bx2) - Math.max(c.x, bx1)) * Math.max(0, Math.min(c.y + height, by2) - Math.max(c.y, by1));
+    return out(corners.reduce((a, c) => (cover(c) < cover(a) ? c : a)));
   })();
 
   return (
@@ -567,7 +593,7 @@ export default function LessonPage() {
           )}
 
 
-          {showDrawing && stage.w > 0 && <DrawingPanel key={drawCompact ? `c${i}` : 'full'} dims={phase === 'step' ? step?.dims : undefined} compact={drawCompact} style={drawStyle} onHide={() => setDrawing(false)} />}
+          {showDrawing && stage.w > 0 && <DrawingPanel key={drawCompact ? `c${i}` : 'full'} dims={phase === 'step' ? step?.dims : undefined} compact={drawCompact} style={drawStyle.css} corner={drawStyle.corner} maxWidth={drawStyle.maxW} onResizeStart={() => setLockCorner({ at: here, corner: drawStyle.corner })} onResize={setDrawW} onHide={() => setDrawing(false)} />}
         </div>
 
         <aside className="panel" aria-live="polite">
@@ -595,8 +621,8 @@ export default function LessonPage() {
                   <div className="tip">
                     <p>
                       {t(
-                        <><strong>First time here?</strong> Do what this panel says on the green box, or press Enter to go step by step. Numbers come from the sample drawing: Show drawing, top right.</>,
-                        <><strong>はじめての方へ</strong>　この欄の指示どおりに緑の枠を操作します。Enterキーを押すと1ステップずつ進みます。数値はサンプル図面にあります（右上の「図面を表示」）。</>,
+                        <><strong>First time here?</strong> Do what this panel says on the green box, or press Enter to go step by step. When a step needs a number, the sample drawing opens by itself.</>,
+                        <><strong>はじめての方へ</strong>　この欄の指示どおりに緑の枠を操作します。Enterキーを押すと1ステップずつ進みます。数値が必要なステップでは、サンプル図面が自動で開きます。</>,
                       )}
                     </p>
                     <button type="button" className="tip-close" onClick={dismissTip}>

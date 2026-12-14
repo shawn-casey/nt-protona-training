@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LESSONS } from './lessons';
 import { sameValue, wrongReason } from '../lib/check';
+import { getLang, setLang } from '../i18n';
 
 // Frame ranges checked by the accuracy review (state numbers of the recording).
 const RANGES: Record<string, [number, number][]> = {
@@ -93,7 +94,14 @@ describe('typed values', () => {
     expect(sameValue('o0001', 'O0001')).toBe(true);
     expect(sameValue('', '45')).toBe(false);
   });
+  it('opens in Japanese by default', () => {
+    expect(getLang()).toBe('ja');
+    expect(wrongReason('30', '-30', 'z')).toMatch(/マイナス/);
+    expect(wrongReason('15', '30', 'xd')).toMatch(/直径値/);
+    expect(wrongReason('60', '30', 'xr')).toMatch(/半径値/);
+  });
   it('explains common mistakes', () => {
+    setLang('en');
     expect(wrongReason('30', '-30', 'z')).toMatch(/negative/);
     expect(wrongReason('15', '30', 'xd')).toMatch(/diameter/);
     expect(wrongReason('60', '30', 'xr')).toMatch(/radius/);
@@ -101,5 +109,6 @@ describe('typed values', () => {
     // no field kind, no guess: an angle of 30 for 60 is not a radius mistake
     expect(wrongReason('30', '60')).toBeNull();
     expect(wrongReason('10', '-10')).toBeNull();
+    setLang('ja');
   });
 });
