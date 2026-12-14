@@ -160,7 +160,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      567,
      691,
-     160,
+     116,
      32
     ],
     "bg": "#1c5464",
@@ -187,7 +187,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      765,
      691,
-     161,
+     117,
      33
     ],
     "bg": "#24242c"
@@ -271,10 +271,10 @@ export const LESSONS: Lesson[] = [
     "frame": 13,
     "kind": "click",
     "box": [
-     145,
-     532,
-     53,
-     33
+     137,
+     531,
+     61,
+     35
     ],
     "say": "Click + under Upper.",
     "where": "Left column: the + just above the word Lower."
@@ -1138,7 +1138,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      369,
      866,
-     159,
+     116,
      33
     ],
     "bg": "#1c5464"
@@ -1164,7 +1164,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      766,
      751,
-     161,
+     116,
      34
     ],
     "bg": "#1c5464"
@@ -1458,7 +1458,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      369,
      869,
-     160,
+     116,
      31
     ],
     "bg": "#1c5464"
@@ -1479,7 +1479,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      766,
      751,
-     161,
+     116,
      34
     ],
     "bg": "#1c5464"
@@ -1602,7 +1602,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      369,
      866,
-     160,
+     116,
      33
     ],
     "bg": "#24242c"
@@ -1670,7 +1670,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      766,
      751,
-     161,
+     116,
      34
     ],
     "bg": "#1c5464"
@@ -1808,7 +1808,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      269,
      643,
-     447,
+     405,
      34
     ],
     "bg": "#24242c"
@@ -1829,7 +1829,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      503,
      704,
-     213,
+     171,
      34
     ],
     "bg": "#1c5464"
@@ -1851,7 +1851,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      269,
      765,
-     447,
+     405,
      34
     ],
     "bg": "#1c5464"
@@ -1872,7 +1872,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      738,
      643,
-     447,
+     406,
      34
     ],
     "bg": "#1c5464"
@@ -1893,10 +1893,10 @@ export const LESSONS: Lesson[] = [
     "frame": 180,
     "kind": "click",
     "box": [
-     740,
-     853,
-     150,
-     28
+     737,
+     855,
+     133,
+     35
     ],
     "say": "Click KITAGAWA.",
     "where": "The chuck makers list."
@@ -1930,7 +1930,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      738,
      765,
-     447,
+     406,
      34
     ],
     "bg": "#1c5464"
@@ -2079,7 +2079,7 @@ export const LESSONS: Lesson[] = [
     "inner": [
      964,
      791,
-     161,
+     117,
      33
     ],
     "bg": "#24242c"

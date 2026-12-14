@@ -46,3 +46,21 @@ def interior_colour(im, o):
     vals, counts = np.unique(q, axis=0, return_counts=True)
     b, g, r = vals[counts.argmax()]
     return '#%02x%02x%02x' % (int(r), int(g), int(b))
+
+def unit_left(im, o):
+    """Left edge of a right-aligned unit (mm, deg ...) inside the field, or None."""
+    x1, y1, x2, y2 = o
+    w = x2 - x1
+    a, b = x1 + int(w * 0.55), x2 - 4
+    patch = im[y1 + 12:y2 - 5, a:b].max(axis=2).astype(int)
+    if patch.size == 0: return None
+    bg = int(np.median(patch))
+    cols = (patch > bg + 55).any(axis=0)
+    idx = np.where(cols)[0]
+    if not len(idx) or idx[-1] < (b - a) - 22: return None
+    # walk left from the rightmost bright column while the gap stays small (one word)
+    left = idx[-1]
+    for c in idx[::-1]:
+        if left - c > 7: break
+        left = c
+    return a + int(left)

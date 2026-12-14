@@ -571,6 +571,7 @@ export default function LessonPage() {
                   </div>
                 )}
                 {step.unconfirmed && <p className="unconfirmed">Not yet confirmed with Nakamura-Tome.</p>}
+                {!isCard && <StepList steps={lesson.steps} current={i} onPick={goTo} />}
               </div>
               <div className="panel-foot">
                 <button type="button" className="btn btn-quiet" onClick={() => goTo(i - 1)} disabled={i === 0}>
@@ -649,10 +650,48 @@ interface View {
   oy: number;
 }
 
+/** Every step of the lesson, so you can see where you are and jump to any step. */
+function StepList({ steps, current, onPick }: { steps: Step[]; current: number; onPick: (n: number) => void }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  // only show the list when there is room for a few rows; a squeezed list helps nobody
+  const [room, setRoom] = useState(true);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const ro = new ResizeObserver(() => setRoom(nav.clientHeight >= 130));
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, []);
+  useEffect(() => {
+    const ol = ref.current;
+    const li = ol?.children[current] as HTMLElement | undefined;
+    if (!ol || !li) return;
+    // keep the current step in view inside the list, without moving the page
+    const top = li.offsetTop - ol.offsetTop;
+    if (top < ol.scrollTop + 8 || top + li.offsetHeight > ol.scrollTop + ol.clientHeight - 8) ol.scrollTop = top - ol.clientHeight / 2 + li.offsetHeight / 2;
+  }, [current]);
+  return (
+    <nav ref={navRef} className={`step-list${room ? '' : ' is-tight'}`} aria-label="Steps in this lesson">
+      <p className="step-list-title">In this lesson</p>
+      <ol ref={ref}>
+        {steps.map((st, n) => (
+          <li key={n} className={n < current ? 'is-done' : n === current ? 'is-now' : ''}>
+            <button type="button" onClick={() => onPick(n)} aria-current={n === current ? 'step' : undefined}>
+              <span className="sl-n">{n + 1}</span>
+              <span className="sl-t">{st.say.replace(/\.$/, '')}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 const TAGS: Partial<Record<Step['kind'], string>> = { click: 'Click', fill: 'Click', type: 'Type', look: 'Look', drag: 'Drag' };
 
 function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind: Step['kind']; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
-  const pad = 6;
+  const pad = kind === 'type' || kind === 'fill' ? 3 : 4;
   const rect = (b: Box) => ({
     x: (b[0] - view.ox) * view.s - pad,
     y: (b[1] - view.oy) * view.s - pad,

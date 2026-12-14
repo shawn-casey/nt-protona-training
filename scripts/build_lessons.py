@@ -2,8 +2,8 @@
 import json, os, sys
 import cv2, numpy as np
 sys.path.insert(0, '/home/claude/protona/tools'); sys.path.insert(0, os.path.dirname(__file__))
-from ui import img, rect_at
-from fields import outline, interior_colour
+from ui import img, rect_at, words
+from fields import outline, interior_colour, unit_left
 from addrows import addrow
 import lessons_spec as S
 
@@ -65,7 +65,14 @@ for L in S.LESSONS:
             if not o: raise SystemExit(f"{L['id']} step {i+1}: no field outline found on frame {st['frame']} near {st['box']}")
             x1, y1, x2, y2 = o
             nb = [x1, y1 - 8, x2 - x1 + 1, y2 - y1 + 9]
-            st['inner'] = [x1 + 3, y1 + 9, x2 - x1 - 5, y2 - y1 - 11]
+            # the typing area stops short of a unit inside the field (mm, mm/rev, deg ...)
+            right = x2 - 2
+            for w in words(st['frame']):
+                if w[0].strip().lower() in ('mm', 'mm/rev', 'mm/min', 'deg', 'min-1', 'min') and x1 < w[1] < x2 and y1 < w[2] + w[4] / 2 < y2:
+                    right = min(right, w[1] - 6)
+            u = unit_left(im, o)
+            if u: right = min(right, u - 6)
+            st['inner'] = [x1 + 3, y1 + 9, right - x1 - 3, y2 - y1 - 11]
             st['bg'] = interior_colour(im, o)
             d = max(abs(a - b) for a, b in zip(nb, st['box']))
             if d: CHANGES.append((L['id'], i + 1, st['frame'], st['kind'], st['box'], nb, 1.0, d))

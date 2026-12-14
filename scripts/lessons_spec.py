@@ -88,7 +88,7 @@ lesson(
     partFrame=18,
     recap=['Added O.D. Rough and O.D. Finish with one Insert process', 'Saw the approach and cutting values Protona filled in'],
     steps=[
-        dict(frame=13, kind='click', box=UPPER_PLUS, say='Click + under Upper.', where='Left column: the + just above the word Lower.'),
+        dict(frame=13, kind='click', box=B(137, 531, 61, 35), exact=True, say='Click + under Upper.', where='Left column: the + just above the word Lower.'),
         dict(frame=14, kind='click', box=B(494, 396, 88, 106), say='Click L Spindle.', where='Middle of the window.',
              good='L Spindle is the left (main) spindle. R Spindle is the right one, used for the back side later.'),
         dict(frame=15, kind='click', box=B(355, 376, 110, 130), exact=True, say='Click Turning.', where='First tile, on the Outer tab.'),
@@ -330,7 +330,7 @@ lesson(
         dict(frame=177, kind='fill', box=B(735, 635, 452, 44), value='40', say='Click Chucking Width to fill in 40.', where='easy setup, RSP side.',
              source='Demo setting: how much of the part the right chuck grips.'),
         dict(frame=179, kind='click', box=B(735, 696, 218, 44), say='Click the RSP Chuck list.', where='RSP, second row.'),
-        dict(frame=180, kind='click', box=B(740, 853, 150, 28), say='Click KITAGAWA.', where='The chuck makers list.'),
+        dict(frame=180, kind='click', box=B(737, 855, 133, 35), exact=True, say='Click KITAGAWA.', where='The chuck makers list.'),
         dict(frame=181, kind='click', box=B(876, 602, 186, 28), say='Click KITAGAWA-B206-D51.', where='Top of the model list.',
              good='Picking a chuck from the list fills in its chuck length.'),
         dict(frame=183, kind='fill', box=B(735, 757, 452, 44), value='40', say='Click Jaw Length to fill in 40.', where='RSP, bottom row.',
