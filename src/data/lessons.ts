@@ -390,9 +390,9 @@ export const LESSONS: Lesson[] = [
     "kind": "fill",
     "box": [
      547,
-     478,
+     479,
      116,
-     52
+     51
     ],
     "value": "0",
     "say": "Click the Z field. It is already 0.",
@@ -403,9 +403,9 @@ export const LESSONS: Lesson[] = [
     ],
     "inner": [
      550,
-     495,
+     496,
      110,
-     32
+     31
     ],
     "bg": "#1c546c"
    },
@@ -496,7 +496,7 @@ export const LESSONS: Lesson[] = [
   "title": "Profile: corner and first taper",
   "blurb": "Add the R3 corner and the 60° taper up to Ø60.",
   "goal": "You will add an R3 corner and the taper that rises to Ø60 at 30 mm from the face.",
-  "partFrame": 41,
+  "partFrame": 243,
   "recap": [
    "Added the R3 corner",
    "Drew the 60° taper to X60 Z-30",
@@ -711,10 +711,10 @@ export const LESSONS: Lesson[] = [
     "frame": 42,
     "kind": "click",
     "box": [
-     324,
-     720,
-     64,
-     69
+     328,
+     729,
+     57,
+     57
     ],
     "say": "Click the ↖ arrow for the next line.",
     "where": "LINE is already added here, so the direction pad is open."
@@ -955,10 +955,10 @@ export const LESSONS: Lesson[] = [
     "frame": 56,
     "kind": "click",
     "box": [
-     956,
-     516,
-     121,
-     34
+     955,
+     518,
+     123,
+     33
     ],
     "say": "Click ▶ next to N10M41(O.D. ROUGH).",
     "where": "Right end of the process header."
@@ -1289,10 +1289,10 @@ export const LESSONS: Lesson[] = [
     "frame": 99,
     "kind": "click",
     "box": [
-     962,
+     960,
      712,
-     120,
-     32
+     123,
+     33
     ],
     "say": "Click ▶ next to N30M91(SIDE C RANDOM DRILL).",
     "where": "Third process in the list.",
@@ -1437,7 +1437,7 @@ export const LESSONS: Lesson[] = [
      371,
      776,
      470,
-     37
+     36
     ],
     "say": "Click Insert process.",
     "where": "The blue button."
@@ -1624,8 +1624,8 @@ export const LESSONS: Lesson[] = [
     "kind": "click",
     "box": [
      54,
-     611,
-     1100,
+     613,
+     1098,
      33
     ],
     "focus": [
@@ -1785,7 +1785,7 @@ export const LESSONS: Lesson[] = [
      371,
      776,
      470,
-     37
+     36
     ],
     "say": "Click Insert process.",
     "where": "The blue button.",
@@ -2321,10 +2321,10 @@ export const LESSONS: Lesson[] = [
     "frame": 230,
     "kind": "click",
     "box": [
-     876,
-     972,
-     140,
-     36
+     880,
+     970,
+     133,
+     37
     ],
     "say": "Click CHANGE VIEW.",
     "where": "Bottom row of buttons, right end."
@@ -2377,10 +2377,10 @@ export const LESSONS: Lesson[] = [
     "frame": 233,
     "kind": "click",
     "box": [
-     379,
-     972,
-     156,
-     36
+     382,
+     970,
+     149,
+     37
     ],
     "say": "Click WAITING INSERT.",
     "where": "Bottom row of buttons."
@@ -2401,10 +2401,10 @@ export const LESSONS: Lesson[] = [
     "frame": 234,
     "kind": "click",
     "box": [
-     508,
-     258,
-     31,
-     31
+     509,
+     255,
+     30,
+     34
     ],
     "say": "Click the ⊕ above N20 in the Lower lane.",
     "where": "Lower lane, L spindle.",
@@ -2414,10 +2414,10 @@ export const LESSONS: Lesson[] = [
     "frame": 235,
     "kind": "click",
     "box": [
-     903,
-     968,
+     904,
+     969,
      92,
-     38
+     37
     ],
     "say": "Click INSERT.",
     "where": "Bottom right."

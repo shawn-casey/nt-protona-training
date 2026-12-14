@@ -65,6 +65,7 @@ export default function LessonPage() {
   const [armed, setArmed] = useState(false);
   const [filled, setFilled] = useState(false);
   const [ghost, setGhost] = useState<{ x: number; y: number } | null>(null);
+  const eatClick = useRef(false); // the click that ends a drag must not also press the next step
   const [stageRef, stage] = useSize<HTMLDivElement>();
   const origin = useRef<{ x: number; y: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -94,46 +95,59 @@ export default function LessonPage() {
 
   const step: Step | undefined = lesson?.steps[i];
 
-  // The screen and its box appear together: a new screen is loaded and decoded first, and until
-  // then the previous screen stays up without a box. Usually this takes no time, because the
-  // next two screens are decoded ahead.
+  // The screen and its box appear together, going forward or back. Each screen is loaded and
+  // decoded first, then drawn onto a canvas in the same update that shows its box, so the browser
+  // paints both at once. Until a screen is ready the previous one stays up without a box. The
+  // screens around the current step are decoded ahead, so usually there is no wait at all.
   const wantFrame = lesson ? (phase === 'step' && step ? step.frame : lesson.partFrame) : 0;
   const [shownFrame, setShownFrame] = useState(0);
-  const decoded = useRef(new Set<number>());
+  const cache = useRef(new Map<number, HTMLImageElement>());
+  const load = useCallback((n: number) => {
+    const have = cache.current.get(n);
+    if (have) return Promise.resolve(have);
+    const im = new Image();
+    im.src = frameSrc(n);
+    return im
+      .decode()
+      .catch(() => undefined)
+      .then(() => {
+        cache.current.set(n, im);
+        return im;
+      });
+  }, []);
   useLayoutEffect(() => {
-    if (wantFrame <= 0 || decoded.current.has(wantFrame)) {
+    if (wantFrame <= 0 || cache.current.has(wantFrame)) {
       setShownFrame(wantFrame);
       return;
     }
     let live = true;
-    const im = new Image();
-    im.src = frameSrc(wantFrame);
-    im.decode()
-      .catch(() => undefined)
-      .then(() => {
-        decoded.current.add(wantFrame);
-        if (live) setShownFrame(wantFrame);
-      });
+    load(wantFrame).then(() => live && setShownFrame(wantFrame));
     return () => {
       live = false;
     };
-  }, [wantFrame]);
+  }, [wantFrame, load]);
   const ready = shownFrame === wantFrame;
+  // while the next screen loads, the previous step stays exactly as it was (dim and box included),
+  // so the screen never shows undimmed between steps
+  const lastShown = useRef<{ step: Step; i: number } | null>(null);
+  if (ready && phase === 'step' && step) lastShown.current = { step, i };
+  // a new lesson starts clean: nothing held over from the last one
+  useLayoutEffect(() => {
+    lastShown.current = null;
+    if (wantFrame > 0 && !cache.current.has(wantFrame)) setShownFrame(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson]);
+  const vis = ready ? (phase === 'step' ? step : undefined) : phase === 'step' ? lastShown.current?.step : undefined;
+  const visI = ready ? i : (lastShown.current?.i ?? i);
   useEffect(() => {
     if (!lesson) return;
-    for (const s2 of lesson.steps.slice(i + 1, i + 4)) {
-      const n = s2.frame;
-      if (n <= 0 || decoded.current.has(n)) continue;
-      const im = new Image();
-      im.src = frameSrc(n);
-      im.decode().then(() => decoded.current.add(n)).catch(() => undefined);
-    }
-    if (lesson.partFrame > 0 && i >= lesson.steps.length - 2 && !decoded.current.has(lesson.partFrame)) {
-      const im = new Image();
-      im.src = frameSrc(lesson.partFrame);
-      im.decode().then(() => decoded.current.add(lesson.partFrame)).catch(() => undefined);
-    }
-  }, [lesson, i]);
+    // the next three screens and the previous one, so stepping either way is instant
+    const near = [...lesson.steps.slice(i + 1, i + 4), ...lesson.steps.slice(Math.max(0, i - 1), i)].map((s2) => s2.frame);
+    if (i >= lesson.steps.length - 2) near.push(lesson.partFrame);
+    for (const n of near) if (n > 0) load(n);
+  }, [lesson, i, load]);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawFrame = shownFrame > 0 ? shownFrame : 0;
   const lastView = useRef<{ s: number; vw: number; vh: number; ox: number; oy: number } | null>(null);
 
   const goTo = useCallback(
@@ -209,6 +223,27 @@ export default function LessonPage() {
     return v;
   }, [stage.w, stage.h, step, phase, whole, ready]);
 
+  useLayoutEffect(() => {
+    const cv = canvasRef.current;
+    const im = cache.current.get(drawFrame);
+    if (cv && !im && drawFrame === 0) {
+      cv.getContext('2d')?.clearRect(0, 0, cv.width, cv.height);
+      delete cv.dataset.frame;
+    }
+    if (!cv || !im) return;
+    const dpr = window.devicePixelRatio || 1;
+    const W = Math.round(view.vw * dpr);
+    const H = Math.round(view.vh * dpr);
+    if (cv.width !== W) cv.width = W;
+    if (cv.height !== H) cv.height = H;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(im, view.ox, view.oy, view.vw / view.s, view.vh / view.s, 0, 0, W, H);
+    cv.dataset.frame = String(drawFrame);
+  });
+
   useEffect(() => {
     if (ready && phase === 'step' && step?.box && !whole) origin.current = { x: view.ox, y: view.oy };
   }, [view, phase, step, whole, ready]);
@@ -232,6 +267,7 @@ export default function LessonPage() {
       setArmed(true);
       e.currentTarget.setPointerCapture(e.pointerId);
     } else if (armed && step.to && inBox(step.to, nx, ny)) {
+      eatClick.current = true;
       succeed();
     } else {
       setArmed(false);
@@ -248,14 +284,20 @@ export default function LessonPage() {
     const wasDragging = ghost !== null;
     setGhost(null);
     const { nx, ny } = toNative(e);
-    if (inBox(step.to, nx, ny)) succeed();
-    else if (wasDragging) {
+    if (inBox(step.to, nx, ny)) {
+      eatClick.current = true;
+      succeed();
+    } else if (wasDragging) {
       setArmed(false);
       miss();
     }
   };
 
   const onStageClick = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (eatClick.current) {
+      eatClick.current = false;
+      return;
+    }
     if (!ready || phase !== 'step' || !step?.box || step.kind === 'drag') return;
     if (step.kind === 'type') {
       inputRef.current?.focus();
@@ -377,7 +419,6 @@ export default function LessonPage() {
   }
 
   const total = lesson.steps.length;
-  const frame = shownFrame > 0 ? shownFrame : wantFrame;
   const isCard = !!lesson.card;
   const label = lesson.num === 'Card' ? 'Card' : `Lesson ${lesson.num}`;
   const doneCount = phase === 'end' ? total : i;
@@ -461,23 +502,20 @@ export default function LessonPage() {
                 onPointerUp={onPointerUp}
                 onPointerMove={onPointerMove}
               >
-                <img
-                  key={frame}
+                <canvas
+                  ref={canvasRef}
                   className="stage-img"
-                  src={frameSrc(frame)}
-                  alt={phase === 'step' && step ? `Protona screen: ${step.where ?? step.say}` : `Protona screen for ${lesson.title}`}
-                  width={FW}
-                  height={FH}
-                  draggable={false}
-                  decoding="sync"
-                  style={{ width: FW * view.s, height: FH * view.s, transform: `translate(${-view.ox * view.s}px, ${-view.oy * view.s}px)` }}
+                  role="img"
+                  aria-label={phase === 'step' && step ? `Protona screen: ${step.where ?? step.say}` : `Protona screen for ${lesson.title}`}
+                  style={{ width: view.vw, height: view.vh }}
                 />
-                {ready && phase === 'step' && step?.box && (
+                {vis?.box && (
                   <Spot
-                    key={`${i}-${pulse}`}
-                    box={step.box}
-                    kind={step.kind}
-                    target={step.kind === 'drag' ? step.to : undefined}
+                    frame={vis.frame}
+                    boxKey={`${visI}-${pulse}`}
+                    box={vis.box}
+                    kind={vis.kind}
+                    target={vis.kind === 'drag' ? vis.to : undefined}
                     armed={armed}
                     view={view}
                     pulse={pulse > 0}
@@ -571,7 +609,6 @@ export default function LessonPage() {
                   </div>
                 )}
                 {step.unconfirmed && <p className="unconfirmed">Not yet confirmed with Nakamura-Tome.</p>}
-                {!isCard && <StepList steps={lesson.steps} current={i} onPick={goTo} />}
               </div>
               <div className="panel-foot">
                 <button type="button" className="btn btn-quiet" onClick={() => goTo(i - 1)} disabled={i === 0}>
@@ -650,47 +687,9 @@ interface View {
   oy: number;
 }
 
-/** Every step of the lesson, so you can see where you are and jump to any step. */
-function StepList({ steps, current, onPick }: { steps: Step[]; current: number; onPick: (n: number) => void }) {
-  const ref = useRef<HTMLOListElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  // only show the list when there is room for a few rows; a squeezed list helps nobody
-  const [room, setRoom] = useState(true);
-  useLayoutEffect(() => {
-    const nav = navRef.current;
-    if (!nav) return;
-    const ro = new ResizeObserver(() => setRoom(nav.clientHeight >= 130));
-    ro.observe(nav);
-    return () => ro.disconnect();
-  }, []);
-  useEffect(() => {
-    const ol = ref.current;
-    const li = ol?.children[current] as HTMLElement | undefined;
-    if (!ol || !li) return;
-    // keep the current step in view inside the list, without moving the page
-    const top = li.offsetTop - ol.offsetTop;
-    if (top < ol.scrollTop + 8 || top + li.offsetHeight > ol.scrollTop + ol.clientHeight - 8) ol.scrollTop = top - ol.clientHeight / 2 + li.offsetHeight / 2;
-  }, [current]);
-  return (
-    <nav ref={navRef} className={`step-list${room ? '' : ' is-tight'}`} aria-label="Steps in this lesson">
-      <p className="step-list-title">In this lesson</p>
-      <ol ref={ref}>
-        {steps.map((st, n) => (
-          <li key={n} className={n < current ? 'is-done' : n === current ? 'is-now' : ''}>
-            <button type="button" onClick={() => onPick(n)} aria-current={n === current ? 'step' : undefined}>
-              <span className="sl-n">{n + 1}</span>
-              <span className="sl-t">{st.say.replace(/\.$/, '')}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
-
 const TAGS: Partial<Record<Step['kind'], string>> = { click: 'Click', fill: 'Click', type: 'Type', look: 'Look', drag: 'Drag' };
 
-function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind: Step['kind']; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
+function Spot({ frame, boxKey, box, kind, target, armed, view, pulse, size }: { frame?: number; boxKey: string; box: Box; kind: Step['kind']; target?: Box; armed?: boolean; view: View; pulse: boolean; size: { w: number; h: number } }) {
   const pad = kind === 'type' || kind === 'fill' ? 3 : 4;
   const rect = (b: Box) => ({
     x: (b[0] - view.ox) * view.s - pad,
@@ -709,9 +708,9 @@ function Spot({ box, kind, target, armed, view, pulse, size }: { box: Box; kind:
       <svg className="dim-svg" width={size.w} height={size.h} aria-hidden="true">
         <path fillRule="evenodd" d={`M0 0H${size.w}V${size.h}H0Z${hole(a)}${t ? hole(t) : ''}`} />
       </svg>
-      <div className={`spot${pulse ? ' pulse' : ''}`} style={{ left: a.x, top: a.y, width: a.w, height: a.h }} />
+      <div key={`b-${boxKey}`} className={`spot${pulse ? ' pulse' : ''}`} data-frame={frame} style={{ left: a.x, top: a.y, width: a.w, height: a.h }} />
       {tag && (
-        <span className="spot-tag" style={tagPos(a)} aria-hidden="true">
+        <span key={`t-${boxKey}`} className="spot-tag" style={tagPos(a)} aria-hidden="true">
           {tag}
         </span>
       )}

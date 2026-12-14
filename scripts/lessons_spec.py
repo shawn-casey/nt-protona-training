@@ -125,7 +125,7 @@ lesson(
     id='profile-2', num='4b', part=1, title='Profile: corner and first taper',
     blurb='Add the R3 corner and the 60° taper up to Ø60.',
     goal='You will add an R3 corner and the taper that rises to Ø60 at 30 mm from the face.',
-    partFrame=41,
+    partFrame=243,
     recap=['Added the R3 corner', 'Drew the 60° taper to X60 Z-30', 'Learned that Z is negative toward the chuck'],
     steps=[
         dict(frame=31, kind='type', box=F(691, 651), value='3', say='Type the corner radius: 3.', where='CORNER row, the Radius field.',
@@ -401,7 +401,7 @@ lesson(
         dict(frame=234, kind='look', box=B(688, 958, 196, 46), say='The wait code is already filled in: 100.', where='Bottom of the screen.'),
         dict(frame=234, kind='click', box=B(508, 257, 32, 32), say='Click the ⊕ above N20 in the Lower lane.', where='Lower lane, L spindle.',
              good='A wait needs one ⊕ in each turret. The one in the Upper lane, under N10, is already picked (yellow).'),
-        dict(frame=235, kind='click', box=INSERT_BTN, say='Click INSERT.', where='Bottom right.'),
+        dict(frame=235, kind='click', box=B(904, 969, 92, 37), exact=True, say='Click INSERT.', where='Bottom right.'),
         dict(frame=236, kind='click', box=WAITING_INSERT, say='Click WAITING INSERT again.', where='Bottom row of buttons.'),
         dict(frame=237, kind='click', box=B(276, 458, 32, 32), say='Click the ⊕ under M100(WAIT) in the Upper lane.', where='Upper lane, L spindle.',
              good='This one is 101: Protona counts up for you.'),

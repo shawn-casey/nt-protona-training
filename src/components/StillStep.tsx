@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Step } from '../data/types';
 
 const frameSrc = (n: number) => `${import.meta.env.BASE_URL}frames/f${String(n).padStart(3, '0')}.webp`;
@@ -8,32 +8,48 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
   const [bx, by, bw, bh] = step.box ?? [0, 0, 0, 0];
   const ox = Math.min(Math.max(bx + bw / 2 - cw / 2, 0), 1280 - cw);
   const oy = Math.min(Math.max(by + bh / 2 - ch / 2 + dy, 0), 1024 - ch);
-  const p = 6;
+  const p = step.kind === 'type' || step.kind === 'fill' ? 3 : 4;
   const label = step.kind === 'type' ? 'Type' : step.kind === 'drag' ? 'Drag' : 'Click';
   // load the screen first, then show it and its box together
   const src = frameSrc(step.frame);
-  const [ready, setReady] = useState(false);
+  const [img, setImg] = useState<HTMLImageElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     let live = true;
     const im = new Image();
     im.src = src;
     im.decode()
       .catch(() => undefined)
-      .then(() => live && setReady(true));
+      .then(() => live && setImg(im));
     return () => {
       live = false;
     };
   }, [src]);
+  // the screen is drawn in the same update that shows the box, so both appear together
+  useLayoutEffect(() => {
+    const cv = canvasRef.current;
+    if (!cv || !img) return;
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth * dpr, h = cv.clientHeight * dpr;
+    cv.width = Math.round(w); cv.height = Math.round(h);
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, ox, oy, cw, ch, 0, 0, cv.width, cv.height);
+  });
+  const ready = !!img;
+  const [ix, iy, iw, ih] = step.inner ?? [bx + 3, by + 15, bw - 6, bh - 18];
   return (
-    <svg className="still" viewBox={`${ox} ${oy} ${cw} ${ch}`} role="img" aria-label={`Example lesson step: ${step.say}`}>
+    <div className={`still${ready ? ' still-in' : ''}`} style={{ aspectRatio: `${cw} / ${ch}` }}>
+    <canvas ref={canvasRef} className="still-canvas" aria-hidden="true" />
+    <svg className="still-svg" viewBox={`${ox} ${oy} ${cw} ${ch}`} role="img" aria-label={`Example lesson step: ${step.say}`}>
       {ready && (
-        <g className="still-in">
-      <image href={src} x={0} y={0} width={1280} height={1024} />
+        <g>
       <path fillRule="evenodd" fill="rgba(6,8,10,.5)" d={`M${ox} ${oy}h${cw}v${ch}h${-cw}Z M${bx - p} ${by - p}h${bw + p * 2}v${bh + p * 2}h${-bw - p * 2}Z`} />
       {typed && (
         <>
-          <rect x={bx + 3} y={by + 15} width={bw - 6} height={bh - 18} fill="#1d232b" />
-          <text x={bx + 12} y={by + 15 + (bh - 18) / 2 + 6} fill="#fff" fontSize={17} fontFamily="IBM Plex Mono, ui-monospace, monospace">
+          <rect x={ix} y={iy} width={iw} height={ih} fill={step.bg ?? '#1d232b'} />
+          <text x={ix + 10} y={iy + ih - 9} fill="#e8e8e8" fontSize={16.5} fontFamily="Roboto, Arial, sans-serif">
             {typed}
           </text>
         </>
@@ -49,5 +65,6 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
         </g>
       )}
     </svg>
+    </div>
   );
 }

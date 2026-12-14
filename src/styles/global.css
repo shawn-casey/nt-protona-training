@@ -145,8 +145,10 @@ p { margin: 0; }
 .hero-still { margin: 0; }
 .hero-still a { display: block; }
 .hero-still a:hover .still { outline-color: rgba(255, 255, 255, 0.4); }
-.still { display: block; width: 100%; height: auto; background: #000; outline: 1px solid rgba(255, 255, 255, 0.14); font-family: var(--font-display); }
-.still-in { animation: spot-in 160ms ease-out; }
+.still { position: relative; display: block; width: 100%; background: #000; outline: 1px solid rgba(255, 255, 255, 0.14); font-family: var(--font-display); }
+.still-canvas, .still-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.still-canvas { opacity: 0; }
+.still-in .still-canvas, .still-in .still-svg { animation: spot-in 160ms ease-out; opacity: 1; }
 .hero-still figcaption { margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: #a9acaf; max-width: 56ch; }
 
 .list-title { font-size: clamp(26px, 2.6vw, 32px); }
@@ -235,7 +237,7 @@ p { margin: 0; }
   pointer-events: none;
   animation: spot-in 120ms ease-out;
 }
-.dim-svg { position: absolute; left: 0; top: 0; pointer-events: none; animation: spot-in 120ms ease-out; }
+.dim-svg { position: absolute; left: 0; top: 0; pointer-events: none; } /* no fade: the dim must never flash off between steps */
 .dim-svg path { fill: rgba(6, 8, 10, 0.55); }
 .spot-tag {
   position: absolute; pointer-events: none; white-space: nowrap;
@@ -312,18 +314,6 @@ p { margin: 0; }
 .tip strong { color: var(--ink); }
 .tip-close { justify-self: start; border: 0; background: var(--accent); color: #fff; font: 700 13.5px/1 var(--font-display); height: 32px; padding: 0 14px; cursor: pointer; }
 .tip-close:hover { background: var(--accent-2); }
-.step-list { margin-top: auto; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); padding-top: 14px; }
-.step-list.is-tight { visibility: hidden; }
-.step-list-title { font: 700 13px/1.4 var(--font-display); color: var(--ink-3); margin-bottom: 6px; }
-.step-list ol { list-style: none; margin: 0 -8px; padding: 2px 0; overflow-y: auto; flex: 1; min-height: 0; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%); }
-.step-list button { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; align-items: baseline; width: 100%; text-align: left; border: 0; background: none; padding: 5px 8px; cursor: pointer; font: 500 13.5px/1.4 var(--font-body); color: var(--ink-2); }
-.step-list button:hover { background: var(--bg); color: var(--ink); }
-.step-list .sl-n { font-variant-numeric: tabular-nums; color: var(--ink-3); font-size: 12.5px; }
-.step-list .sl-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.step-list li.is-done button { color: var(--ink-3); }
-.step-list li.is-done .sl-n { color: var(--accent); }
-.step-list li.is-now button { background: var(--accent-tint); color: var(--ink); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
-.step-list li.is-now .sl-n { color: var(--accent-2); }
 .panel-foot { flex: none; border-top: 1px solid var(--line); padding: 14px 30px; display: flex; gap: 10px; align-items: center; }
 .panel-foot .spacer { flex: 1; }
 .key-hint { font-size: 13px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
