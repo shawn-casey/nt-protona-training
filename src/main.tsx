@@ -1,3 +1,4 @@
+import '@fontsource/roboto/latin-400.css'; // Protona's own field font, for typed values
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/barlow-condensed/latin-600.css';

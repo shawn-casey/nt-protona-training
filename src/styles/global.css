@@ -255,12 +255,12 @@ p { margin: 0; }
   border: 0;
   outline: none;
   background: #1d232b;
-  color: #fff;
-  font: 500 15px/1 var(--font-body);
-  padding: 0 6px;
+  color: #e8e8e8;
+  font-family: Roboto, Arial, sans-serif;
+  font-weight: 400;
   caret-color: #fff;
 }
-.field-input.is-filled { display: flex; align-items: center; animation: spot-in 120ms ease-out; }
+.field-input.is-filled { display: block; white-space: nowrap; animation: spot-in 120ms ease-out; }
 
 .stage-tools { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 8px; }
 .stage-tool {

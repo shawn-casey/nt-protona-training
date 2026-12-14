@@ -639,7 +639,6 @@ function FilledValue({ box, inner, bg, view, value }: { box: Box; inner?: Box; b
       aria-hidden="true"
       style={{
         ...areaStyle(box, view, inner, bg),
-        fontSize: Math.max(13, 16 * view.s),
       }}
     >
       {value}
@@ -650,11 +649,15 @@ function FilledValue({ box, inner, bg, view, value }: { box: Box; inner?: Box; b
 /** Where the typing area goes: the measured inside of the field, or a safe guess inside the box. */
 function areaStyle(box: Box, view: View, inner?: Box, bg?: string) {
   const [x, y, w, h] = inner ?? [box[0] + 3, box[1] + LABEL_GAP, box[2] - 6, box[3] - LABEL_GAP - 3];
+  // set like Protona's own values: Roboto at 16.5 px, 13 px in from the outline, on the same baseline
   return {
     left: (x - view.ox) * view.s,
     top: (y - view.oy) * view.s,
     width: w * view.s,
     height: h * view.s,
+    fontSize: 16.5 * view.s,
+    lineHeight: `${(h - 6) * view.s}px`,
+    padding: `0 0 ${6 * view.s}px ${10 * view.s}px`,
     ...(bg ? { background: bg } : {}),
   };
 }
@@ -684,7 +687,6 @@ function TypeField({ box, inner, bg, view, value, label, onChange, ref }: TypeFi
       onChange={(e) => onChange(e.target.value)}
       style={{
         ...areaStyle(box, view, inner, bg),
-        fontSize: Math.max(13, 16 * view.s),
       }}
     />
   );
