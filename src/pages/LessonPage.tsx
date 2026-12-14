@@ -93,6 +93,48 @@ export default function LessonPage() {
 
   const step: Step | undefined = lesson?.steps[i];
 
+  // The screen and its box appear together: a new screen is loaded and decoded first, and until
+  // then the previous screen stays up without a box. Usually this takes no time, because the
+  // next two screens are decoded ahead.
+  const wantFrame = lesson ? (phase === 'step' && step ? step.frame : lesson.partFrame) : 0;
+  const [shownFrame, setShownFrame] = useState(0);
+  const decoded = useRef(new Set<number>());
+  useLayoutEffect(() => {
+    if (wantFrame <= 0 || decoded.current.has(wantFrame)) {
+      setShownFrame(wantFrame);
+      return;
+    }
+    let live = true;
+    const im = new Image();
+    im.src = frameSrc(wantFrame);
+    im.decode()
+      .catch(() => undefined)
+      .then(() => {
+        decoded.current.add(wantFrame);
+        if (live) setShownFrame(wantFrame);
+      });
+    return () => {
+      live = false;
+    };
+  }, [wantFrame]);
+  const ready = shownFrame === wantFrame;
+  useEffect(() => {
+    if (!lesson) return;
+    for (const s2 of lesson.steps.slice(i + 1, i + 4)) {
+      const n = s2.frame;
+      if (n <= 0 || decoded.current.has(n)) continue;
+      const im = new Image();
+      im.src = frameSrc(n);
+      im.decode().then(() => decoded.current.add(n)).catch(() => undefined);
+    }
+    if (lesson.partFrame > 0 && i >= lesson.steps.length - 2 && !decoded.current.has(lesson.partFrame)) {
+      const im = new Image();
+      im.src = frameSrc(lesson.partFrame);
+      im.decode().then(() => decoded.current.add(lesson.partFrame)).catch(() => undefined);
+    }
+  }, [lesson, i]);
+  const lastView = useRef<{ s: number; vw: number; vh: number; ox: number; oy: number } | null>(null);
+
   const goTo = useCallback(
     (n: number) => {
       if (!lesson) return;
@@ -128,6 +170,7 @@ export default function LessonPage() {
 
   // --- stage geometry: a close-up that never upscales and moves only when it must
   const view = useMemo(() => {
+    if (!ready && lastView.current) return lastView.current;
     const W = Math.max(stage.w - 32, 200);
     const H = Math.max(stage.h - 32, 160);
     const fit = Math.min(W / FW, H / FH, 1);
@@ -153,17 +196,19 @@ export default function LessonPage() {
       ox = Math.min(Math.max(ox, 0), FW - cw);
       oy = Math.min(Math.max(oy, 0), FH - ch);
     }
-    return { s, vw, vh, ox, oy };
-  }, [stage.w, stage.h, step, phase, whole]);
+    const v = { s, vw, vh, ox, oy };
+    lastView.current = v;
+    return v;
+  }, [stage.w, stage.h, step, phase, whole, ready]);
 
   useEffect(() => {
-    if (phase === 'step' && step?.box && !whole) origin.current = { x: view.ox, y: view.oy };
-  }, [view, phase, step, whole]);
+    if (ready && phase === 'step' && step?.box && !whole) origin.current = { x: view.ox, y: view.oy };
+  }, [view, phase, step, whole, ready]);
 
   // focus the typing box on type steps
   useEffect(() => {
-    if (phase === 'step' && step?.kind === 'type') inputRef.current?.focus({ preventScroll: true });
-  }, [phase, step, i]);
+    if (ready && phase === 'step' && step?.kind === 'type') inputRef.current?.focus({ preventScroll: true });
+  }, [phase, step, i, ready]);
 
   const toNative = (e: { clientX: number; clientY: number; currentTarget: HTMLElement }) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -173,7 +218,7 @@ export default function LessonPage() {
 
   // drag steps: press on the source and release on the target, or click one and then the other
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (phase !== 'step' || step?.kind !== 'drag' || !step.box) return;
+    if (!ready || phase !== 'step' || step?.kind !== 'drag' || !step.box) return;
     const { nx, ny } = toNative(e);
     if (inBox(step.box, nx, ny)) {
       setArmed(true);
@@ -186,13 +231,13 @@ export default function LessonPage() {
     }
   };
   const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (phase !== 'step' || step?.kind !== 'drag' || !armed || !step.to) return;
+    if (!ready || phase !== 'step' || step?.kind !== 'drag' || !armed || !step.to) return;
     const { nx, ny } = toNative(e);
     if (inBox(step.to, nx, ny)) succeed();
   };
 
   const onStageClick = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (phase !== 'step' || !step?.box || step.kind === 'drag') return;
+    if (!ready || phase !== 'step' || !step?.box || step.kind === 'drag') return;
     if (step.kind === 'type') {
       inputRef.current?.focus();
       return;
@@ -296,9 +341,8 @@ export default function LessonPage() {
   }
 
   const total = lesson.steps.length;
-  const frame = phase === 'step' && step ? step.frame : lesson.partFrame;
+  const frame = shownFrame > 0 ? shownFrame : wantFrame;
   const isCard = !!lesson.card;
-  const nextFrames = lesson.steps.slice(i + 1, i + 3).map((s) => s.frame).filter((n) => n > 0);
   const label = lesson.num === 'Card' ? 'Card' : `Lesson ${lesson.num}`;
   const doneCount = phase === 'end' ? total : i;
   const showDrawing = drawing && !isCard;
@@ -376,9 +420,10 @@ export default function LessonPage() {
                   width={FW}
                   height={FH}
                   draggable={false}
+                  decoding="sync"
                   style={{ width: FW * view.s, height: FH * view.s, transform: `translate(${-view.ox * view.s}px, ${-view.oy * view.s}px)` }}
                 />
-                {phase === 'step' && step?.box && (
+                {ready && phase === 'step' && step?.box && (
                   <Spot
                     key={`${i}-${pulse}`}
                     box={step.box}
@@ -390,7 +435,7 @@ export default function LessonPage() {
                     size={{ w: view.vw, h: view.vh }}
                   />
                 )}
-                {phase === 'step' && step?.kind === 'type' && step.box && (
+                {ready && phase === 'step' && step?.kind === 'type' && step.box && (
                   <TypeField
                     ref={inputRef}
                     box={step.box}
@@ -403,10 +448,7 @@ export default function LessonPage() {
                     label={step.say}
                   />
                 )}
-                {phase === 'step' && step?.kind === 'fill' && filled && step.box && step.value && <FilledValue box={step.box} view={view} value={step.value} />}
-                {nextFrames.map((n) => (
-                  <img key={`pre-${n}`} className="stage-preload" src={frameSrc(n)} alt="" aria-hidden="true" />
-                ))}
+                {ready && phase === 'step' && step?.kind === 'fill' && filled && step.box && step.value && <FilledValue box={step.box} view={view} value={step.value} />}
               </div>
             )
           )}
