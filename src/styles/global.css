@@ -368,12 +368,15 @@ p { margin: 0; }
 .sample-drawing .face-on { stroke: var(--accent); stroke-width: 3.5; }
 .sample-drawing .dim { stroke: #5d6168; stroke-width: 0.9; fill: none; }
 .sample-drawing .dim .ext, .sample-drawing .ext-z0 { stroke-width: 0.6; }
-.sample-drawing .dim text { fill: #3b3f45; stroke: none; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+.sample-drawing text { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.sample-drawing .dim text { fill: #3b3f45; stroke: #fff; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
 .sample-drawing .dim-on { stroke: var(--accent); stroke-width: 1.8; }
 .sample-drawing .dim-on .ext { stroke-width: 1.1; }
 .sample-drawing .dim-on text { fill: var(--accent); font-size: 17px; }
 .sample-drawing .dim-on .part, .sample-drawing .dim-on .hidden { stroke: var(--accent); stroke-width: 1.8; }
+.sample-drawing .stock rect { fill: none; stroke: #9aa0a6; stroke-width: 0.9; stroke-dasharray: 10 3 2 3; }
+.sample-drawing .stock-on rect { stroke: var(--accent); stroke-width: 1.6; }
 .sample-drawing .axes { stroke: var(--accent); stroke-width: 1.8; fill: none; }
 .sample-drawing .axes circle { fill: var(--accent); }
-.sample-drawing .axes text { fill: var(--accent); stroke: none; font-size: 17px; font-weight: 600; }
+.sample-drawing .axes text { fill: var(--accent); stroke: #fff; font-size: 17px; font-weight: 600; }
 .sample-drawing .view-label { fill: #8a8f96; font-size: 13px; letter-spacing: 0.12em; font-weight: 600; }

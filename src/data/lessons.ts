@@ -152,11 +152,11 @@ export const LESSONS: Lesson[] = [
     "value": "100",
     "say": "Type the stock diameter: 100.",
     "where": "WORKPIECE FIGURE, the Outer diameter field.",
-    "source": "The largest diameter on the drawing is Ø100, so the stock is a Ø100 bar.",
+    "source": "The drawing gives the stock: a Ø100 bar.",
     "dims": [
      "d100"
     ],
-    "hint": "Type 100, the largest diameter on the drawing.",
+    "hint": "Type 100, the stock diameter on the drawing.",
     "inner": [
      567,
      691,
@@ -178,12 +178,12 @@ export const LESSONS: Lesson[] = [
     "value": "102",
     "say": "Type the stock length: 102.",
     "where": "The Length field, right of Outer diameter.",
-    "source": "The part is 100 long. The extra 2 mm is likely the 1 mm offsets at each end.",
-    "unconfirmed": true,
+    "source": "The part is 100 long. The stock is 102: 1 mm to face off at each end. Lesson 9 leaves the same 1 mm on the back face.",
     "dims": [
-     "z100"
+     "z100",
+     "stock"
     ],
-    "hint": "Type 102: the 100 mm part plus a little extra.",
+    "hint": "Type 102: the 100 mm part plus 1 mm at each end.",
     "inner": [
      765,
      691,
@@ -237,7 +237,7 @@ export const LESSONS: Lesson[] = [
     "frame": 0,
     "kind": "read",
     "say": "Z0 is the right-hand face of the part.",
-    "where": "Every length on this drawing is measured from that face.",
+    "where": "Every length on the front of this drawing is measured from that face. Only the back-side 25, turned in lesson 9, is measured from the back face.",
     "dims": [
      "z0"
     ]
@@ -249,8 +249,7 @@ export const LESSONS: Lesson[] = [
     "where": "\"30 from the face\" on the drawing becomes Z -30 in Protona.",
     "dims": [
      "z30",
-     "z50",
-     "z80"
+     "z50"
     ]
    }
   ]
@@ -611,6 +610,7 @@ export const LESSONS: Lesson[] = [
      "a60"
     ],
     "hint": "Type 60, the angle on the drawing.",
+    "good": "Protona measures the angle from the Z axis: 0° points toward the chuck and 90° straight up. The Guide on the left shows the dial.",
     "inner": [
      682,
      746,
@@ -835,9 +835,9 @@ export const LESSONS: Lesson[] = [
     "value": "-80",
     "say": "Type the end position: -80.",
     "where": "The new LINE row, the Z field.",
-    "source": "The Ø90 section ends 80 from the face.",
+    "source": "The front side stops at Z-80, clear of the chuck. Lesson 9 turns the rest of the Ø90 from the back.",
     "dims": [
-     "z80"
+     "d90"
     ],
     "good": "This time Z is typed: the next line goes straight up, so Protona cannot work it out.",
     "hint": "Type -80.",
@@ -1037,8 +1037,8 @@ export const LESSONS: Lesson[] = [
   "partFrame": 105,
   "recap": [
    "Added SIDE C RANDOM DRILL from the Side tab",
-   "Entered the start and base X as radius values, and the 15 mm depth",
-   "Placed 4 holes at Z-38, C 0 / 90 / 180 / 270",
+   "Entered the start, depth and base X as radius values, as the Guide asks",
+   "Placed 4 holes at Z-38, at C 0, 90, 180 and 270",
    "Drilling takes 03:08"
   ],
   "steps": [
@@ -1129,12 +1129,11 @@ export const LESSONS: Lesson[] = [
     "value": "2",
     "say": "Type the start position: 2.",
     "where": "MACHINING CONDITION, the first field.",
-    "source": "The demo enters 2 here.",
-    "unconfirmed": true,
+    "source": "The drill starts 2 mm clear of the surface.",
     "dims": [
      "side"
     ],
-    "good": "The Guide calls this field \"(radius value)\". In the profile X was a diameter; here it is a radius.",
+    "good": "The Guide shows this as the gap above the surface, \"(radius value)\". In the profile X was a diameter; here it is a radius.",
     "hint": "Type 2.",
     "inner": [
      369,
@@ -1266,155 +1265,13 @@ export const LESSONS: Lesson[] = [
      900,
      68
     ],
-    "say": "Click HOLE ADD for the next hole.",
-    "where": "Below the hole rows."
-   },
-   {
-    "frame": 88,
-    "kind": "fill",
-    "box": [
-     413,
-     748,
-     116,
-     54
+    "say": "Click HOLE ADD. The other three holes fill in.",
+    "where": "Below the hole rows.",
+    "source": "All four holes sit at Z-38, 90° apart: C 0, 90, 180 and 270.",
+    "dims": [
+     "side"
     ],
-    "value": "-38",
-    "say": "Click the Z field to fill in -38.",
-    "where": "The new HOLE row.",
-    "source": "All four holes sit at Z-38.",
-    "inner": [
-     416,
-     765,
-     110,
-     34
-    ],
-    "bg": "#2c2434"
-   },
-   {
-    "frame": 89,
-    "kind": "type",
-    "box": [
-     545,
-     748,
-     117,
-     54
-    ],
-    "value": "90",
-    "say": "Type the angle of the second hole: 90.",
-    "where": "Same row, the C field.",
-    "source": "Four holes evenly round the part: 360° ÷ 4 = 90° apart.",
-    "hint": "Type 90: four holes, 90° apart.",
-    "inner": [
-     548,
-     765,
-     111,
-     34
-    ],
-    "bg": "#2c2434"
-   },
-   {
-    "frame": 90,
-    "kind": "click",
-    "box": [
-     273,
-     819,
-     907,
-     67
-    ],
-    "say": "Click HOLE ADD.",
-    "where": "Below the hole rows."
-   },
-   {
-    "frame": 91,
-    "kind": "fill",
-    "box": [
-     413,
-     833,
-     116,
-     53
-    ],
-    "value": "-38",
-    "say": "Click Z to fill in -38.",
-    "where": "The third HOLE row.",
-    "inner": [
-     416,
-     850,
-     110,
-     33
-    ],
-    "bg": "#2c2434"
-   },
-   {
-    "frame": 92,
-    "kind": "fill",
-    "box": [
-     545,
-     833,
-     117,
-     53
-    ],
-    "value": "180",
-    "say": "Click C to fill in 180.",
-    "where": "Same row.",
-    "inner": [
-     548,
-     850,
-     111,
-     33
-    ],
-    "bg": "#242434"
-   },
-   {
-    "frame": 93,
-    "kind": "click",
-    "box": [
-     275,
-     987,
-     905,
-     36
-    ],
-    "say": "Click HOLE ADD for the last hole.",
-    "where": "Bottom of the list."
-   },
-   {
-    "frame": 94,
-    "kind": "fill",
-    "box": [
-     412,
-     875,
-     116,
-     53
-    ],
-    "value": "-38",
-    "say": "Click Z to fill in -38.",
-    "where": "The fourth HOLE row.",
-    "inner": [
-     415,
-     892,
-     110,
-     33
-    ],
-    "bg": "#2c2434"
-   },
-   {
-    "frame": 95,
-    "kind": "fill",
-    "box": [
-     544,
-     875,
-     116,
-     53
-    ],
-    "value": "270",
-    "say": "Click C to fill in 270.",
-    "where": "Same row.",
-    "inner": [
-     547,
-     892,
-     110,
-     33
-    ],
-    "bg": "#2c2434"
+    "good": "Each hole is added the same way: HOLE ADD, then its Z and C."
    },
    {
     "frame": 96,
@@ -2135,7 +1992,7 @@ export const LESSONS: Lesson[] = [
   "part": 2,
   "title": "Turn the back side",
   "blurb": "Rough the back of the part on the right spindle.",
-  "goal": "You will add roughing on the right spindle and draw the short back-side profile. The back-side values (X90, C2, Z25) are the demo's; they are not on the sample drawing.",
+  "goal": "You will add roughing on the right spindle and draw the back-side profile: Ø90 for 25 mm, with a C2 chamfer.",
   "partFrame": 228,
   "recap": [
    "Added O.D. Rough on the R spindle, lower turret",
@@ -2191,8 +2048,7 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Untick Finish.",
     "where": "InsertProcess, second box.",
-    "unconfirmed": true,
-    "good": "Only roughing is needed on the back side in this demo."
+    "good": "Only roughing is added here: the process list then shows a single O.D. ROUGH on the lower turret."
    },
    {
     "frame": 196,
@@ -2218,7 +2074,7 @@ export const LESSONS: Lesson[] = [
     "value": "1",
     "say": "Click the red Allowance field to fill in 1.",
     "where": "FACING, right end.",
-    "source": "Demo setting: 1 mm left on the face.",
+    "source": "1 mm to face off: the stock is 102 for a 100 mm part.",
     "good": "Red means Protona still needs this value.",
     "inner": [
      964,
@@ -2264,7 +2120,10 @@ export const LESSONS: Lesson[] = [
     "value": "2",
     "say": "Click Amount to fill in 2.",
     "where": "START row, the Amount field.",
-    "source": "A C2 chamfer on the back edge.",
+    "source": "C2 on the back edge, as on the drawing.",
+    "dims": [
+     "bc2"
+    ],
     "inner": [
      813,
      600,
@@ -2310,7 +2169,10 @@ export const LESSONS: Lesson[] = [
     "value": "25",
     "say": "Click Z to fill in 25.",
     "where": "The new LINE row.",
-    "source": "Back-side values come from the demo, not from the drawing.",
+    "source": "25 from the back face, as on the drawing.",
+    "dims": [
+     "bz25"
+    ],
     "inner": [
      550,
      686,
@@ -2331,7 +2193,10 @@ export const LESSONS: Lesson[] = [
     "value": "90",
     "say": "Click the START X field to set it to 90.",
     "where": "START row, the X field.",
-    "source": "The demo typed 80 here at first and corrected it. Any value can be changed later.",
+    "source": "Ø90, as on the drawing. The demo typed 80 here at first and corrected it: any value can be changed later.",
+    "dims": [
+     "d90"
+    ],
     "inner": [
      419,
      596,
@@ -2377,6 +2242,9 @@ export const LESSONS: Lesson[] = [
     "say": "Click X to fill in 104.",
     "where": "The new LINE row.",
     "source": "Up past the Ø100 stock, as on the front side.",
+    "dims": [
+     "d100"
+    ],
     "inner": [
      419,
      770,
@@ -2614,7 +2482,7 @@ export const LESSONS: Lesson[] = [
     ],
     "say": "Both wait codes are in: M100 and M101.",
     "where": "The two bars across the lanes.",
-    "good": "A wait code makes each turret stop until the other reaches the same code. Where you put the waits decides what can run at the same time."
+    "good": "A wait code makes each turret stop until the other reaches the same code. Here M100 makes the finish wait for the roughing, and M101 holds side drilling until the finish is done, because drilling with the C-axis needs the spindle stopped. Where you put the waits decides what runs at the same time."
    }
   ]
  }

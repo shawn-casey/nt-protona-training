@@ -1,7 +1,8 @@
 /**
  * The deck's sample part, redrawn: front view (left) and end view (right).
  * Every dimension has an id so a lesson step can highlight the one it is about.
- * Ids: d45 d60 d90 d100 z0 z30 z38 z50 z80 z100 c2 r3a r3b a60 a80 side face
+ * Ids: d45 d60 d90 d100 (stock) stock z0 z30 z38 z50 z100 c2 r3a r3b a60 a80 side face bc2 bz25
+ * The back end is drawn as lesson 9 turns it: Ø90 for the last 25 mm with a C2 chamfer.
  */
 const S = 3.2; // px per mm
 const X0 = 420; // right-hand face (Z0)
@@ -22,9 +23,8 @@ function half(sign: 1 | -1) {
     `L ${zx(30)} ${y(60)}`,
     `L ${zx(T2)} ${y(60)}`,
     `L ${zx(50)} ${y(90)}`,
-    `L ${zx(80)} ${y(90)}`,
-    `L ${zx(80)} ${y(100)}`,
-    `L ${zx(100)} ${y(100)}`,
+    `L ${zx(98)} ${y(90)}`,
+    `L ${zx(100)} ${y(86)}`,
   ].join(' ');
 }
 
@@ -41,13 +41,13 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
   const bottom = CY + ry(100);
 
   // Vertical diameter dimensions to the right of the part
-  const dia = (id: string, d: number, x: number, z: number) => (
+  const dia = (id: string, d: number, x: number, z: number, label?: string) => (
     <g className={cls(id)} key={id}>
       <line x1={zx(z)} y1={CY - ry(d)} x2={x + 6} y2={CY - ry(d)} className="ext" />
       <line x1={zx(z)} y1={CY + ry(d)} x2={x + 6} y2={CY + ry(d)} className="ext" />
       <line x1={x} y1={CY - ry(d)} x2={x} y2={CY + ry(d)} markerStart="url(#arr)" markerEnd="url(#arr)" />
       <text x={x - 6} y={CY} transform={`rotate(-90 ${x - 6} ${CY})`} textAnchor="middle">
-        Ø{d}
+        {label ?? `Ø${d}`}
       </text>
     </g>
   );
@@ -83,13 +83,17 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
       <path d={half(1)} className="part" />
       <path d={half(-1)} className="part" />
       <line x1={zx(0)} y1={CY - ry(41)} x2={zx(0)} y2={CY + ry(41)} className={`part face${on('z0') ? ' face-on' : ''}`} />
-      {[T1, 30, T2, 50, 80].map((z) => {
+      {[T1, 30, T2, 50, 98].map((z) => {
         const d = z <= T1 ? 45 : z <= 30 ? 60 : z <= T2 ? 60 : 90;
         return <line key={z} x1={zx(z)} y1={CY - ry(d)} x2={zx(z)} y2={CY + ry(d)} className="thin" />;
       })}
       <line x1={zx(2)} y1={CY - ry(45)} x2={zx(2)} y2={CY + ry(45)} className="thin" />
       {/* left end of the part, and the extension line at Z0 that every length starts from */}
-      <line x1={zx(100)} y1={CY - ry(100)} x2={zx(100)} y2={CY + ry(100)} className="part" />
+      <line x1={zx(100)} y1={CY - ry(86)} x2={zx(100)} y2={CY + ry(86)} className="part" />
+      {/* the stock bar, Ø100 × 102, as a thin phantom line */}
+      <g className={`stock${on('stock') || on('d100') ? ' stock-on' : ''}`}>
+        <rect x={zx(101)} y={CY - ry(100)} width={102 * S} height={100 * S} />
+      </g>
       <line x1={zx(0)} y1={CY + ry(45) + 4} x2={zx(0)} y2={bottom + 26 + 4 * 24 + 6} className="dim ext-z0" />
 
       {/* side holes (4 x Ø10, 15 deep) at Z38 */}
@@ -109,14 +113,13 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
       {dia('d45', 45, X0 + 34, 0)}
       {dia('d60', 60, X0 + 58, 30)}
       {dia('d90', 90, X0 + 82, 50)}
-      {dia('d100', 100, X0 + 106, 80)}
+      {dia('d100', 100, X0 + 106, -1, 'Ø100 stock')}
 
       {/* lengths from the face */}
       {len('z30', 30, 0)}
       {len('z38', 38, 1)}
       {len('z50', 50, 2)}
-      {len('z80', 80, 3)}
-      {len('z100', 100, 4)}
+      {len('z100', 100, 3)}
 
       {/* chamfer, corners, angles */}
       <g className={cls('c2')}>
@@ -140,6 +143,18 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
         <text x={zx(50) - 52} y={CY - ry(90) - 10}>80°</text>
       </g>
 
+      {/* back end, turned in lesson 9: Ø90 for 25 mm from the back face, C2 */}
+      <g className={cls('bz25')}>
+        <line x1={zx(75)} y1={CY + ry(90) + 4} x2={zx(75)} y2={bottom + 26 + 4 * 24 + 6} className="ext" />
+        <line x1={zx(100)} y1={bottom + 6} x2={zx(100)} y2={bottom + 26 + 4 * 24 + 6} className="ext" />
+        <line x1={zx(100)} y1={bottom + 26 + 4 * 24} x2={zx(75)} y2={bottom + 26 + 4 * 24} markerStart="url(#arr)" markerEnd="url(#arr)" />
+        <text x={(zx(100) + zx(75)) / 2} y={bottom + 26 + 4 * 24 - 5} textAnchor="middle">25</text>
+      </g>
+      <g className={cls('bc2')}>
+        <line x1={zx(99)} y1={CY + ry(88)} x2={zx(99) + 26} y2={CY + ry(100) + 30} />
+        <text x={zx(99) + 28} y={CY + ry(100) + 44}>C2</text>
+      </g>
+
       {/* hole notes */}
       <g className={cls('side')}>
         <line x1={zx(38) + 12} y1={CY + 10} x2={zx(38) + 70} y2={bottom - 8} />
@@ -148,8 +163,8 @@ export default function SampleDrawing({ highlight = [], axes = false, className 
 
       {/* end view */}
       <g>
-        {[100, 90, 60, 45].map((d) => (
-          <circle key={d} cx={ex} cy={CY} r={ry(d)} className={d === 100 || d === 45 ? 'part' : 'thin'} />
+        {[90, 60, 45].map((d) => (
+          <circle key={d} cx={ex} cy={CY} r={ry(d)} className={d === 90 || d === 45 ? 'part' : 'thin'} />
         ))}
       </g>
       <g className={cls('face')}>
