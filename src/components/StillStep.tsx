@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { Step } from '../data/types';
 
 const frameSrc = (n: number) => `${import.meta.env.BASE_URL}frames/f${String(n).padStart(3, '0')}.webp`;
@@ -9,9 +10,25 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
   const oy = Math.min(Math.max(by + bh / 2 - ch / 2 + dy, 0), 1024 - ch);
   const p = 6;
   const label = step.kind === 'type' ? 'Type' : step.kind === 'drag' ? 'Drag' : 'Click';
+  // load the screen first, then show it and its box together
+  const src = frameSrc(step.frame);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const im = new Image();
+    im.src = src;
+    im.decode()
+      .catch(() => undefined)
+      .then(() => live && setReady(true));
+    return () => {
+      live = false;
+    };
+  }, [src]);
   return (
     <svg className="still" viewBox={`${ox} ${oy} ${cw} ${ch}`} role="img" aria-label={`Example lesson step: ${step.say}`}>
-      <image href={frameSrc(step.frame)} x={0} y={0} width={1280} height={1024} />
+      {ready && (
+        <g className="still-in">
+      <image href={src} x={0} y={0} width={1280} height={1024} />
       <path fillRule="evenodd" fill="rgba(6,8,10,.5)" d={`M${ox} ${oy}h${cw}v${ch}h${-cw}Z M${bx - p} ${by - p}h${bw + p * 2}v${bh + p * 2}h${-bw - p * 2}Z`} />
       {typed && (
         <>
@@ -29,6 +46,8 @@ export default function StillStep({ step, cw = 620, ch = 400, dy = 0, typed }: {
           {label}
         </text>
       </g>
+        </g>
+      )}
     </svg>
   );
 }

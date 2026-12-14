@@ -144,6 +144,7 @@ p { margin: 0; }
 .hero-progress { margin-top: 18px; font-size: 14.5px; color: #a9acaf; }
 .hero-still { margin: 0; }
 .still { display: block; width: 100%; height: auto; background: #000; outline: 1px solid rgba(255, 255, 255, 0.14); font-family: var(--font-display); }
+.still-in { animation: spot-in 160ms ease-out; }
 .hero-still figcaption { margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: #a9acaf; max-width: 56ch; }
 
 .list-title { font-size: clamp(26px, 2.6vw, 32px); }
