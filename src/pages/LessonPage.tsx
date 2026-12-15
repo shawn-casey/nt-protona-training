@@ -463,33 +463,46 @@ export default function LessonPage() {
   // next corner that doesn't. Its size stays the same from step to step.
   const drawCompact = !(phase === 'step' && step?.dims && step.dims.length > 0);
   const drawStyle = (() => {
-    const M = 14, HEAD = 37, BOTTOM = 14;
+    const M = 14, HEAD = 37, BOTTOM = 14, MIN_W = 260;
+    const R = 540 / 900;
     const W = stage.w, H = stage.h;
-    const maxW = Math.round(Math.max(320, Math.min(W - 2 * M, (H - M - BOTTOM - HEAD) * (900 / 540))));
-    const width = Math.round(Math.min(maxW, drawW ?? Math.min(620, W * 0.56, (H * 0.62 - HEAD) * (900 / 540))));
-    const height = drawCompact ? HEAD : Math.round(width * (540 / 900) + HEAD);
-    const corners = [
-      { corner: 'tr' as const, css: { right: M, top: M }, x: W - M - width, y: M },
-      { corner: 'br' as const, css: { right: M, bottom: BOTTOM }, x: W - M - width, y: H - BOTTOM - height },
-      { corner: 'tl' as const, css: { left: M, top: M }, x: M, y: M },
-      { corner: 'bl' as const, css: { left: M, bottom: BOTTOM }, x: M, y: H - BOTTOM - height },
-    ];
-    const out = (c: (typeof corners)[number]) => ({ css: { ...c.css, width }, corner: c.corner, maxW });
-    if (lockCorner && lockCorner.at === here) return out(corners.find((c) => c.corner === lockCorner.corner) ?? corners[0]);
-    if (!(phase === 'step' && step?.box)) return out(corners[0]);
+    const maxW = Math.round(Math.max(320, Math.min(W - 2 * M, (H - M - BOTTOM - HEAD) / R)));
+    const pref = Math.round(Math.min(maxW, drawW ?? Math.min(620, W * 0.56, (H * 0.62 - HEAD) / R)));
+    type C = 'tr' | 'br' | 'tl' | 'bl';
+    const css = (c: C) => ({ ...(c[1] === 'r' ? { right: M } : { left: M }), ...(c[0] === 't' ? { top: M } : { bottom: BOTTOM }) });
+    const out = (c: C, width: number, fit = maxW) => ({ css: { ...css(c), width: Math.round(width) }, corner: c, maxW: Math.round(Math.max(MIN_W, Math.min(maxW, fit))) });
+    const order: C[] = ['tr', 'br', 'tl', 'bl'];
+    if (!(phase === 'step' && step?.box)) return out(lockCorner?.at === here ? lockCorner.corner : 'tr', pref);
+    // the green box, with room for its tag (above) and a margin
     const offX = (W - view.vw) / 2, offY = (H - view.vh) / 2;
     const b = step.kind === 'drag' && step.to
       ? [Math.min(step.box[0], step.to[0]), Math.min(step.box[1], step.to[1]), Math.max(step.box[0] + step.box[2], step.to[0] + step.to[2]), Math.max(step.box[1] + step.box[3], step.to[1] + step.to[3])]
       : [step.box[0], step.box[1], step.box[0] + step.box[2], step.box[1] + step.box[3]];
-    const bx1 = offX + (b[0] - view.ox) * view.s - 36, by1 = offY + (b[1] - view.oy) * view.s - 36;
-    const bx2 = offX + (b[2] - view.ox) * view.s + 12, by2 = offY + (b[3] - view.oy) * view.s + 12;
-    const clear = (c: { x: number; y: number }) => c.x > bx2 || c.x + width < bx1 || c.y > by2 || c.y + height < by1;
-    const free = corners.find(clear);
-    if (free) return out(free);
-    // nothing is fully clear (a big drawing): take the corner that covers the least of the box
-    const cover = (c: { x: number; y: number }) =>
-      Math.max(0, Math.min(c.x + width, bx2) - Math.max(c.x, bx1)) * Math.max(0, Math.min(c.y + height, by2) - Math.max(c.y, by1));
-    return out(corners.reduce((a, c) => (cover(c) < cover(a) ? c : a)));
+    const bx1 = offX + (b[0] - view.ox) * view.s - 40, by1 = offY + (b[1] - view.oy) * view.s - 42;
+    const bx2 = offX + (b[2] - view.ox) * view.s + 18, by2 = offY + (b[3] - view.oy) * view.s + 18;
+    // the widest the sheet can be in a corner without touching the box: clear of it sideways or above/below
+    const fit = (c: C) => {
+      const side = c[1] === 'r' ? (W - M <= bx1 ? Infinity : W - M - bx2) : M >= bx2 ? Infinity : bx1 - M;
+      const room = c[0] === 't' ? (M >= by2 ? Infinity : by1 - M - HEAD) : H - BOTTOM <= by1 ? Infinity : H - BOTTOM - by2 - HEAD;
+      const vert = drawCompact ? (room >= 0 ? Infinity : -Infinity) : room / R;
+      return Math.max(side, vert);
+    };
+    if (lockCorner?.at === here) {
+      const f = fit(lockCorner.corner);
+      return out(lockCorner.corner, Math.min(pref, Math.max(MIN_W, f)), f);
+    }
+    // a corner where it fits at full size, else the corner with the most room, shrunk to fit
+    const full = order.find((c) => fit(c) >= pref);
+    if (full) return out(full, pref, fit(full));
+    const best = order.reduce((a, c) => (fit(c) > fit(a) ? c : a));
+    if (fit(best) >= MIN_W) return out(best, fit(best), fit(best));
+    // nowhere is clear even at the smallest size: smallest size, in the corner that covers the least of the box
+    const hgt = drawCompact ? HEAD : MIN_W * R + HEAD;
+    const cover = (c: C) => {
+      const x = c[1] === 'r' ? W - M - MIN_W : M, y = c[0] === 't' ? M : H - BOTTOM - hgt;
+      return Math.max(0, Math.min(x + MIN_W, bx2) - Math.max(x, bx1)) * Math.max(0, Math.min(y + hgt, by2) - Math.max(y, by1));
+    };
+    return out(order.reduce((a, c) => (cover(c) < cover(a) ? c : a)), MIN_W, MIN_W);
   })();
 
   return (
@@ -593,6 +606,15 @@ export default function LessonPage() {
           )}
 
 
+          {!showDrawing && !isCard && phase === 'step' && stage.w > 0 && (
+            <button type="button" className="drawing-tab" style={{ ...drawStyle.css, width: undefined }} onClick={() => setDrawing(true)} title={t('Press D to open or close', 'Dキーでも開閉できます')}>
+              <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true">
+                <rect x="1" y="1" width="16" height="12" rx="1.5" />
+                <path d="M4 9.5h5M4 6.5h3M11.5 4v6M10 4h3M10 10h3" />
+              </svg>
+              {t('Show drawing', '図面を表示')}
+            </button>
+          )}
           {showDrawing && stage.w > 0 && <DrawingPanel key={drawCompact ? `c${i}` : 'full'} dims={phase === 'step' ? step?.dims : undefined} compact={drawCompact} style={drawStyle.css} corner={drawStyle.corner} maxWidth={drawStyle.maxW} onResizeStart={() => setLockCorner({ at: here, corner: drawStyle.corner })} onResize={setDrawW} onHide={() => setDrawing(false)} />}
         </div>
 
